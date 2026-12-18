@@ -1,7 +1,7 @@
 # Allergica - Scope (MVP)
 
 ## In Scope
-- **Platform & Stack:** iOS app built with Swift/SwiftUI, backed by Supabase.
+- **Platform & Stack:** iPhone-only iOS app (iOS 26+, portrait orientation) built with Swift/SwiftUI, backed by Supabase.
 - **Connectivity:** Online-only operation; show a clear message and retry option when offline.
 - **Access & Auth:** Direct guest start using Supabase Anonymous Auth (no mandatory login wall at launch); optional account linking later.
 - **Onboarding:** Guided allergy input on first use, leading directly to the Scan tab.
@@ -22,4 +22,9 @@
 - Dark Mode (light mode only for MVP).
 - Offline mode / local cache as primary data store.
 - Android version.
+- iPad, macOS, and visionOS support.
+- Landscape orientation.
 - Alternative/secondary product databases beyond Open Food Facts.
+
+---
+_This document is a living draft and will be updated as the project evolves._

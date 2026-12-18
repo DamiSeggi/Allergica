@@ -16,5 +16,9 @@
 - **Permissions:** Configure `NSCameraUsageDescription` explaining why camera access is required for barcode scanning.
 - **Backend & Security:** Use Supabase with Row Level Security (RLS) scoped to `auth.uid()` so users only access their own data.
 - **Localization:** All UI copy in English for the MVP.
+- **Platform:** iPhone only, minimum iOS 26.0, portrait orientation. No iPad, macOS, or visionOS targets.
 - **Appearance:** Light mode only for initial release.
 - **Safety Notice:** Emphasize that the app does not provide medical advice and product packaging remains binding.
+
+---
+_This document is a living draft and will be updated as the project evolves._

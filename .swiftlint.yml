@@ -1,0 +1,23 @@
+included:
+  - Allergica
+
+excluded:
+  - build
+  - DerivedData
+  - .build
+
+disabled_rules:
+  - trailing_comma
+
+opt_in_rules:
+  - empty_count
+  - explicit_init
+  - first_where
+  - sorted_imports
+
+line_length:
+  warning: 120
+  error: 160
+
+identifier_name:
+  min_length: 2

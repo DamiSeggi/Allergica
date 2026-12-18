@@ -2,9 +2,13 @@ import SwiftUI
 
 @main
 struct AllergicaApp: App {
+    @State private var networkMonitor = NetworkMonitor()
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView()
+                .environment(networkMonitor)
+                .tint(Theme.Palette.accent)
         }
     }
 }

@@ -22,6 +22,7 @@ DerivedData/
 
 # Secrets (Supabase keys etc.)
 Secrets.xcconfig
+Allergica/Core/Config/Secrets.swift
 *.secret.xcconfig
 .env
 .env.*

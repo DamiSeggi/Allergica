@@ -5,26 +5,24 @@ struct AllergiesView: View {
 
     var body: some View {
         NavigationStack {
-            PlaceholderView(
-                title: "No allergies yet",
-                message: "Add your allergies so Allergica can check products for you.",
-                systemImage: "leaf"
-            )
-            .navigationTitle("Allergies")
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("Settings", systemImage: "gearshape") {
-                        isShowingSettings = true
+            AllergenSelectionList()
+                .navigationTitle("Allergies")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button("Settings", systemImage: "gearshape") {
+                            isShowingSettings = true
+                        }
                     }
                 }
-            }
-            .sheet(isPresented: $isShowingSettings) {
-                SettingsView()
-            }
+                .sheet(isPresented: $isShowingSettings) {
+                    SettingsView()
+                }
         }
     }
 }
 
 #Preview {
     AllergiesView()
+        .environment(AllergyStore())
 }

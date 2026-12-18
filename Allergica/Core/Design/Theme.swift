@@ -16,7 +16,9 @@ enum Theme {
     }
 
     enum Spacing {
+        static let xxs: CGFloat = 2
         static let xs: CGFloat = 4
+        static let compact: CGFloat = 6
         static let sm: CGFloat = 8
         static let md: CGFloat = 16
         static let lg: CGFloat = 24
@@ -26,5 +28,19 @@ enum Theme {
     enum Radius {
         static let card: CGFloat = 16
         static let button: CGFloat = 14
+        static let small: CGFloat = 12
+        static let camera: CGFloat = 24
+    }
+
+    enum Size {
+        static let heroIcon: CGFloat = 56
+        static let thumbnailSmall: CGFloat = 52
+        static let thumbnailLarge: CGFloat = 72
+    }
+
+    enum Motion {
+        static let standard = Animation.easeInOut(duration: 0.3)
+        static let quick = Animation.easeOut(duration: 0.12)
+        static let scroll = Animation.easeInOut(duration: 0.4)
     }
 }

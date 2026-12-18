@@ -4,12 +4,13 @@ import SwiftUI
 struct ErrorStateView: View {
     let title: String
     let message: String
+    var systemImage = "exclamationmark.triangle"
     let onRetry: () -> Void
 
     var body: some View {
         VStack(spacing: Theme.Spacing.lg) {
-            Image(systemName: "exclamationmark.triangle")
-                .font(.system(size: 56))
+            Image(systemName: systemImage)
+                .font(.system(size: Theme.Size.heroIcon))
                 .foregroundStyle(Theme.Palette.accent)
 
             VStack(spacing: Theme.Spacing.sm) {

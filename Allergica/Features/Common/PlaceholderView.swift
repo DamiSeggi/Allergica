@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Temporary empty-state content for screens that are built in later milestones.
+/// Empty-state content for screens that have no data to show yet.
 struct PlaceholderView: View {
     let title: String
     let message: String

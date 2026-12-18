@@ -4,7 +4,8 @@
 - **Platform & Stack:** iPhone-only iOS app (iOS 26+, portrait orientation) built with Swift/SwiftUI, backed by Supabase.
 - **Connectivity:** Online-only operation; show a clear message and retry option when offline.
 - **Access & Auth:** Direct guest start using Supabase Anonymous Auth (no mandatory login wall at launch); optional account linking later.
-- **Onboarding:** Guided allergy input on first use, leading directly to the Scan tab.
+- **Onboarding:** Guided allergy input on first use (at least one allergy required), leading directly to the Scan tab.
+- **Allergen Catalog:** Fixed list of the 14 EU main allergens with sub-types where useful, searchable by name and synonyms, with icons.
 - **Data Source:** Open Food Facts API as initial product data source (custom `User-Agent` and safe error/fallback handling).
 - **Navigation (3 bottom tabs):**
   - Left: History (scanned products).
@@ -25,6 +26,7 @@
 - iPad, macOS, and visionOS support.
 - Landscape orientation.
 - Alternative/secondary product databases beyond Open Food Facts.
+- Custom or free-text allergens.
 
 ---
 _This document is a living draft and will be updated as the project evolves._

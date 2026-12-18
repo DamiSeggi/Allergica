@@ -2,7 +2,8 @@
 
 ## Functional Requirements
 - **Guest Start (Anonymous Auth):** Users can start immediately without a login screen via an automatic anonymous Supabase session; optional email/password sign-in or account upgrade can be added later.
-- **Allergy Profile:** Users can enter, view, and update their allergies during onboarding and in the Allergies tab.
+- **Allergy Profile:** Users select their allergies from a fixed list of the 14 EU main allergens, with sub-types where useful (e.g. almonds under tree nuts), during onboarding and in the Allergies tab. Selecting a main allergen covers all its sub-types. At least one allergy is required to finish onboarding; users who already have saved allergies skip it.
+- **Allergy Search & Icons:** The allergen list is searchable by name and common synonyms (e.g. "dairy" finds Milk), and every allergen has a small icon for quick recognition.
 - **Barcode Scanning:** Users can scan product barcodes from the center tab and view a compatibility summary.
 - **Compatibility Rating:** Classify products as OK, Not OK, or Medium/Uncertain based on stored allergies and available data.
 - **Fallback Handling:** Display a clear "not found" state with instructions to verify ingredients on the physical packaging.

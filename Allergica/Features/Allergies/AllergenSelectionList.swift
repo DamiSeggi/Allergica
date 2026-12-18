@@ -95,7 +95,7 @@ struct AllergenSelectionList: View {
     }
 
     private func toggleExpanded(_ allergen: Allergen) {
-        withAnimation(Theme.Motion.standard) {
+        withAnimation(Theme.Motion.disclosure) {
             if expandedKeys.contains(allergen.key) {
                 expandedKeys.remove(allergen.key)
             } else {
@@ -107,6 +107,7 @@ struct AllergenSelectionList: View {
 
 // MARK: - Rows
 
+/// One allergen with its toggle and, if it has sub-types, an expandable list of them.
 private struct AllergenRow: View {
     let allergen: Allergen
     @Binding var isOn: Bool
@@ -130,7 +131,7 @@ private struct AllergenRow: View {
                         }
                         .contentShape(Rectangle())
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(NoHighlightButtonStyle())
                     .accessibilityHint(isExpanded ? "Hides specific types" : "Shows specific types")
                 } else {
                     title
@@ -141,25 +142,21 @@ private struct AllergenRow: View {
                     .labelsHidden()
             }
 
-            if isExpanded, !types.isEmpty {
-                FlowLayout {
-                    ForEach(types) { type in
-                        TypeChip(
-                            title: type.name,
-                            isSelected: isTypeSelected(type),
-                            action: { onToggleType(type) }
-                        )
+            if !types.isEmpty {
+                ExpandableContent(isExpanded: isExpanded) {
+                    FlowLayout {
+                        ForEach(types) { type in
+                            TypeChip(
+                                title: type.name,
+                                isSelected: isTypeSelected(type),
+                                action: { onToggleType(type) }
+                            )
+                        }
                     }
+                    .padding(.top, Theme.Spacing.md)
+                    .padding(.leading, AllergenIcon.size + Theme.Spacing.md)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .padding(.top, Theme.Spacing.md)
-                .padding(.leading, AllergenIcon.size + Theme.Spacing.md)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .transition(
-                    .asymmetric(
-                        insertion: .opacity.combined(with: .scale(scale: 0.97, anchor: .top)),
-                        removal: .opacity.animation(Theme.Motion.quick)
-                    )
-                )
             }
         }
         .padding(.horizontal, Theme.Spacing.md)
@@ -216,6 +213,7 @@ private struct TypeChip: View {
     }
 }
 
+/// Emoji tile shown next to an allergen name.
 private struct AllergenIcon: View {
     static let size: CGFloat = 36
     let emoji: String?

@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// App entry point: creates the shared services and the root view.
 @main
 struct AllergicaApp: App {
     @State private var networkMonitor = NetworkMonitor()

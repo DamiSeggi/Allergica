@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// History tab: previous scans with sorting, re-check and deletion.
 struct HistoryView: View {
     var body: some View {
         NavigationStack {

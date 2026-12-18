@@ -13,7 +13,7 @@
 
 ## Technical & Non-Functional Requirements
 - **Online Check:** Block app usage with a clear notice and retry option when no internet connection is available.
-- **Data Source (MVP):** Open Food Facts API for barcode product lookups using a custom `User-Agent` header; timeouts, rate limits (429), server errors, or incomplete ingredient/allergen data must never map to `OK` and should fall back to `Medium/Uncertain` or the packaging-check notice.
+- **Data Source (MVP):** Open Food Facts API for barcode product lookups using a custom `User-Agent` header; timeouts, rate limits (429), server errors, or incomplete ingredient/allergen data must never map to `OK` and should fall back to `Medium/Uncertain` or the packaging-check notice. Barcodes are validated (8-14 digits) before the request, requests time out after 10 seconds, and failures are classified (offline, timeout, rate limit, server error, invalid response).
 - **Permissions:** Configure `NSCameraUsageDescription` explaining why camera access is required for barcode scanning.
 - **Backend & Security:** Use Supabase with Row Level Security (RLS) scoped to `auth.uid()` so users only access their own data. Schema, policies and functions are versioned as SQL migrations in `supabase/migrations/`.
 - **Localization:** All UI copy in English for the MVP.

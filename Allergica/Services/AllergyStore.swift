@@ -2,6 +2,7 @@ import Foundation
 import Observation
 import Supabase
 
+/// A row of the `allergies` table.
 private nonisolated struct AllergyRow: Codable, Sendable {
     let allergenKey: String
 

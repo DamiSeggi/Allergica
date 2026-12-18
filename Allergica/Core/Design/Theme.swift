@@ -40,7 +40,7 @@ enum Theme {
 
     enum Motion {
         static let standard = Animation.easeInOut(duration: 0.3)
-        static let quick = Animation.easeOut(duration: 0.12)
+        static let disclosure = Animation.easeInOut(duration: 0.35)
         static let scroll = Animation.easeInOut(duration: 0.4)
     }
 }

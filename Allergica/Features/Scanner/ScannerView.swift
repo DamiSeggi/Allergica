@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// Scan tab: live camera view, result sheet and the camera access states.
 struct ScannerView: View {
     var body: some View {
         NavigationStack {

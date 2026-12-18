@@ -5,7 +5,7 @@ struct RootView: View {
     @Environment(NetworkMonitor.self) private var network
     @Environment(AuthService.self) private var auth
     @Environment(AllergyStore.self) private var allergies
-    @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
+    @AppStorage(StorageKey.hasCompletedOnboarding) private var hasCompletedOnboarding = false
     /// Whether onboarding is shown. Resolved once, after the first successful allergy load.
     @State private var isOnboarding: Bool?
 

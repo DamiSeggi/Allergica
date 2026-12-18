@@ -25,6 +25,41 @@ struct PrimaryButtonStyle: ButtonStyle {
     }
 }
 
+/// Button style without a pressed-state highlight, for rows that expand in place.
+struct NoHighlightButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+    }
+}
+
+/// Disclosure style for sections that expand in place: trailing chevron, no pressed-state highlight.
+struct InlineDisclosureStyle: DisclosureGroupStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Button {
+                withAnimation(Theme.Motion.disclosure) { configuration.isExpanded.toggle() }
+            } label: {
+                HStack {
+                    configuration.label
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.down")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(Theme.Palette.secondaryText)
+                        .rotationEffect(.degrees(configuration.isExpanded ? 180 : 0))
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(NoHighlightButtonStyle())
+
+            ExpandableContent(isExpanded: configuration.isExpanded) {
+                configuration.content
+                    .padding(.top, Theme.Spacing.md)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+    }
+}
+
 /// Subtle secondary button.
 struct SecondaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
@@ -41,6 +76,7 @@ struct HairlineDivider: View {
     }
 }
 
+/// Shared view modifiers.
 extension View {
     /// Soft card surface used for grouped content.
     func cardStyle() -> some View {

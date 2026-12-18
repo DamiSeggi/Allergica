@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// Allergies tab: select allergens and open the settings.
 struct AllergiesView: View {
     @State private var isShowingSettings = false
 

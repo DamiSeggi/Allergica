@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// Settings sheet: preferences, legal documents, app information and account deletion.
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
 

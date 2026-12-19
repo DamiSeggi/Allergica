@@ -89,4 +89,14 @@ nonisolated enum AllergenCatalog {
             aliases: ["shellfish", "oyster", "mussel"], offTag: "en:molluscs"
         )
     ]
+
+    /// Finds a main allergen or sub-type by its stored key.
+    static func allergen(forKey key: String) -> Allergen? {
+        all.first { $0.key == key } ?? all.lazy.flatMap(\.children).first { $0.key == key }
+    }
+
+    /// Human-readable name for a stored key; falls back to the key itself.
+    static func displayName(forKey key: String) -> String {
+        allergen(forKey: key)?.name ?? key
+    }
 }

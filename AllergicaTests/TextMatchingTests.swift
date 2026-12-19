@@ -2,8 +2,8 @@
 import Testing
 
 struct TextMatchingTests {
-    private func matches(_ term: String, in text: String, requireWordStart: Bool = true) -> [String] {
-        TextMatching.ranges(of: term, in: text, requireWordStart: requireWordStart).map { String(text[$0]) }
+    private func matches(_ term: String, in text: String) -> [String] {
+        TextMatching.ranges(of: term, in: text).map { String(text[$0]) }
     }
 
     @Test func matchesAtWordStartIgnoringCaseAndDiacritics() {
@@ -11,12 +11,8 @@ struct TextMatchingTests {
         #expect(matches("haselnusse", in: "Haselnüsse") == ["Haselnüsse"])
     }
 
-    @Test func skipsMatchesInsideWordsByDefault() {
+    @Test func skipsMatchesInsideWords() {
         #expect(matches("oat", in: "goat milk, oats") == ["oat"])
-    }
-
-    @Test func canMatchInsideWordsOnRequest() {
-        #expect(matches("milch", in: "Magermilchpulver", requireWordStart: false) == ["milch"])
     }
 
     @Test func emptyTermNeverMatches() {

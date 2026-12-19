@@ -1,10 +1,10 @@
 import Foundation
 
-/// Text search shared by the allergy check and the ingredient highlighting.
+/// Text search used by the allergy check.
 nonisolated enum TextMatching {
-    /// Ranges of `term` in `text`, ignoring case and diacritics. With `requireWordStart`, a match
-    /// must begin at the start of a word, so "oat" matches "oats" but not "goat".
-    static func ranges(of term: String, in text: String, requireWordStart: Bool = true) -> [Range<String.Index>] {
+    /// Ranges of `term` in `text`, ignoring case and diacritics. A match must begin at the start
+    /// of a word, so "oat" matches "oats" but not "goat".
+    static func ranges(of term: String, in text: String) -> [Range<String.Index>] {
         guard !term.isEmpty else { return [] }
         var ranges: [Range<String.Index>] = []
         var searchRange = text.startIndex ..< text.endIndex
@@ -15,7 +15,7 @@ nonisolated enum TextMatching {
         ) {
             let startsWord = match.lowerBound == text.startIndex
                 || !text[text.index(before: match.lowerBound)].isLetter
-            if startsWord || !requireWordStart {
+            if startsWord {
                 ranges.append(match)
             }
             searchRange = match.upperBound ..< text.endIndex

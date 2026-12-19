@@ -9,10 +9,10 @@
 - **Data Source:** Open Food Facts API as initial product data source (custom `User-Agent` and safe error/fallback handling).
 - **Navigation (3 bottom tabs):**
   - Left: History (scanned products).
-  - Center: Barcode Scanner.
+  - Center: Barcode Scanner with a framing guide.
   - Right: Allergies management, with a gear icon in the top-right corner for Settings, Session actions, full Account/Data Deletion, and Legal.
-- **Permissions:** Camera permission (`NSCameraUsageDescription`) for scanning.
-- **Scan Result:** Product overview with a 3-stage traffic light status (OK, Not OK, Medium/Uncertain). The rating is conservative: OK only with complete product data and no match; traces and incomplete data are Uncertain.
+- **Permissions:** Camera permission (`NSCameraUsageDescription`) for scanning, with an explanation and a Settings shortcut when access is denied.
+- **Scan Result:** Product overview with a 3-stage traffic light status (OK, Not OK, Medium/Uncertain). The rating is conservative: OK only with complete product data and no match; traces and incomplete data are Uncertain. The result shows the reasons behind the rating, the product details, and the ingredients as a list.
 - **Missing Product Fallback:** Clear message that the product was not found, advising the user to check the packaging.
 - **Language:** English only for the MVP.
 - **Legal & Disclaimer:** Privacy, imprint, and disclaimer placed in the Legal section (via the gear icon), noting no medical advice and that packaging is binding.

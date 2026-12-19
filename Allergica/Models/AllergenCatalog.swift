@@ -7,10 +7,31 @@ nonisolated enum AllergenCatalog {
             key: "gluten", name: "Gluten", detail: "Wheat, rye, barley, oats", icon: "🌾",
             aliases: ["cereals", "coeliac", "celiac", "grain"], offTag: "en:gluten",
             children: [
-                Allergen(key: "gluten.wheat", name: "Wheat", detail: "Including spelt and kamut", aliases: ["spelt"]),
-                Allergen(key: "gluten.rye", name: "Rye"),
-                Allergen(key: "gluten.barley", name: "Barley"),
-                Allergen(key: "gluten.oats", name: "Oats")
+                Allergen(
+                    key: "gluten.wheat",
+                    name: "Wheat",
+                    detail: "Including spelt and kamut",
+                    aliases: ["spelt"],
+                    keywords: [
+                        "wheat",
+                        "spelt",
+                        "kamut",
+                        "weizen",
+                        "dinkel",
+                        "epeautre",
+                        "trigo",
+                        "espelta",
+                        "frumento",
+                        "farro"
+                    ]
+                ),
+                Allergen(key: "gluten.rye", name: "Rye", keywords: ["rye", "roggen", "seigle", "centeno", "segale"]),
+                Allergen(
+                    key: "gluten.barley",
+                    name: "Barley",
+                    keywords: ["barley", "gerste", "orge", "cebada", "orzo"]
+                ),
+                Allergen(key: "gluten.oats", name: "Oats", keywords: ["oat", "hafer", "avoine", "avena"])
             ]
         ),
         Allergen(
@@ -29,14 +50,30 @@ nonisolated enum AllergenCatalog {
             key: "tree_nuts", name: "Tree nuts", detail: "Almonds, hazelnuts, walnuts and more", icon: "🌰",
             aliases: ["nuts"], offTag: "en:nuts",
             children: [
-                Allergen(key: "tree_nuts.almonds", name: "Almonds"),
-                Allergen(key: "tree_nuts.hazelnuts", name: "Hazelnuts"),
-                Allergen(key: "tree_nuts.walnuts", name: "Walnuts"),
-                Allergen(key: "tree_nuts.cashews", name: "Cashews"),
-                Allergen(key: "tree_nuts.pecans", name: "Pecans"),
-                Allergen(key: "tree_nuts.brazil_nuts", name: "Brazil nuts"),
-                Allergen(key: "tree_nuts.pistachios", name: "Pistachios"),
-                Allergen(key: "tree_nuts.macadamia", name: "Macadamia")
+                Allergen(
+                    key: "tree_nuts.almonds",
+                    name: "Almonds",
+                    keywords: ["almond", "mandel", "amande", "almendra", "mandorla"]
+                ),
+                Allergen(
+                    key: "tree_nuts.hazelnuts",
+                    name: "Hazelnuts",
+                    keywords: ["hazelnut", "haselnu", "noisette", "avellana", "nocciol"]
+                ),
+                Allergen(key: "tree_nuts.walnuts", name: "Walnuts", keywords: ["walnut", "walnu", "nogal"]),
+                Allergen(
+                    key: "tree_nuts.cashews",
+                    name: "Cashews",
+                    keywords: ["cashew", "kaschu", "cajou", "anacardo", "anacardi"]
+                ),
+                Allergen(key: "tree_nuts.pecans", name: "Pecans", keywords: ["pecan", "pekan"]),
+                Allergen(
+                    key: "tree_nuts.brazil_nuts",
+                    name: "Brazil nuts",
+                    keywords: ["brazil nut", "paranu", "noix du bresil", "castana de brasil", "noce del brasile"]
+                ),
+                Allergen(key: "tree_nuts.pistachios", name: "Pistachios", keywords: ["pistach", "pistazi"]),
+                Allergen(key: "tree_nuts.macadamia", name: "Macadamia", keywords: ["macadamia"])
             ]
         ),
         Allergen(key: "celery", name: "Celery", icon: "🥬", offTag: "en:celery"),

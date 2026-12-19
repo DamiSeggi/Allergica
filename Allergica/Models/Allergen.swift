@@ -11,6 +11,9 @@ nonisolated struct Allergen: Identifiable, Hashable, Sendable {
     let icon: String?
     /// Alternative search terms, e.g. "dairy" for milk.
     let aliases: [String]
+    /// Ingredient-text terms that identify a sub-type (English, German, French, Spanish, Italian).
+    /// Matched at word starts, so "oat" matches "oats" but not "goat".
+    let keywords: [String]
     /// Matching Open Food Facts allergen tag, used by the compatibility check.
     let offTag: String?
     let children: [Allergen]
@@ -23,6 +26,7 @@ nonisolated struct Allergen: Identifiable, Hashable, Sendable {
         detail: String? = nil,
         icon: String? = nil,
         aliases: [String] = [],
+        keywords: [String] = [],
         offTag: String? = nil,
         children: [Allergen] = []
     ) {
@@ -31,6 +35,7 @@ nonisolated struct Allergen: Identifiable, Hashable, Sendable {
         self.detail = detail
         self.icon = icon
         self.aliases = aliases
+        self.keywords = keywords
         self.offTag = offTag
         self.children = children
     }

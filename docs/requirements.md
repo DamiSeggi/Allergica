@@ -5,7 +5,7 @@
 - **Allergy Profile:** Users select their allergies from a fixed list of the 14 EU main allergens, with sub-types where useful (e.g. almonds under tree nuts), during onboarding and in the Allergies tab. Selecting a main allergen covers all its sub-types. At least one allergy is required to finish onboarding; users who already have saved allergies skip it.
 - **Allergy Search & Icons:** The allergen list is searchable by name and common synonyms (e.g. "dairy" finds Milk), and every allergen has a small icon for quick recognition.
 - **Barcode Scanning:** Users can scan product barcodes from the center tab and view a compatibility summary.
-- **Compatibility Rating:** Classify products as OK, Not OK, or Medium/Uncertain based on stored allergies and available data.
+- **Compatibility Rating:** Classify products as OK, Not OK, or Medium/Uncertain based on stored allergies and available data. A selected allergen listed in the product data is Not OK. "May contain" traces, an allergen group whose specific type is unknown (e.g. nuts present, type not stated), unmappable allergen tags, and missing or incomplete ingredient or allergen data are Uncertain. OK requires complete data without any match. Sub-types are matched against the ingredient text (English, German, French, Spanish, Italian) at word starts.
 - **Fallback Handling:** Display a clear "not found" state with instructions to verify ingredients on the physical packaging.
 - **Scan History:** Store and display previously scanned products in the History tab.
 - **Settings & Legal:** Access session actions, full in-app account and data deletion, privacy policy, imprint, and medical/packaging disclaimer via the gear icon in the Allergies tab.

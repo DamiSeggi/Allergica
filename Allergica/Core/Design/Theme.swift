@@ -13,6 +13,8 @@ enum Theme {
         static let surface = Color(light: RGB(0.937, 0.945, 0.969), dark: RGB(0.105, 0.105, 0.118))
         static let separator = Color(light: RGB(0.89, 0.91, 0.94), dark: RGB(0.20, 0.20, 0.23))
         static let secondaryText = Color(light: RGB(0.36, 0.42, 0.52), dark: RGB(0.62, 0.63, 0.69))
+        /// Fill of a selected card, a light wash of the accent. Opaque, so it blends cleanly with `surface`.
+        static let selectedFill = Color(light: RGB(0.880, 0.913, 0.984), dark: RGB(0.092, 0.114, 0.175))
 
         static let statusOK = Color(light: RGB(0.13, 0.65, 0.36), dark: RGB(0.25, 0.78, 0.48))
         static let statusUncertain = Color(light: RGB(0.96, 0.65, 0.14), dark: RGB(1.0, 0.72, 0.28))
@@ -64,8 +66,6 @@ enum Theme {
         static let heroIcon: CGFloat = 56
         static let thumbnailSmall: CGFloat = 52
         static let thumbnailLarge: CGFloat = 72
-        static let thumbnailHero: CGFloat = 88
-        static let statusIcon: CGFloat = 34
         static let brandMark: CGFloat = 56
         static let splashLogo: CGFloat = 120
         static let emptyStateLogo: CGFloat = 80
@@ -78,6 +78,7 @@ enum Theme {
         static let standard = Animation.easeInOut(duration: 0.3)
         static let disclosure = Animation.easeInOut(duration: 0.35)
         static let scroll = Animation.easeInOut(duration: 0.4)
+        static let selection = Animation.snappy(duration: 0.2)
         static let swipe = Animation.snappy(duration: 0.25)
         static let swipeDrag = Animation.interactiveSpring(duration: 0.12)
 
@@ -94,7 +95,7 @@ enum Theme {
 }
 
 /// Red, green and blue components in the range 0...1.
-private struct RGB {
+private nonisolated struct RGB {
     let red: Double
     let green: Double
     let blue: Double
@@ -106,8 +107,9 @@ private struct RGB {
     }
 }
 
-private extension Color {
+private nonisolated extension Color {
     /// A color that resolves to `light` or `dark` depending on the current interface style.
+    /// Nonisolated because SwiftUI resolves colors off the main thread, e.g. while animating a fill.
     init(light: RGB, dark: RGB) {
         self.init(uiColor: UIColor { traits in
             let value = traits.userInterfaceStyle == .dark ? dark : light

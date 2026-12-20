@@ -80,17 +80,19 @@ struct DestructiveButtonStyle: ButtonStyle {
     }
 }
 
-/// One-point separator line in the theme's separator color.
-struct HairlineDivider: View {
-    var body: some View {
-        Rectangle()
-            .fill(Theme.Palette.separator)
-            .frame(height: 1)
-    }
-}
-
 /// Shared view modifiers.
 extension View {
+    /// Space above the first and below the last card of a scrolling list of cards.
+    func cardListMargins() -> some View {
+        contentMargins(.top, Theme.Spacing.sm, for: .scrollContent)
+            .contentMargins(.bottom, Theme.Spacing.md, for: .scrollContent)
+    }
+
+    /// Light wash of a color behind the content, used for rating-colored areas.
+    func tinted(_ color: Color, cornerRadius: CGFloat) -> some View {
+        background(color.opacity(0.12), in: RoundedRectangle(cornerRadius: cornerRadius))
+    }
+
     /// Soft card surface used for grouped content.
     func cardStyle() -> some View {
         padding(Theme.Spacing.md)

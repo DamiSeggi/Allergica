@@ -111,16 +111,14 @@ struct HistoryView: View {
                         }
                         .buttonStyle(.plain)
                     }
-                    .listRowSeparator(.visible, edges: .bottom)
-                    .listRowSeparatorTint(Theme.Palette.separator)
-                    .alignmentGuide(.listRowSeparatorLeading) { [inset = Theme.Spacing.md] in $0[.leading] + inset }
-                    .alignmentGuide(.listRowSeparatorTrailing) { [inset = Theme.Spacing.md] in $0[.trailing] - inset }
+                    .listRowSeparator(.hidden)
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets())
                 }
             }
             .listStyle(.plain)
-            .contentMargins(.bottom, Theme.Spacing.md, for: .scrollContent)
+            .listRowSpacing(Theme.Spacing.sm)
+            .cardListMargins()
             .scrollContentBackground(.hidden)
             .background(Theme.Palette.background)
             .refreshable { await history.load() }
@@ -177,20 +175,24 @@ struct HistoryView: View {
 
 // MARK: - Row
 
-/// One scan in the history list.
+/// One scan in the history list, as a card.
 private struct HistoryRow: View {
     let entry: HistoryEntry
     let status: CompatibilityStatus
 
     var body: some View {
         HStack(spacing: Theme.Spacing.md) {
-            ProductThumbnail(url: entry.imageURL, size: Theme.Size.thumbnailSmall)
+            ProductThumbnail(
+                url: entry.imageURL,
+                size: Theme.Size.thumbnailSmall,
+                backgroundColor: Theme.Palette.background
+            )
 
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 Text(entry.productName ?? String(localized: "Unknown product"))
                     .font(.headline)
                     .foregroundStyle(Theme.Palette.navy)
-                    .lineLimit(1)
+                    .lineLimit(2)
                 Text(subtitle)
                     .font(.caption)
                     .foregroundStyle(Theme.Palette.secondaryText)
@@ -199,9 +201,10 @@ private struct HistoryRow: View {
 
             Spacer(minLength: Theme.Spacing.sm)
 
-            StatusBadge(status: status)
+            StatusMark(status: status)
         }
-        .padding(.vertical, Theme.Spacing.md)
+        .padding(Theme.Spacing.md)
+        .background(Theme.Palette.surface, in: RoundedRectangle(cornerRadius: Theme.Radius.card))
         .contentShape(Rectangle())
     }
 
@@ -214,20 +217,21 @@ private struct HistoryRow: View {
     }
 }
 
-/// Colored pill with the status symbol and title.
-private struct StatusBadge: View {
+/// Status symbol with its title below, in the color of the rating.
+private struct StatusMark: View {
+    private static let minimumWidth: CGFloat = 56
+
     let status: CompatibilityStatus
 
     var body: some View {
-        HStack(spacing: Theme.Spacing.xs) {
+        VStack(spacing: Theme.Spacing.xxs) {
             Image(systemName: status.symbol)
+                .font(.title2)
             Text(status.title)
+                .font(.caption2.weight(.semibold))
         }
-        .font(.caption.weight(.semibold))
         .foregroundStyle(status.color)
-        .padding(.horizontal, Theme.Spacing.sm)
-        .padding(.vertical, Theme.Spacing.compact)
-        .background(status.color.opacity(0.12), in: Capsule())
+        .frame(minWidth: Self.minimumWidth)
         .accessibilityElement(children: .combine)
     }
 }

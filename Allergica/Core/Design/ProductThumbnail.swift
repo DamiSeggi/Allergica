@@ -5,6 +5,8 @@ struct ProductThumbnail: View {
     let url: URL?
     let size: CGFloat
     var cornerRadius: CGFloat = Theme.Radius.small
+    /// Behind the image and its placeholder; differs from the default where the thumbnail sits on a surface.
+    var backgroundColor: Color = Theme.Palette.surface
 
     var body: some View {
         AsyncImage(url: url) { image in
@@ -14,7 +16,7 @@ struct ProductThumbnail: View {
                 .foregroundStyle(Theme.Palette.secondaryText)
         }
         .frame(width: size, height: size)
-        .background(Theme.Palette.surface, in: RoundedRectangle(cornerRadius: cornerRadius))
+        .background(backgroundColor, in: RoundedRectangle(cornerRadius: cornerRadius))
         .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
         .accessibilityHidden(true)
     }

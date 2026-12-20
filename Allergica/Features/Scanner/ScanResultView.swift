@@ -105,32 +105,33 @@ struct ScanResultView: View {
 
 // MARK: - Subviews
 
-/// Status card at the top of the result.
+/// Status card at the top of the result: large symbol, headline and explanation.
 private struct StatusBanner: View {
     let status: CompatibilityStatus
     let headline: String
     let detail: String
-    @ScaledMetric(relativeTo: .title2) private var iconSize = Theme.Size.statusIcon
+    @ScaledMetric(relativeTo: .largeTitle) private var iconSize = Theme.Size.heroIcon
 
     var body: some View {
-        HStack(alignment: .top, spacing: Theme.Spacing.md) {
+        VStack(spacing: Theme.Spacing.md) {
             Image(systemName: status.symbol)
                 .font(.system(size: iconSize, weight: .semibold))
                 .foregroundStyle(status.color)
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+            VStack(spacing: Theme.Spacing.sm) {
                 Text(headline)
-                    .font(.title2.bold())
+                    .font(.title.bold())
                     .foregroundStyle(Theme.Palette.navy)
                 Text(detail)
                     .font(.subheadline)
                     .foregroundStyle(Theme.Palette.secondaryText)
             }
-            Spacer(minLength: 0)
+            .multilineTextAlignment(.center)
         }
-        .padding(Theme.Spacing.lg)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(status.color.opacity(0.12), in: RoundedRectangle(cornerRadius: Theme.Radius.card))
+        .padding(.horizontal, Theme.Spacing.lg)
+        .padding(.vertical, Theme.Spacing.md)
+        .frame(maxWidth: .infinity)
+        .tinted(status.color, cornerRadius: Theme.Radius.card)
         .accessibilityElement(children: .combine)
     }
 }
@@ -143,8 +144,8 @@ private struct ProductHeader: View {
         HStack(spacing: Theme.Spacing.md) {
             ProductThumbnail(
                 url: product.imageURL,
-                size: Theme.Size.thumbnailHero,
-                cornerRadius: Theme.Radius.card
+                size: Theme.Size.thumbnailLarge,
+                backgroundColor: Theme.Palette.background
             )
 
             VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
@@ -164,11 +165,12 @@ private struct ProductHeader: View {
             Spacer(minLength: 0)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .cardStyle()
         .accessibilityElement(children: .combine)
     }
 }
 
-/// The reasons behind the rating, one per line.
+/// The reasons behind the rating, one tinted row per reason.
 private struct ReasonList: View {
     let reasons: [CompatibilityResult.Reason]
 
@@ -184,11 +186,15 @@ private struct ReasonList: View {
                     Text(text(for: reason))
                         .font(.subheadline)
                         .foregroundStyle(Theme.Palette.navy)
+                    Spacer(minLength: 0)
                 }
+                .padding(.horizontal, Theme.Spacing.md)
+                .padding(.vertical, Theme.Spacing.sm)
+                .tinted(color(for: reason), cornerRadius: Theme.Radius.small)
+                .accessibilityElement(children: .combine)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .cardStyle()
     }
 
     private func color(for reason: CompatibilityResult.Reason) -> Color {

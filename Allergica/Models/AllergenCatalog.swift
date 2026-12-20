@@ -4,14 +4,18 @@ import Foundation
 nonisolated enum AllergenCatalog {
     static let all: [Allergen] = [
         Allergen(
-            key: "gluten", name: "Gluten", detail: "Wheat, rye, barley, oats", icon: "🌾",
-            aliases: ["cereals", "coeliac", "celiac", "grain"], offTag: "en:gluten",
+            key: "gluten", name: String(localized: "Gluten"), detail: String(localized: "Wheat, rye, barley, oats"),
+            icon: "🌾",
+            aliases: [
+                "cereals", "coeliac", "celiac", "grain", "getreide", "zöliakie", "céréales", "cœliaque",
+                "cereali", "celiachia"
+            ], offTag: "en:gluten",
             children: [
                 Allergen(
                     key: "gluten.wheat",
-                    name: "Wheat",
-                    detail: "Including spelt and kamut",
-                    aliases: ["spelt"],
+                    name: String(localized: "Wheat"),
+                    detail: String(localized: "Including spelt and kamut"),
+                    aliases: ["spelt", "weizen", "dinkel", "blé", "épeautre", "grano", "frumento", "farro"],
                     keywords: [
                         "wheat",
                         "spelt",
@@ -25,68 +29,187 @@ nonisolated enum AllergenCatalog {
                         "farro"
                     ]
                 ),
-                Allergen(key: "gluten.rye", name: "Rye", keywords: ["rye", "roggen", "seigle", "centeno", "segale"]),
+                Allergen(
+                    key: "gluten.rye",
+                    name: String(localized: "Rye"),
+                    aliases: ["roggen", "seigle", "segale"],
+                    keywords: ["rye", "roggen", "seigle", "centeno", "segale"]
+                ),
                 Allergen(
                     key: "gluten.barley",
-                    name: "Barley",
-                    keywords: ["barley", "gerste", "orge", "cebada", "orzo"]
+                    name: String(localized: "Barley"),
+                    aliases: ["gerste", "orge", "orzo"], keywords: ["barley", "gerste", "orge", "cebada", "orzo"]
                 ),
-                Allergen(key: "gluten.oats", name: "Oats", keywords: ["oat", "hafer", "avoine", "avena"])
+                Allergen(
+                    key: "gluten.oats",
+                    name: String(localized: "Oats"),
+                    aliases: ["hafer", "avoine", "avena"],
+                    keywords: ["oat", "hafer", "avoine", "avena"]
+                )
             ]
         ),
         Allergen(
-            key: "crustaceans", name: "Crustaceans", detail: "Shrimp, crab, lobster", icon: "🦐",
-            aliases: ["shellfish", "prawn"], offTag: "en:crustaceans"
-        ),
-        Allergen(key: "eggs", name: "Eggs", icon: "🥚", aliases: ["egg"], offTag: "en:eggs"),
-        Allergen(key: "fish", name: "Fish", icon: "🐟", offTag: "en:fish"),
-        Allergen(key: "peanuts", name: "Peanuts", icon: "🥜", aliases: ["groundnut"], offTag: "en:peanuts"),
-        Allergen(key: "soybeans", name: "Soy", detail: "Soybeans", icon: "🫘", aliases: ["soya"], offTag: "en:soybeans"),
-        Allergen(
-            key: "milk", name: "Milk", detail: "Including lactose", icon: "🥛",
-            aliases: ["dairy", "lactose", "cheese", "butter"], offTag: "en:milk"
+            key: "crustaceans", name: String(localized: "Crustaceans"),
+            detail: String(localized: "Shrimp, crab, lobster"), icon: "🦐",
+            aliases: [
+                "shellfish", "prawn", "krebstiere", "garnele", "krabbe", "hummer", "crustacés", "crevette",
+                "crabe", "homard", "crostacei", "gamberi", "granchio", "aragosta"
+            ],
+            offTag: "en:crustaceans"
         ),
         Allergen(
-            key: "tree_nuts", name: "Tree nuts", detail: "Almonds, hazelnuts, walnuts and more", icon: "🌰",
-            aliases: ["nuts"], offTag: "en:nuts",
+            key: "eggs",
+            name: String(localized: "Eggs"),
+            icon: "🥚",
+            aliases: ["egg", "ei", "eier", "œuf", "oeufs", "uova", "uovo"],
+            offTag: "en:eggs"
+        ),
+        Allergen(
+            key: "fish",
+            name: String(localized: "Fish"),
+            icon: "🐟",
+            aliases: ["fisch", "poisson", "pesce"],
+            offTag: "en:fish"
+        ),
+        Allergen(
+            key: "peanuts",
+            name: String(localized: "Peanuts"),
+            icon: "🥜",
+            aliases: ["groundnut", "erdnuss", "erdnüsse", "cacahuète", "arachide", "arachidi"],
+            offTag: "en:peanuts"
+        ),
+        Allergen(
+            key: "soybeans",
+            name: String(localized: "Soy"),
+            detail: String(localized: "Soybeans"),
+            icon: "🫘",
+            aliases: ["soya", "soja", "sojabohne", "soia"],
+            offTag: "en:soybeans"
+        ),
+        Allergen(
+            key: "milk", name: String(localized: "Milk"), detail: String(localized: "Including lactose"), icon: "🥛",
+            aliases: [
+                "dairy", "lactose", "cheese", "butter", "milch", "laktose", "käse", "molkerei", "lait",
+                "fromage", "beurre", "produits laitiers", "latte", "lattosio", "formaggio", "burro", "latticini"
+            ],
+            offTag: "en:milk"
+        ),
+        Allergen(
+            key: "tree_nuts", name: String(localized: "Tree nuts"),
+            detail: String(localized: "Almonds, hazelnuts, walnuts and more"), icon: "🌰",
+            aliases: ["nuts", "nüsse", "schalenfrüchte", "noix", "fruits à coque", "frutta a guscio", "noci"],
+            offTag: "en:nuts",
             children: [
                 Allergen(
                     key: "tree_nuts.almonds",
-                    name: "Almonds",
-                    keywords: ["almond", "mandel", "amande", "almendra", "mandorla"]
+                    name: String(localized: "Almonds"),
+                    aliases: ["mandeln", "amandes", "mandorle"], keywords: [
+                        "almond",
+                        "mandel",
+                        "amande",
+                        "almendra",
+                        "mandorla"
+                    ]
                 ),
                 Allergen(
                     key: "tree_nuts.hazelnuts",
-                    name: "Hazelnuts",
-                    keywords: ["hazelnut", "haselnu", "noisette", "avellana", "nocciol"]
+                    name: String(localized: "Hazelnuts"),
+                    aliases: ["haselnüsse", "noisettes", "nocciole"], keywords: [
+                        "hazelnut",
+                        "haselnu",
+                        "noisette",
+                        "avellana",
+                        "nocciol"
+                    ]
                 ),
-                Allergen(key: "tree_nuts.walnuts", name: "Walnuts", keywords: ["walnut", "walnu", "nogal"]),
+                Allergen(
+                    key: "tree_nuts.walnuts",
+                    name: String(localized: "Walnuts"),
+                    aliases: ["walnüsse", "noix", "noci"],
+                    keywords: ["walnut", "walnu", "nogal"]
+                ),
                 Allergen(
                     key: "tree_nuts.cashews",
-                    name: "Cashews",
-                    keywords: ["cashew", "kaschu", "cajou", "anacardo", "anacardi"]
+                    name: String(localized: "Cashews"),
+                    aliases: ["cashewnüsse", "noix de cajou", "anacardi"], keywords: [
+                        "cashew",
+                        "kaschu",
+                        "cajou",
+                        "anacardo",
+                        "anacardi"
+                    ]
                 ),
-                Allergen(key: "tree_nuts.pecans", name: "Pecans", keywords: ["pecan", "pekan"]),
+                Allergen(
+                    key: "tree_nuts.pecans",
+                    name: String(localized: "Pecans"),
+                    aliases: ["pekannüsse", "noix de pécan", "noci pecan"],
+                    keywords: ["pecan", "pekan"]
+                ),
                 Allergen(
                     key: "tree_nuts.brazil_nuts",
-                    name: "Brazil nuts",
-                    keywords: ["brazil nut", "paranu", "noix du bresil", "castana de brasil", "noce del brasile"]
+                    name: String(localized: "Brazil nuts"),
+                    aliases: ["paranüsse", "noix du brésil", "noci del brasile"], keywords: [
+                        "brazil nut",
+                        "paranu",
+                        "noix du bresil",
+                        "castana de brasil",
+                        "noce del brasile"
+                    ]
                 ),
-                Allergen(key: "tree_nuts.pistachios", name: "Pistachios", keywords: ["pistach", "pistazi"]),
-                Allergen(key: "tree_nuts.macadamia", name: "Macadamia", keywords: ["macadamia"])
+                Allergen(
+                    key: "tree_nuts.pistachios",
+                    name: String(localized: "Pistachios"),
+                    aliases: ["pistazien", "pistaches", "pistacchi"],
+                    keywords: ["pistach", "pistazi"]
+                ),
+                Allergen(key: "tree_nuts.macadamia", name: String(localized: "Macadamia"), keywords: ["macadamia"])
             ]
         ),
-        Allergen(key: "celery", name: "Celery", icon: "🥬", offTag: "en:celery"),
-        Allergen(key: "mustard", name: "Mustard", icon: "🫙", offTag: "en:mustard"),
-        Allergen(key: "sesame", name: "Sesame", icon: "🥯", aliases: ["tahini"], offTag: "en:sesame-seeds"),
         Allergen(
-            key: "sulphites", name: "Sulphites", detail: "Sulphur dioxide", icon: "🍷",
-            aliases: ["sulfites", "sulfur dioxide", "wine"], offTag: "en:sulphur-dioxide-and-sulphites"
+            key: "celery",
+            name: String(localized: "Celery"),
+            icon: "🥬",
+            aliases: ["sellerie", "céleri", "sedano"],
+            offTag: "en:celery"
         ),
-        Allergen(key: "lupin", name: "Lupin", icon: "🌸", aliases: ["lupine"], offTag: "en:lupin"),
         Allergen(
-            key: "molluscs", name: "Molluscs", detail: "Mussels, squid, snails", icon: "🦪",
-            aliases: ["shellfish", "oyster", "mussel"], offTag: "en:molluscs"
+            key: "mustard",
+            name: String(localized: "Mustard"),
+            icon: "🫙",
+            aliases: ["senf", "moutarde", "senape"],
+            offTag: "en:mustard"
+        ),
+        Allergen(
+            key: "sesame",
+            name: String(localized: "Sesame"),
+            icon: "🥯",
+            aliases: ["tahini", "sesam", "sésame", "sesamo"],
+            offTag: "en:sesame-seeds"
+        ),
+        Allergen(
+            key: "sulphites", name: String(localized: "Sulphites"), detail: String(localized: "Sulphur dioxide"),
+            icon: "🍷",
+            aliases: [
+                "sulfites", "sulfur dioxide", "wine", "sulfite", "schwefeldioxid", "wein", "dioxyde de soufre", "vin",
+                "solfiti", "anidride solforosa", "vino"
+            ],
+            offTag: "en:sulphur-dioxide-and-sulphites"
+        ),
+        Allergen(
+            key: "lupin",
+            name: String(localized: "Lupin"),
+            icon: "🌸",
+            aliases: ["lupine", "lupini"],
+            offTag: "en:lupin"
+        ),
+        Allergen(
+            key: "molluscs", name: String(localized: "Molluscs"), detail: String(localized: "Mussels, squid, snails"),
+            icon: "🦪",
+            aliases: [
+                "shellfish", "oyster", "mussel", "weichtiere", "muscheln", "schnecken", "tintenfisch", "mollusques",
+                "moules", "huîtres", "escargots", "molluschi", "cozze", "ostriche", "calamari"
+            ],
+            offTag: "en:molluscs"
         )
     ]
 
@@ -98,5 +221,12 @@ nonisolated enum AllergenCatalog {
     /// Human-readable name for a stored key; falls back to the key itself.
     static func displayName(forKey key: String) -> String {
         allergen(forKey: key)?.name ?? key
+    }
+
+    /// Name for use inside a sentence. German nouns keep their capital letter; other languages
+    /// write the name in lowercase.
+    static func inlineName(forKey key: String) -> String {
+        let name = displayName(forKey: key)
+        return Bundle.main.preferredLocalizations.first == "de" ? name : name.lowercased()
     }
 }

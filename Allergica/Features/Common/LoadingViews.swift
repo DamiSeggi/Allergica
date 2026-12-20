@@ -11,7 +11,7 @@ struct LoadingView: View {
 
 /// Floating progress card shown above content while an action is running.
 struct LoadingOverlay: View {
-    let title: String
+    let title: LocalizedStringResource
 
     var body: some View {
         VStack(spacing: Theme.Spacing.sm) {

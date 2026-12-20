@@ -7,6 +7,11 @@ struct AllergicaApp: App {
     @State private var authService = AuthService()
     @State private var allergyStore = AllergyStore()
     @State private var historyStore = HistoryStore()
+    @AppStorage(StorageKey.appearanceMode) private var appearance: AppearanceMode = .system
+
+    init() {
+        Theme.configureBarAppearance()
+    }
 
     var body: some Scene {
         WindowGroup {
@@ -16,6 +21,7 @@ struct AllergicaApp: App {
                 .environment(allergyStore)
                 .environment(historyStore)
                 .tint(Theme.Palette.accent)
+                .onChange(of: appearance, initial: true) { _, mode in mode.apply() }
         }
     }
 }

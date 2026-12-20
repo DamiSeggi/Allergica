@@ -8,18 +8,22 @@ struct DeleteAccountView: View {
     @AppStorage(StorageKey.hasCompletedOnboarding) private var hasCompletedOnboarding = false
     @State private var isConfirming = false
     @State private var isDeleting = false
-    @State private var errorMessage: String?
+    @State private var errorMessage: LocalizedStringResource?
 
     private let sections = [
         LegalSection(
-            heading: "What will be deleted",
-            body: "Your selected allergies, your complete scan history and your guest account "
-                + "are permanently removed from our servers."
+            heading: String(localized: "What will be deleted"),
+            body: String(localized: """
+            Your selected allergies, your complete scan history and your guest account \
+            are permanently removed from our servers.
+            """)
         ),
         LegalSection(
-            heading: "This can't be undone",
-            body: "Deleted data can't be restored. Afterwards, Allergica starts again with a new "
-                + "guest session and the setup."
+            heading: String(localized: "This can't be undone"),
+            body: String(localized: """
+            Deleted data can't be restored. Afterwards, Allergica starts again with a new \
+            guest session and the setup.
+            """)
         )
     ]
 
@@ -38,7 +42,11 @@ struct DeleteAccountView: View {
             .navigationBarBackButtonHidden(isDeleting)
             .interactiveDismissDisabled(isDeleting)
             .overlay { if isDeleting { LoadingOverlay(title: "Deleting…") } }
-            .confirmationDialog("Delete account and data?", isPresented: $isConfirming, titleVisibility: .visible) {
+            .confirmationDialog(
+                "Delete your account and data?",
+                isPresented: $isConfirming,
+                titleVisibility: .visible
+            ) {
                 Button("Delete everything", role: .destructive) {
                     Task { await deleteAccount() }
                 }
@@ -48,7 +56,7 @@ struct DeleteAccountView: View {
             .alert("Couldn't delete", isPresented: errorBinding) {
                 Button("OK", role: .cancel) {}
             } message: {
-                Text(errorMessage ?? "")
+                if let errorMessage { Text(errorMessage) }
             }
     }
 

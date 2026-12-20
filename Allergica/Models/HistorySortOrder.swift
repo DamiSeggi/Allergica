@@ -9,7 +9,7 @@ nonisolated enum HistorySortOrder: String, CaseIterable, Identifiable, Sendable 
 
     var id: String { rawValue }
 
-    var title: String {
+    var title: LocalizedStringResource {
         switch self {
         case .newestFirst: "Newest first"
         case .oldestFirst: "Oldest first"

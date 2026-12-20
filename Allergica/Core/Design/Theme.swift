@@ -1,18 +1,42 @@
 import SwiftUI
+import UIKit
 
-/// Design tokens for the Allergica look: white surfaces with blue / navy accents.
+/// Design tokens for the Allergica look: clean surfaces with blue / navy accents,
+/// in a light and a dark variant.
 enum Theme {
     enum Palette {
-        static let accent = Color(red: 0.145, green: 0.388, blue: 0.922) // blue
-        static let navy = Color(red: 0.043, green: 0.122, blue: 0.267) // dark blue
-        static let background = Color.white
-        static let surface = Color(red: 0.961, green: 0.969, blue: 0.984)
-        static let separator = Color(red: 0.89, green: 0.91, blue: 0.94)
-        static let secondaryText = Color(red: 0.36, green: 0.42, blue: 0.52)
+        /// Interactive accent (blue).
+        static let accent = Color(light: RGB(0.145, 0.388, 0.922), dark: RGB(0.36, 0.55, 1.0))
+        /// Primary text and icon color (dark blue in light mode, near white in dark mode).
+        static let navy = Color(light: RGB(0.043, 0.122, 0.267), dark: RGB(0.93, 0.95, 0.98))
+        static let background = Color(light: RGB(0.980, 0.984, 0.992), dark: RGB(0.055, 0.055, 0.063))
+        static let surface = Color(light: RGB(0.937, 0.945, 0.969), dark: RGB(0.105, 0.105, 0.118))
+        static let separator = Color(light: RGB(0.89, 0.91, 0.94), dark: RGB(0.20, 0.20, 0.23))
+        static let secondaryText = Color(light: RGB(0.36, 0.42, 0.52), dark: RGB(0.62, 0.63, 0.69))
 
-        static let statusOK = Color(red: 0.13, green: 0.65, blue: 0.36)
-        static let statusUncertain = Color(red: 0.96, green: 0.65, blue: 0.14)
-        static let statusNotOK = Color(red: 0.86, green: 0.21, blue: 0.27)
+        static let statusOK = Color(light: RGB(0.13, 0.65, 0.36), dark: RGB(0.25, 0.78, 0.48))
+        static let statusUncertain = Color(light: RGB(0.96, 0.65, 0.14), dark: RGB(1.0, 0.72, 0.28))
+        static let statusNotOK = Color(light: RGB(0.86, 0.21, 0.27), dark: RGB(0.93, 0.32, 0.37))
+    }
+
+    /// Gives navigation and tab bars the same solid background as the screens.
+    @MainActor
+    static func configureBarAppearance() {
+        let background = UIColor(Palette.background)
+
+        let navigation = UINavigationBarAppearance()
+        navigation.configureWithOpaqueBackground()
+        navigation.backgroundColor = background
+        navigation.shadowColor = nil
+        UINavigationBar.appearance().standardAppearance = navigation
+        UINavigationBar.appearance().scrollEdgeAppearance = navigation
+        UINavigationBar.appearance().compactAppearance = navigation
+
+        let tabBar = UITabBarAppearance()
+        tabBar.configureWithOpaqueBackground()
+        tabBar.backgroundColor = background
+        UITabBar.appearance().standardAppearance = tabBar
+        UITabBar.appearance().scrollEdgeAppearance = tabBar
     }
 
     enum Spacing {
@@ -44,5 +68,28 @@ enum Theme {
         static let standard = Animation.easeInOut(duration: 0.3)
         static let disclosure = Animation.easeInOut(duration: 0.35)
         static let scroll = Animation.easeInOut(duration: 0.4)
+    }
+}
+
+/// Red, green and blue components in the range 0...1.
+private struct RGB {
+    let red: Double
+    let green: Double
+    let blue: Double
+
+    init(_ red: Double, _ green: Double, _ blue: Double) {
+        self.red = red
+        self.green = green
+        self.blue = blue
+    }
+}
+
+private extension Color {
+    /// A color that resolves to `light` or `dark` depending on the current interface style.
+    init(light: RGB, dark: RGB) {
+        self.init(uiColor: UIColor { traits in
+            let value = traits.userInterfaceStyle == .dark ? dark : light
+            return UIColor(red: value.red, green: value.green, blue: value.blue, alpha: 1)
+        })
     }
 }

@@ -2,8 +2,8 @@ import SwiftUI
 
 /// Full-screen error notice with a retry action.
 struct ErrorStateView: View {
-    let title: String
-    let message: String
+    let title: LocalizedStringResource
+    let message: LocalizedStringResource
     var systemImage = "exclamationmark.triangle"
     let onRetry: () -> Void
 

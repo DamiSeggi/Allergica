@@ -10,17 +10,18 @@
 - **Navigation (3 bottom tabs):**
   - Left: History (scanned products, re-rated live against the current allergies, sortable by date, status or name, swipe to delete).
   - Center: Barcode Scanner with a framing guide.
-  - Right: Allergies management, with a gear icon in the top-right corner for Settings (guest session info, Legal pages, data sources, version) and a Critical section for full Account/Data Deletion.
+  - Right: Allergies management, with a gear icon in the top-right corner for Settings (guest session info, appearance and language preferences, Legal pages, data sources, version) and a Critical section for full Account/Data Deletion.
 - **Permissions:** Camera permission (`NSCameraUsageDescription`) for scanning, with an explanation and a Settings shortcut when access is denied.
 - **Scan Result:** Product overview with a 3-stage traffic light status (OK, Not OK, Medium/Uncertain). The rating is conservative: OK only with complete product data and no match; traces and incomplete data are Uncertain. The result shows the reasons behind the rating, the product details, and the ingredients as a list.
 - **Missing Product Fallback:** Clear message that the product was not found, advising the user to check the packaging.
-- **Language:** English only for the MVP.
+- **Languages:** English, German, French and Italian, following the system language by default, with a language choice in Settings (applied after restarting the app). Ingredient lists are shown as delivered by Open Food Facts and are not translated.
+- **Appearance:** Light and dark mode, following the system by default, with a System / Light / Dark choice in Settings.
 - **Legal & Disclaimer:** Privacy, imprint, and disclaimer placed in the Legal section (via the gear icon), noting no medical advice and that packaging is binding. Open Food Facts attribution and licenses are listed under Data sources.
 
 ## Out of Scope (Later)
 - Mandatory email/password login wall at launch (and Sign in with Apple).
-- Multi-language support / language switcher.
-- Dark Mode (light mode only for MVP).
+- Additional languages beyond English, German, French and Italian.
+- Translation of ingredient lists.
 - Offline mode / local cache as primary data store.
 - Android version.
 - iPad, macOS, and visionOS support.

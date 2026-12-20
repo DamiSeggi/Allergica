@@ -38,7 +38,7 @@ struct HistoryView: View {
         .alert("Couldn't delete", isPresented: deleteErrorBinding) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text(history.deleteErrorMessage ?? "")
+            if let message = history.deleteErrorMessage { Text(message) }
         }
     }
 
@@ -72,7 +72,12 @@ struct HistoryView: View {
         Menu {
             Picker("Sort by", selection: $sortOrder) {
                 ForEach(HistorySortOrder.allCases) { order in
-                    Label(order.title, systemImage: order.systemImage).tag(order)
+                    Label {
+                        Text(order.title)
+                    } icon: {
+                        Image(systemName: order.systemImage)
+                    }
+                    .tag(order)
                 }
             }
         } label: {
@@ -98,6 +103,7 @@ struct HistoryView: View {
                     .listRowSeparatorTint(Theme.Palette.separator)
                     .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
                     .alignmentGuide(.listRowSeparatorTrailing) { $0[.trailing] }
+                    .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets(top: 0, leading: Theme.Spacing.md, bottom: 0, trailing: Theme.Spacing.md))
                     .swipeActions(edge: .trailing) {
                         Button("Delete", systemImage: "trash", role: .destructive) {
@@ -109,6 +115,8 @@ struct HistoryView: View {
             }
             .listStyle(.plain)
             .contentMargins(.bottom, Theme.Spacing.md, for: .scrollContent)
+            .scrollContentBackground(.hidden)
+            .background(Theme.Palette.background)
             .refreshable { await history.load() }
             .disabled(isChecking)
             .onChange(of: sortOrder) {
@@ -159,7 +167,7 @@ private struct HistoryRow: View {
             ProductThumbnail(url: entry.imageURL, size: Theme.Size.thumbnailSmall)
 
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                Text(entry.productName ?? "Unknown product")
+                Text(entry.productName ?? String(localized: "Unknown product"))
                     .font(.headline)
                     .foregroundStyle(Theme.Palette.navy)
                     .lineLimit(1)

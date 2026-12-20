@@ -8,7 +8,7 @@ struct LegalSection: Identifiable {
     var id: String { (heading ?? "") + body }
 }
 
-/// Texts shown in the Legal section of the settings.
+/// Texts shown in the Legal section of the settings, in the app's current language.
 enum LegalContent {
     struct Document: Identifiable {
         let title: String
@@ -18,115 +18,26 @@ enum LegalContent {
         var id: String { title }
     }
 
-    static let documents = [privacy, imprint, disclaimer]
+    /// The four documents of one language.
+    struct Texts {
+        let dataSources: Document
+        let disclaimer: Document
+        let privacy: Document
+        let imprint: Document
+    }
 
-    static let dataSources = Document(
-        title: "Data sources",
-        systemImage: "externaldrive",
-        sections: [
-            LegalSection(
-                heading: "Open Food Facts",
-                body: "Product names, ingredients, allergen information and product images are provided by "
-                    + "Open Food Facts (openfoodfacts.org), a free and collaborative food database "
-                    + "maintained by a community of contributors."
-            ),
-            LegalSection(
-                heading: "Licenses",
-                body: "The Open Food Facts database is available under the Open Database License (ODbL). "
-                    + "Individual contents are available under the Database Contents License, "
-                    + "and product images are available under the Creative Commons Attribution-ShareAlike "
-                    + "license."
-            ),
-            LegalSection(
-                heading: "Accuracy",
-                body: "Because anyone can contribute, the data can be incomplete, outdated or incorrect. "
-                    + "Allergica is not affiliated with Open Food Facts. "
-                    + "Always check the packaging before you eat a product."
-            )
-        ]
-    )
+    static var documents: [Document] { [privacy, imprint, disclaimer] }
+    static var dataSources: Document { texts.dataSources }
+    static var disclaimer: Document { texts.disclaimer }
+    static var privacy: Document { texts.privacy }
+    static var imprint: Document { texts.imprint }
 
-    static let disclaimer = Document(
-        title: "Medical Disclaimer",
-        systemImage: "cross.case",
-        sections: [
-            LegalSection(
-                heading: "No medical advice",
-                body: "Allergica helps you check packaged food against your allergies. "
-                    + "It does not provide medical advice, diagnosis or treatment."
-            ),
-            LegalSection(
-                heading: "The packaging is binding",
-                body: "Always read the ingredients and allergen information on the product packaging "
-                    + "before you eat or give a product to someone else. The packaging takes precedence "
-                    + "over anything shown in this app."
-            ),
-            LegalSection(
-                heading: "Data can be wrong",
-                body: "Product data comes from Open Food Facts, a community-maintained database. "
-                    + "It can be incomplete, outdated or incorrect, and manufacturers may change recipes."
-            ),
-            LegalSection(
-                heading: "What the ratings mean",
-                body: "OK means that none of your selected allergens was found in the available data. "
-                    + "It is not a guarantee. Not OK means an allergen was found. Uncertain means the data "
-                    + "is missing, incomplete or ambiguous. If you are unsure, do not eat the product."
-            ),
-            LegalSection(
-                heading: "In an emergency",
-                body: "If you experience an allergic reaction, seek medical help immediately."
-            )
-        ]
-    )
-
-    static let privacy = Document(
-        title: "Privacy Policy",
-        systemImage: "hand.raised",
-        sections: [
-            LegalSection(
-                heading: "Guest use",
-                body: "Allergica works without an account. When you open the app, an anonymous guest "
-                    + "session is created. No name, email address or phone number is collected."
-            ),
-            LegalSection(
-                heading: "Data we store",
-                body: "Your selected allergies and your scan history (barcode, product name, brand, "
-                    + "product image link, rating and time of the scan) are stored on our backend "
-                    + "provider, Supabase, and are linked to your anonymous guest session."
-            ),
-            LegalSection(
-                heading: "Product lookups",
-                body: "When you scan a barcode, the barcode is sent to Open Food Facts to retrieve product "
-                    + "data. Open Food Facts receives your IP address as part of the request. "
-                    + "Your allergies are not sent to Open Food Facts."
-            ),
-            LegalSection(
-                heading: "Camera",
-                body: "The camera is only used to read barcodes. Images are processed on your device "
-                    + "and are neither stored nor transmitted."
-            ),
-            LegalSection(
-                heading: "Deletion",
-                body: "You can delete your guest account and all associated data at any time under "
-                    + "Settings > Delete account and data. This cannot be undone."
-            ),
-            LegalSection(
-                heading: "Contact",
-                body: "Damian Segginger\nIm Nebengraben 19\n4107 Ettingen BL\nSwitzerland\n\n"
-                    + "Email: damiansegginger@gmail.com"
-            )
-        ]
-    )
-
-    static let imprint = Document(
-        title: "Imprint",
-        systemImage: "building.2",
-        sections: [
-            LegalSection(
-                heading: nil,
-                body: "Damian Segginger\nIm Nebengraben 19\n4107 Ettingen BL\nSwitzerland\n\n"
-                    + "Email: damiansegginger@gmail.com"
-            )
-        ]
-    )
+    private static var texts: Texts {
+        switch Bundle.main.preferredLocalizations.first {
+        case "de": german
+        case "fr": french
+        case "it": italian
+        default: english
+        }
+    }
 }

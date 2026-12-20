@@ -33,9 +33,9 @@ struct ScanResultView: View {
     private var headline: String {
         switch outcome {
         case let .found(_, result):
-            result.status.title
-        case .notFound: "Product not found"
-        case .lookupFailed: "Couldn't check"
+            String(localized: result.status.title)
+        case .notFound: String(localized: "Product not found")
+        case .lookupFailed: String(localized: "Couldn't check")
         }
     }
 
@@ -44,16 +44,16 @@ struct ScanResultView: View {
         case let .found(_, result):
             switch result.status {
             case .ok:
-                "No selected allergens were found in the available product data."
+                String(localized: "No selected allergens were found in the available product data.")
             case .notOK:
-                "This product contains \(allergenNames(in: result)). Do not eat it."
+                String(localized: "This product contains \(allergenNames(in: result)). Do not eat it.")
             case .uncertain:
-                "We can't be sure this product is safe for you. Please check the packaging."
+                String(localized: "We can't be sure this product is safe for you. Please check the packaging.")
             }
         case .notFound:
-            "We couldn't find this barcode. Please check the ingredients on the packaging."
+            String(localized: "We couldn't find this barcode. Please check the ingredients on the packaging.")
         case let .lookupFailed(_, error):
-            "\(message(for: error)) Please check the ingredients on the packaging."
+            message(for: error) + " " + String(localized: "Please check the ingredients on the packaging.")
         }
     }
 
@@ -61,18 +61,18 @@ struct ScanResultView: View {
         let keys = result.reasons.compactMap { reason -> String? in
             if case let .contains(key) = reason { key } else { nil }
         }
-        return keys.map { AllergenCatalog.displayName(forKey: $0).lowercased() }
+        return keys.map { AllergenCatalog.inlineName(forKey: $0) }
             .formatted(.list(type: .and))
     }
 
     private func message(for error: ProductLookupError) -> String {
         switch error {
-        case .offline: "You seem to be offline."
-        case .timedOut: "The product database took too long to respond."
-        case .rateLimited: "Too many requests right now."
-        case .serverError: "The product database is currently unavailable."
-        case .invalidBarcode: "This isn't a valid product barcode."
-        case .invalidResponse: "The product data couldn't be read."
+        case .offline: String(localized: "You seem to be offline.")
+        case .timedOut: String(localized: "The product database took too long to respond.")
+        case .rateLimited: String(localized: "Too many requests right now.")
+        case .serverError: String(localized: "The product database is currently unavailable.")
+        case .invalidBarcode: String(localized: "This isn't a valid product barcode.")
+        case .invalidResponse: String(localized: "The product data couldn't be read.")
         }
     }
 
@@ -146,7 +146,7 @@ private struct ProductHeader: View {
             )
 
             VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                Text(product.name ?? "Unknown product")
+                Text(product.name ?? String(localized: "Unknown product"))
                     .font(.title3.bold())
                     .foregroundStyle(Theme.Palette.navy)
                     .lineLimit(3)
@@ -196,15 +196,15 @@ private struct ReasonList: View {
     private func text(for reason: CompatibilityResult.Reason) -> String {
         switch reason {
         case let .contains(key):
-            "Contains \(AllergenCatalog.displayName(forKey: key).lowercased())"
+            String(localized: "Contains \(AllergenCatalog.inlineName(forKey: key))")
         case let .mayContain(key):
-            "May contain traces of \(AllergenCatalog.displayName(forKey: key).lowercased())"
+            String(localized: "May contain traces of \(AllergenCatalog.inlineName(forKey: key))")
         case let .unspecifiedType(key):
-            "Contains \(AllergenCatalog.displayName(forKey: key).lowercased()), but the type isn't specified"
+            String(localized: "Contains \(AllergenCatalog.inlineName(forKey: key)), but the type isn't specified")
         case .incompleteProductData:
-            "Ingredient or allergen data is incomplete"
+            String(localized: "Ingredient or allergen data is incomplete")
         case .unrecognizedAllergenInfo:
-            "Some allergen information couldn't be interpreted"
+            String(localized: "Some allergen information couldn't be interpreted")
         }
     }
 

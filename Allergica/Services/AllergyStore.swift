@@ -17,7 +17,7 @@ final class AllergyStore {
     private(set) var selectedKeys: Set<String> = []
     private(set) var loadState: LoadState = .idle
     /// Set when saving a change failed; shown to the user and cleared on dismiss.
-    var saveErrorMessage: String?
+    var saveErrorMessage: LocalizedStringResource?
 
     private static let table = "allergies"
 

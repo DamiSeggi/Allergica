@@ -39,7 +39,7 @@ final class HistoryStore {
     private(set) var entries: [HistoryEntry] = []
     private(set) var loadState: LoadState = .idle
     /// Set when deleting an entry failed; shown to the user and cleared on dismiss.
-    var deleteErrorMessage: String?
+    var deleteErrorMessage: LocalizedStringResource?
 
     private let client = SupabaseProvider.client
     private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "Allergica", category: "history")

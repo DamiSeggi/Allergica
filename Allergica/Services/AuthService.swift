@@ -8,12 +8,15 @@ final class AuthService {
     enum State: Equatable {
         case loading
         case signedIn(userID: UUID)
-        case failed(message: String)
+        case failed(message: LocalizedStringResource)
     }
 
     private(set) var state: State = .loading
     /// Incremented whenever a new anonymous session replaces the previous one.
     private(set) var sessionGeneration = 0
+
+    private static let startFailedMessage: LocalizedStringResource =
+        "We couldn't start your session. Please check your connection and try again."
 
     private let auth = SupabaseProvider.client.auth
 
@@ -34,7 +37,7 @@ final class AuthService {
         } catch let error as AuthError where error.isInvalidSession {
             await startFreshSession()
         } catch {
-            state = .failed(message: "We couldn't start your session. Please check your connection and try again.")
+            state = .failed(message: Self.startFailedMessage)
         }
     }
 
@@ -52,7 +55,7 @@ final class AuthService {
             let session = try await auth.signInAnonymously()
             state = .signedIn(userID: session.user.id)
         } catch {
-            state = .failed(message: "We couldn't start your session. Please check your connection and try again.")
+            state = .failed(message: Self.startFailedMessage)
         }
     }
 }

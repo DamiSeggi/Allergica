@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Shared presentation of the traffic-light status.
 extension CompatibilityStatus {
-    var title: String {
+    var title: LocalizedStringResource {
         switch self {
         case .ok: "OK"
         case .notOK: "Not OK"

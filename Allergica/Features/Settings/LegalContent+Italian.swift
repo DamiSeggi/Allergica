@@ -1,0 +1,127 @@
+import Foundation
+
+extension LegalContent {
+    static let italian = Texts(
+        dataSources: italianDataSources,
+        disclaimer: italianDisclaimer,
+        privacy: italianPrivacy,
+        imprint: italianImprint
+    )
+
+    static let italianDataSources = LegalContent.Document(
+        title: "Fonti dei dati",
+        systemImage: "externaldrive",
+        sections: [
+            LegalSection(
+                heading: "Open Food Facts",
+                body: "I nomi dei prodotti, gli ingredienti, le informazioni sugli allergeni e le "
+                    + "immagini dei prodotti provengono da Open Food Facts (openfoodfacts.org), un "
+                    + "database alimentare libero e collaborativo gestito da una comunità di "
+                    + "collaboratori."
+            ),
+            LegalSection(
+                heading: "Licenze",
+                body: "Il database di Open Food Facts è disponibile con la licenza Open Database "
+                    + "License (ODbL). I singoli contenuti sono disponibili con la Database Contents "
+                    + "License e le immagini dei prodotti con la licenza Creative Commons "
+                    + "Attribuzione - Condividi allo stesso modo."
+            ),
+            LegalSection(
+                heading: "Accuratezza",
+                body: "Poiché chiunque può contribuire, i dati possono essere incompleti, non "
+                    + "aggiornati o errati. Allergica non è affiliata a Open Food Facts. Controlla "
+                    + "sempre la confezione prima di consumare un prodotto."
+            )
+        ]
+    )
+
+    static let italianDisclaimer = LegalContent.Document(
+        title: "Avvertenza medica",
+        systemImage: "cross.case",
+        sections: [
+            LegalSection(
+                heading: "Nessun parere medico",
+                body: "Allergica ti aiuta a confrontare gli alimenti confezionati con le tue "
+                    + "allergie. Non fornisce pareri medici, diagnosi o trattamenti."
+            ),
+            LegalSection(
+                heading: "Fa fede la confezione",
+                body: "Leggi sempre gli ingredienti e le informazioni sugli allergeni riportati sulla "
+                    + "confezione prima di consumare un prodotto o darlo a un'altra persona. La "
+                    + "confezione ha la precedenza su qualsiasi informazione mostrata in questa app."
+            ),
+            LegalSection(
+                heading: "I dati possono essere errati",
+                body: "I dati dei prodotti provengono da Open Food Facts, un database gestito dalla "
+                    + "comunità. Possono essere incompleti, non aggiornati o errati e i produttori "
+                    + "possono modificare le ricette."
+            ),
+            LegalSection(
+                heading: "Cosa significano le valutazioni",
+                body: "OK significa che nei dati disponibili non è stato trovato nessuno degli "
+                    + "allergeni selezionati. Non è una garanzia. Non OK significa che è stato "
+                    + "trovato un allergene. Incerto significa che i dati sono mancanti, incompleti o "
+                    + "ambigui. Se hai dubbi, non consumare il prodotto."
+            ),
+            LegalSection(
+                heading: "In caso di emergenza",
+                body: "Se hai una reazione allergica, rivolgiti immediatamente a un medico."
+            )
+        ]
+    )
+
+    static let italianPrivacy = LegalContent.Document(
+        title: "Informativa sulla privacy",
+        systemImage: "hand.raised",
+        sections: [
+            LegalSection(
+                heading: "Utilizzo come ospite",
+                body: "Allergica funziona senza account. All'apertura dell'app viene creata una "
+                    + "sessione ospite anonima. Non vengono raccolti nome, indirizzo e-mail o numero "
+                    + "di telefono."
+            ),
+            LegalSection(
+                heading: "Dati memorizzati",
+                body: "Le allergie selezionate e la cronologia delle scansioni (codice a barre, nome "
+                    + "del prodotto, marca, link all'immagine del prodotto, valutazione e ora della "
+                    + "scansione) sono memorizzate presso il nostro fornitore di backend, Supabase, e "
+                    + "collegate alla tua sessione ospite anonima."
+            ),
+            LegalSection(
+                heading: "Ricerca dei prodotti",
+                body: "Quando scansioni un codice a barre, questo viene inviato a Open Food Facts per "
+                    + "recuperare i dati del prodotto. Open Food Facts riceve il tuo indirizzo IP "
+                    + "come parte della richiesta. Le tue allergie non vengono inviate a Open Food "
+                    + "Facts."
+            ),
+            LegalSection(
+                heading: "Fotocamera",
+                body: "La fotocamera viene utilizzata solo per leggere i codici a barre. Le immagini "
+                    + "vengono elaborate sul tuo dispositivo e non vengono né salvate né trasmesse."
+            ),
+            LegalSection(
+                heading: "Eliminazione",
+                body: "Puoi eliminare in qualsiasi momento il tuo account ospite e tutti i dati "
+                    + "associati da Impostazioni > Elimina account e dati. L'operazione non può "
+                    + "essere annullata."
+            ),
+            LegalSection(
+                heading: "Contatto",
+                body: "Damian Segginger\nIm Nebengraben 19\n4107 Ettingen BL\nSvizzera\n\n"
+                    + "E-mail: damiansegginger@gmail.com"
+            )
+        ]
+    )
+
+    static let italianImprint = LegalContent.Document(
+        title: "Note legali",
+        systemImage: "building.2",
+        sections: [
+            LegalSection(
+                heading: nil,
+                body: "Damian Segginger\nIm Nebengraben 19\n4107 Ettingen BL\nSvizzera\n\n"
+                    + "E-mail: damiansegginger@gmail.com"
+            )
+        ]
+    )
+}

@@ -25,7 +25,7 @@ struct AllergenSelectionList: View {
         .alert("Couldn't save", isPresented: saveErrorBinding) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text(store.saveErrorMessage ?? "")
+            if let message = store.saveErrorMessage { Text(message) }
         }
     }
 

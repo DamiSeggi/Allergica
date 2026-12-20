@@ -1,7 +1,7 @@
 import Foundation
 
 /// Traffic-light outcome of checking a product against the user's allergies.
-nonisolated enum CompatibilityStatus: String, Equatable, Sendable {
+nonisolated enum CompatibilityStatus: String, Codable, Equatable, Sendable {
     case ok
     case notOK = "not_ok"
     case uncertain

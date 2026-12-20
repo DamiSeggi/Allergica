@@ -1,0 +1,60 @@
+import Foundation
+
+/// A stored scan from the user's history.
+nonisolated struct HistoryEntry: Identifiable, Equatable, Decodable, Sendable {
+    let id: UUID
+    let barcode: String
+    let productName: String?
+    let brand: String?
+    let imageURL: URL?
+    let status: CompatibilityStatus
+    let triggeredAllergens: [String]
+    let scannedAt: Date
+    /// Product data at scan time. All `nil` for entries saved without it.
+    let allergenTags: [String]?
+    let traceTags: [String]?
+    let ingredientsText: String?
+    let isIngredientsListComplete: Bool?
+
+    enum CodingKeys: String, CodingKey {
+        case id
+        case barcode
+        case productName = "product_name"
+        case brand
+        case imageURL = "image_url"
+        case status
+        case triggeredAllergens = "triggered_allergens"
+        case scannedAt = "scanned_at"
+        case allergenTags = "allergen_tags"
+        case traceTags = "trace_tags"
+        case ingredientsText = "ingredients_text"
+        case isIngredientsListComplete = "ingredients_complete"
+    }
+}
+
+/// Product snapshot and current rating of a stored scan.
+extension HistoryEntry {
+    /// The product data stored with the scan, if there is any.
+    var productSnapshot: Product? {
+        guard let isIngredientsListComplete else { return nil }
+        return Product(
+            barcode: barcode,
+            name: productName,
+            brand: brand,
+            imageURL: imageURL,
+            ingredientsText: ingredientsText,
+            allergenTags: allergenTags,
+            traceTags: traceTags ?? [],
+            isIngredientsListComplete: isIngredientsListComplete
+        )
+    }
+
+    /// Rates the stored product data against the current allergy selection.
+    /// Entries without product data keep a stored warning, but never a stored "OK".
+    func currentStatus(selectedKeys: Set<String>) -> CompatibilityStatus {
+        if let product = productSnapshot {
+            return CompatibilityChecker().evaluate(product, selectedKeys: selectedKeys).status
+        }
+        return status == .ok ? .uncertain : status
+    }
+}

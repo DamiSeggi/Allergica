@@ -13,12 +13,11 @@ final class ScannerViewModel {
     private(set) var phase: Phase = .scanning
     private(set) var outcome: ScanOutcome?
 
-    private let lookup: any ProductLookup
-    private let checker = CompatibilityChecker()
+    private let scanChecker: ScanChecker
     private var lookupTask: Task<Void, Never>?
 
-    init(lookup: any ProductLookup = OpenFoodFactsService(userAgent: AppConfig.userAgent)) {
-        self.lookup = lookup
+    init(scanChecker: ScanChecker = ScanChecker()) {
+        self.scanChecker = scanChecker
     }
 
     /// Starts a lookup for a scanned barcode. Ignored while another scan is in progress.
@@ -53,23 +52,10 @@ final class ScannerViewModel {
         outcome = nil
         phase = .loading(barcode: barcode)
         lookupTask = Task {
-            let result = await evaluate(barcode: barcode, selectedKeys: selectedKeys)
+            let result = await scanChecker.check(barcode: barcode, selectedKeys: selectedKeys)
             guard !Task.isCancelled else { return }
             outcome = result
             phase = .result
-        }
-    }
-
-    private func evaluate(barcode: String, selectedKeys: Set<String>) async -> ScanOutcome {
-        do {
-            guard let product = try await lookup.product(forBarcode: barcode) else {
-                return .notFound(barcode: barcode)
-            }
-            return .found(product, checker.evaluate(product, selectedKeys: selectedKeys))
-        } catch let error as ProductLookupError {
-            return .lookupFailed(barcode: barcode, error: error)
-        } catch {
-            return .lookupFailed(barcode: barcode, error: .invalidResponse)
         }
     }
 }

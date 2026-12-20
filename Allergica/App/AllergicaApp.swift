@@ -6,6 +6,7 @@ struct AllergicaApp: App {
     @State private var networkMonitor = NetworkMonitor()
     @State private var authService = AuthService()
     @State private var allergyStore = AllergyStore()
+    @State private var historyStore = HistoryStore()
 
     var body: some Scene {
         WindowGroup {
@@ -13,6 +14,7 @@ struct AllergicaApp: App {
                 .environment(networkMonitor)
                 .environment(authService)
                 .environment(allergyStore)
+                .environment(historyStore)
                 .tint(Theme.Palette.accent)
         }
     }

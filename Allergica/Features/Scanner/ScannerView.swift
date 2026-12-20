@@ -12,6 +12,7 @@ struct ScannerView: View {
     }
 
     @Environment(AllergyStore.self) private var allergies
+    @Environment(HistoryStore.self) private var history
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.openURL) private var openURL
     @State private var model = ScannerViewModel()
@@ -30,6 +31,11 @@ struct ScannerView: View {
             model.cancel()
         }
         .task { await refreshCameraAccess() }
+        .onChange(of: model.outcome) { _, outcome in
+            if let outcome {
+                Task { await history.add(outcome) }
+            }
+        }
         .onChange(of: scenePhase) { _, newPhase in
             if newPhase == .active, cameraAccess == .denied {
                 Task { await refreshCameraAccess() }
@@ -141,4 +147,5 @@ struct ScannerView: View {
 #Preview {
     ScannerView()
         .environment(AllergyStore())
+        .environment(HistoryStore())
 }

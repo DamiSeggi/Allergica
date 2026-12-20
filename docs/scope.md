@@ -8,7 +8,7 @@
 - **Allergen Catalog:** Fixed list of the 14 EU main allergens with sub-types where useful, searchable by name and synonyms, with icons.
 - **Data Source:** Open Food Facts API as initial product data source (custom `User-Agent` and safe error/fallback handling).
 - **Navigation (3 bottom tabs):**
-  - Left: History (scanned products).
+  - Left: History (scanned products, re-rated live against the current allergies, sortable by date, status or name, swipe to delete).
   - Center: Barcode Scanner with a framing guide.
   - Right: Allergies management, with a gear icon in the top-right corner for Settings, Session actions, full Account/Data Deletion, and Legal.
 - **Permissions:** Camera permission (`NSCameraUsageDescription`) for scanning, with an explanation and a Settings shortcut when access is denied.

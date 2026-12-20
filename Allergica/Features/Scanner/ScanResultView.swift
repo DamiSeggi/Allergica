@@ -33,11 +33,7 @@ struct ScanResultView: View {
     private var headline: String {
         switch outcome {
         case let .found(_, result):
-            switch result.status {
-            case .ok: "OK"
-            case .notOK: "Not OK"
-            case .uncertain: "Uncertain"
-            }
+            result.status.title
         case .notFound: "Product not found"
         case .lookupFailed: "Couldn't check"
         }
@@ -117,9 +113,9 @@ private struct StatusBanner: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: Theme.Spacing.md) {
-            Image(systemName: symbol)
+            Image(systemName: status.symbol)
                 .font(.system(size: Theme.Size.statusIcon, weight: .semibold))
-                .foregroundStyle(color)
+                .foregroundStyle(status.color)
             VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                 Text(headline)
                     .font(.title2.bold())
@@ -132,24 +128,8 @@ private struct StatusBanner: View {
         }
         .padding(Theme.Spacing.lg)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(color.opacity(0.12), in: RoundedRectangle(cornerRadius: Theme.Radius.card))
+        .background(status.color.opacity(0.12), in: RoundedRectangle(cornerRadius: Theme.Radius.card))
         .accessibilityElement(children: .combine)
-    }
-
-    private var color: Color {
-        switch status {
-        case .ok: Theme.Palette.statusOK
-        case .notOK: Theme.Palette.statusNotOK
-        case .uncertain: Theme.Palette.statusUncertain
-        }
-    }
-
-    private var symbol: String {
-        switch status {
-        case .ok: "checkmark.circle.fill"
-        case .notOK: "xmark.octagon.fill"
-        case .uncertain: "exclamationmark.triangle.fill"
-        }
     }
 }
 

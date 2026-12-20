@@ -16,6 +16,7 @@
 - **Missing Product Fallback:** Clear message that the product was not found, advising the user to check the packaging.
 - **Languages:** English, German, French and Italian, following the system language by default, with a language choice in Settings (applied after restarting the app). Ingredient lists are shown as delivered by Open Food Facts and are not translated.
 - **Appearance:** Light and dark mode, following the system by default, with a System / Light / Dark choice in Settings.
+- **Branding:** App icon, launch screen and in-app logo.
 - **Legal & Disclaimer:** Privacy, imprint, and disclaimer placed in the Legal section (via the gear icon), noting no medical advice and that packaging is binding. Open Food Facts attribution and licenses are listed under Data sources.
 
 ## Out of Scope (Later)

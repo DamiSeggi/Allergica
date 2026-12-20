@@ -19,6 +19,7 @@
 - **Localization:** UI copy, allergen names and search synonyms, rating reasons, error messages and legal texts in English, German, French and Italian, following the system language by default. Settings offers System or one of the four languages; a change applies after restarting the app. Ingredient lists stay in the language provided by Open Food Facts. Translations live in String Catalogs; a test checks that every key exists in all four languages.
 - **Platform:** iPhone only, minimum iOS 26.0, portrait orientation. No iPad, macOS, or visionOS targets.
 - **Appearance:** Light and dark mode with adaptive colors. The app follows the system setting by default; Settings offers System, Light and Dark.
+- **Branding:** App icon (light, dark and tinted), the logo on the launch screen and during startup (at least 1.5 seconds), in onboarding, in the empty history and as the Scan tab icon.
 - **Safety Notice:** Emphasize that the app does not provide medical advice and product packaging remains binding.
 
 ---

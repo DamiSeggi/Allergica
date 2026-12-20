@@ -104,6 +104,7 @@ struct ScannerView: View {
             .buttonStyle(PrimaryButtonStyle())
             .padding(.horizontal, Theme.Spacing.xl)
         }
+        .background(Theme.Palette.background)
     }
 
     // MARK: - State

@@ -62,6 +62,9 @@ enum Theme {
         static let thumbnailLarge: CGFloat = 72
         static let thumbnailHero: CGFloat = 88
         static let statusIcon: CGFloat = 34
+        static let brandMark: CGFloat = 56
+        static let splashLogo: CGFloat = 120
+        static let emptyStateLogo: CGFloat = 80
     }
 
     enum Motion {

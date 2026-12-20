@@ -17,7 +17,7 @@ struct MainTabView: View {
                 .tag(Tab.history)
 
             ScannerView()
-                .tabItem { Label("Scan", systemImage: "barcode.viewfinder") }
+                .tabItem { Label("Scan", image: .scanTabIcon) }
                 .tag(Tab.scan)
 
             AllergiesView()

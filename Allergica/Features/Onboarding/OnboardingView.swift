@@ -8,12 +8,15 @@ struct OnboardingView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                Text("Select your allergies so we can check products for you. You can change this anytime.")
-                    .font(.body)
-                    .foregroundStyle(Theme.Palette.secondaryText)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, Theme.Spacing.lg)
-                    .padding(.top, Theme.Spacing.sm)
+                HStack(spacing: Theme.Spacing.md) {
+                    BrandMark()
+                    Text("Select your allergies so we can check products for you. You can change this anytime.")
+                        .font(.body)
+                        .foregroundStyle(Theme.Palette.secondaryText)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .padding(.horizontal, Theme.Spacing.lg)
+                .padding(.top, Theme.Spacing.sm)
 
                 AllergenSelectionList()
 

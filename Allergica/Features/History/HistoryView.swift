@@ -59,8 +59,7 @@ struct HistoryView: View {
             case .loaded:
                 PlaceholderView(
                     title: "No scans yet",
-                    message: "Products you scan will appear here.",
-                    systemImage: "clock.arrow.circlepath"
+                    message: "Products you scan will appear here."
                 )
             }
         } else {

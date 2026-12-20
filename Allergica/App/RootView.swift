@@ -1,6 +1,7 @@
 import SwiftUI
 
 /// Gate between the offline notice, session start, onboarding and the main app UI.
+/// The logo stays visible for a minimum time while the app starts.
 struct RootView: View {
     @Environment(NetworkMonitor.self) private var network
     @Environment(AuthService.self) private var auth
@@ -8,8 +9,26 @@ struct RootView: View {
     @AppStorage(StorageKey.hasCompletedOnboarding) private var hasCompletedOnboarding = false
     /// Whether onboarding is shown. Resolved once, after the first successful allergy load.
     @State private var isOnboarding: Bool?
+    @State private var isSplashFinished = false
+
+    private static let minimumSplashDuration: Duration = .seconds(1.5)
 
     var body: some View {
+        content
+            .overlay {
+                if !isSplashFinished {
+                    SplashView()
+                        .transition(.opacity)
+                }
+            }
+            .animation(Theme.Motion.standard, value: isSplashFinished)
+            .task {
+                try? await Task.sleep(for: Self.minimumSplashDuration)
+                isSplashFinished = true
+            }
+    }
+
+    @ViewBuilder private var content: some View {
         if network.isOnline {
             sessionContent
                 .task { await auth.start() }
@@ -24,7 +43,7 @@ struct RootView: View {
     @ViewBuilder private var sessionContent: some View {
         switch auth.state {
         case .loading:
-            LoadingView()
+            SplashView()
         case .signedIn:
             allergyContent
                 .task { await loadAllergies() }
@@ -38,7 +57,7 @@ struct RootView: View {
     @ViewBuilder private var allergyContent: some View {
         switch allergies.loadState {
         case .idle, .loading:
-            LoadingView()
+            SplashView()
         case .failed:
             ErrorStateView(
                 title: "Couldn't load your allergies",
@@ -49,7 +68,7 @@ struct RootView: View {
         case .loaded:
             switch isOnboarding {
             case .none:
-                LoadingView()
+                SplashView()
             case .some(true):
                 OnboardingView {
                     hasCompletedOnboarding = true

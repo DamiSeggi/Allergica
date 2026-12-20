@@ -10,12 +10,17 @@ struct HistoryView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var scanChecker = ScanChecker()
     @State private var isChecking = false
+    @State private var openRowID: UUID?
     @State private var reopenedOutcome: ScanOutcome?
     @AppStorage("historySortOrder") private var sortOrder: HistorySortOrder = .newestFirst
 
     var body: some View {
         NavigationStack {
             content
+                .animation(
+                    Theme.Motion.resolved(Theme.Motion.standard, reduceMotion: reduceMotion),
+                    value: history.entries.isEmpty
+                )
                 .navigationTitle("History")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
@@ -93,24 +98,25 @@ struct HistoryView: View {
         ScrollViewReader { proxy in
             List {
                 ForEach(sortedEntries) { entry in
-                    Button {
-                        Task { await recheck(barcode: entry.barcode) }
-                    } label: {
-                        HistoryRow(entry: entry, status: entry.currentStatus(selectedKeys: allergies.selectedKeys))
+                    SwipeToDeleteRow(id: entry.id, openRowID: $openRowID) {
+                        withAnimation(Theme.Motion.resolved(Theme.Motion.standard, reduceMotion: reduceMotion)) {
+                            history.delete(entry)
+                        }
+                    } content: {
+                        Button {
+                            handleTap(on: entry)
+                        } label: {
+                            HistoryRow(entry: entry, status: entry.currentStatus(selectedKeys: allergies.selectedKeys))
+                                .padding(.horizontal, Theme.Spacing.md)
+                        }
+                        .buttonStyle(.plain)
                     }
-                    .buttonStyle(.plain)
                     .listRowSeparator(.visible, edges: .bottom)
                     .listRowSeparatorTint(Theme.Palette.separator)
-                    .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
-                    .alignmentGuide(.listRowSeparatorTrailing) { $0[.trailing] }
+                    .alignmentGuide(.listRowSeparatorLeading) { [inset = Theme.Spacing.md] in $0[.leading] + inset }
+                    .alignmentGuide(.listRowSeparatorTrailing) { [inset = Theme.Spacing.md] in $0[.trailing] - inset }
                     .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets(top: 0, leading: Theme.Spacing.md, bottom: 0, trailing: Theme.Spacing.md))
-                    .swipeActions(edge: .trailing) {
-                        Button("Delete", systemImage: "trash", role: .destructive) {
-                            Task { await history.delete(entry) }
-                        }
-                        .labelStyle(.iconOnly)
-                    }
+                    .listRowInsets(EdgeInsets())
                 }
             }
             .listStyle(.plain)
@@ -119,6 +125,11 @@ struct HistoryView: View {
             .background(Theme.Palette.background)
             .refreshable { await history.load() }
             .disabled(isChecking)
+            .onScrollPhaseChange { _, phase in
+                if phase == .interacting {
+                    openRowID = nil
+                }
+            }
             .onChange(of: sortOrder) {
                 if let first = sortedEntries.first {
                     withAnimation(Theme.Motion.resolved(Theme.Motion.scroll, reduceMotion: reduceMotion)) {
@@ -130,6 +141,15 @@ struct HistoryView: View {
     }
 
     // MARK: - Actions
+
+    /// A tap closes a revealed delete button first; otherwise it opens the product.
+    private func handleTap(on entry: HistoryEntry) {
+        if openRowID != nil {
+            openRowID = nil
+        } else {
+            Task { await recheck(barcode: entry.barcode) }
+        }
+    }
 
     /// Re-checks a product so the rating reflects the current allergy selection.
     private func recheck(barcode: String) async {

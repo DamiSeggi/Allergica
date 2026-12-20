@@ -85,16 +85,23 @@ final class HistoryStore {
         }
     }
 
-    func delete(_ entry: HistoryEntry) async {
-        let previous = entries
-        entries.removeAll { $0.id == entry.id }
+    /// Removes the entry from the list right away, so the change can be animated, then deletes it
+    /// on the server. The entry is put back if that request fails.
+    func delete(_ entry: HistoryEntry) {
+        guard let index = entries.firstIndex(where: { $0.id == entry.id }) else { return }
+        entries.remove(at: index)
+        Task { await deleteOnServer(entry, previousIndex: index) }
+    }
+
+    private func deleteOnServer(_ entry: HistoryEntry, previousIndex: Int) async {
         do {
             try await client.from(Self.table)
                 .delete()
                 .eq("id", value: entry.id.uuidString)
                 .execute()
         } catch {
-            entries = previous
+            logger.error("Deleting history entry failed: \(error.localizedDescription)")
+            entries.insert(entry, at: min(previousIndex, entries.count))
             deleteErrorMessage = "The entry couldn't be deleted. Please try again."
         }
     }

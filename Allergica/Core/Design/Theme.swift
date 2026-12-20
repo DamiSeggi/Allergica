@@ -69,12 +69,21 @@ enum Theme {
         static let brandMark: CGFloat = 56
         static let splashLogo: CGFloat = 120
         static let emptyStateLogo: CGFloat = 80
+        static let swipeButton: CGFloat = 68
+        static let swipeCircle: CGFloat = 52
     }
 
     enum Motion {
         static let standard = Animation.easeInOut(duration: 0.3)
         static let disclosure = Animation.easeInOut(duration: 0.35)
         static let scroll = Animation.easeInOut(duration: 0.4)
+        static let swipe = Animation.snappy(duration: 0.25)
+        static let swipeDrag = Animation.interactiveSpring(duration: 0.12)
+
+        /// Soft bounce back after a swipe is released, continuing at the speed of the finger.
+        static func swipeRelease(velocity: Double) -> Animation {
+            .interpolatingSpring(duration: 0.4, bounce: 0.25, initialVelocity: velocity)
+        }
 
         /// The animation to use, or `nil` when the user prefers reduced motion.
         static func resolved(_ animation: Animation, reduceMotion: Bool) -> Animation? {

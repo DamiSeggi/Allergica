@@ -21,6 +21,7 @@
 - **Appearance:** Light and dark mode with adaptive colors. The app follows the system setting by default; Settings offers System, Light and Dark.
 - **Branding:** App icon (light, dark and tinted), the logo on the launch screen and during startup (at least 1.5 seconds), in onboarding, in the empty history and as the Scan tab icon.
 - **Accessibility:** Button labels keep a contrast of at least 4.5:1 in both modes, large symbols scale with Dynamic Type, decorative images are hidden from VoiceOver, expandable sections announce their state, and Reduce Motion turns off the app's animations.
+- **Privacy Manifest:** `PrivacyInfo.xcprivacy` declares the collected data (health data, product interaction, user ID; no tracking) and the use of `UserDefaults`.
 - **Safety Notice:** Emphasize that the app does not provide medical advice and product packaging remains binding.
 
 ---

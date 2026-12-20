@@ -21,7 +21,7 @@ private struct ActionButtonBody: View {
 /// Filled, full-width primary action button.
 struct PrimaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
-        ActionButtonBody(configuration: configuration, fill: Theme.Palette.accent, foreground: .white)
+        ActionButtonBody(configuration: configuration, fill: Theme.Palette.actionFill, foreground: .white)
     }
 }
 
@@ -34,10 +34,14 @@ struct NoHighlightButtonStyle: ButtonStyle {
 
 /// Disclosure style for sections that expand in place: trailing chevron, no pressed-state highlight.
 struct InlineDisclosureStyle: DisclosureGroupStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     func makeBody(configuration: Configuration) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             Button {
-                withAnimation(Theme.Motion.disclosure) { configuration.isExpanded.toggle() }
+                withAnimation(Theme.Motion.resolved(Theme.Motion.disclosure, reduceMotion: reduceMotion)) {
+                    configuration.isExpanded.toggle()
+                }
             } label: {
                 HStack {
                     configuration.label
@@ -46,10 +50,12 @@ struct InlineDisclosureStyle: DisclosureGroupStyle {
                         .font(.caption.weight(.bold))
                         .foregroundStyle(Theme.Palette.secondaryText)
                         .rotationEffect(.degrees(configuration.isExpanded ? 180 : 0))
+                        .accessibilityHidden(true)
                 }
                 .contentShape(Rectangle())
             }
             .buttonStyle(NoHighlightButtonStyle())
+            .accessibilityValue(configuration.isExpanded ? "Expanded" : "Collapsed")
 
             ExpandableContent(isExpanded: configuration.isExpanded) {
                 configuration.content
@@ -70,7 +76,7 @@ struct SecondaryButtonStyle: ButtonStyle {
 /// Filled, full-width button for irreversible actions.
 struct DestructiveButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
-        ActionButtonBody(configuration: configuration, fill: Theme.Palette.statusNotOK, foreground: .white)
+        ActionButtonBody(configuration: configuration, fill: Theme.Palette.destructiveFill, foreground: .white)
     }
 }
 

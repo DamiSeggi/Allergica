@@ -110,12 +110,14 @@ private struct StatusBanner: View {
     let status: CompatibilityStatus
     let headline: String
     let detail: String
+    @ScaledMetric(relativeTo: .title2) private var iconSize = Theme.Size.statusIcon
 
     var body: some View {
         HStack(alignment: .top, spacing: Theme.Spacing.md) {
             Image(systemName: status.symbol)
-                .font(.system(size: Theme.Size.statusIcon, weight: .semibold))
+                .font(.system(size: iconSize, weight: .semibold))
                 .foregroundStyle(status.color)
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                 Text(headline)
                     .font(.title2.bold())

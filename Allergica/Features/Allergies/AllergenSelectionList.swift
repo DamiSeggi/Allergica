@@ -5,6 +5,7 @@ struct AllergenSelectionList: View {
     @Environment(AllergyStore.self) private var store
     @State private var query = ""
     @State private var expandedKeys: Set<String> = []
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var results: [Allergen] {
         AllergenCatalog.all.filter { $0.matches(query) }
@@ -95,7 +96,7 @@ struct AllergenSelectionList: View {
     }
 
     private func toggleExpanded(_ allergen: Allergen) {
-        withAnimation(Theme.Motion.disclosure) {
+        withAnimation(Theme.Motion.resolved(Theme.Motion.disclosure, reduceMotion: reduceMotion)) {
             if expandedKeys.contains(allergen.key) {
                 expandedKeys.remove(allergen.key)
             } else {
@@ -187,6 +188,7 @@ private struct AllergenRow: View {
             .font(.caption.weight(.bold))
             .foregroundStyle(Theme.Palette.secondaryText)
             .rotationEffect(.degrees(isExpanded ? 180 : 0))
+            .accessibilityHidden(true)
             .frame(width: 20)
             .padding(.trailing, Theme.Spacing.md)
     }

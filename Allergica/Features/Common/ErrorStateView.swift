@@ -6,12 +6,14 @@ struct ErrorStateView: View {
     let message: LocalizedStringResource
     var systemImage = "exclamationmark.triangle"
     let onRetry: () -> Void
+    @ScaledMetric(relativeTo: .largeTitle) private var iconSize = Theme.Size.heroIcon
 
     var body: some View {
         VStack(spacing: Theme.Spacing.lg) {
             Image(systemName: systemImage)
-                .font(.system(size: Theme.Size.heroIcon))
+                .font(.system(size: iconSize))
                 .foregroundStyle(Theme.Palette.accent)
+                .accessibilityHidden(true)
 
             VStack(spacing: Theme.Spacing.sm) {
                 Text(title)

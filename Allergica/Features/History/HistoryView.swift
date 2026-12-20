@@ -7,6 +7,7 @@ struct HistoryView: View {
 
     @Environment(HistoryStore.self) private var history
     @Environment(AllergyStore.self) private var allergies
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var scanChecker = ScanChecker()
     @State private var isChecking = false
     @State private var reopenedOutcome: ScanOutcome?
@@ -120,7 +121,7 @@ struct HistoryView: View {
             .disabled(isChecking)
             .onChange(of: sortOrder) {
                 if let first = sortedEntries.first {
-                    withAnimation(Theme.Motion.scroll) {
+                    withAnimation(Theme.Motion.resolved(Theme.Motion.scroll, reduceMotion: reduceMotion)) {
                         proxy.scrollTo(first.id, anchor: .top)
                     }
                 }

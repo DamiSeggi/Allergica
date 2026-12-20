@@ -17,6 +17,10 @@ enum Theme {
         static let statusOK = Color(light: RGB(0.13, 0.65, 0.36), dark: RGB(0.25, 0.78, 0.48))
         static let statusUncertain = Color(light: RGB(0.96, 0.65, 0.14), dark: RGB(1.0, 0.72, 0.28))
         static let statusNotOK = Color(light: RGB(0.86, 0.21, 0.27), dark: RGB(0.93, 0.32, 0.37))
+
+        /// Fill behind white button labels. Identical in both modes so the label contrast stays above 4.5:1.
+        static let actionFill = Color(light: RGB(0.145, 0.388, 0.922), dark: RGB(0.145, 0.388, 0.922))
+        static let destructiveFill = Color(light: RGB(0.86, 0.21, 0.27), dark: RGB(0.86, 0.21, 0.27))
     }
 
     /// Gives navigation and tab bars the same solid background as the screens.
@@ -71,6 +75,11 @@ enum Theme {
         static let standard = Animation.easeInOut(duration: 0.3)
         static let disclosure = Animation.easeInOut(duration: 0.35)
         static let scroll = Animation.easeInOut(duration: 0.4)
+
+        /// The animation to use, or `nil` when the user prefers reduced motion.
+        static func resolved(_ animation: Animation, reduceMotion: Bool) -> Animation? {
+            reduceMotion ? nil : animation
+        }
     }
 }
 

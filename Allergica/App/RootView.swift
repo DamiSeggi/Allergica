@@ -10,6 +10,7 @@ struct RootView: View {
     /// Whether onboarding is shown. Resolved once, after the first successful allergy load.
     @State private var isOnboarding: Bool?
     @State private var isSplashFinished = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private static let minimumSplashDuration: Duration = .seconds(1.5)
 
@@ -21,7 +22,10 @@ struct RootView: View {
                         .transition(.opacity)
                 }
             }
-            .animation(Theme.Motion.standard, value: isSplashFinished)
+            .animation(
+                Theme.Motion.resolved(Theme.Motion.standard, reduceMotion: reduceMotion),
+                value: isSplashFinished
+            )
             .task {
                 try? await Task.sleep(for: Self.minimumSplashDuration)
                 isSplashFinished = true

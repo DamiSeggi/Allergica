@@ -13,6 +13,9 @@ struct RootView: View {
         if network.isOnline {
             sessionContent
                 .task { await auth.start() }
+                .onChange(of: auth.sessionGeneration) {
+                    isOnboarding = nil
+                }
         } else {
             OfflineView(onRetry: network.retry)
         }

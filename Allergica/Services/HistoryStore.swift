@@ -60,6 +60,12 @@ final class HistoryStore {
         }
     }
 
+    /// Clears all local state, e.g. after the account was deleted.
+    func reset() {
+        entries = []
+        loadState = .idle
+    }
+
     /// Stores a finished scan. Failed lookups are not scans and are not stored.
     func add(_ outcome: ScanOutcome) async {
         guard let row = Self.row(for: outcome) else { return }

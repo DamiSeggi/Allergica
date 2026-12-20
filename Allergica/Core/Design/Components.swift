@@ -67,6 +67,13 @@ struct SecondaryButtonStyle: ButtonStyle {
     }
 }
 
+/// Filled, full-width button for irreversible actions.
+struct DestructiveButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        ActionButtonBody(configuration: configuration, fill: Theme.Palette.statusNotOK, foreground: .white)
+    }
+}
+
 /// One-point separator line in the theme's separator color.
 struct HairlineDivider: View {
     var body: some View {

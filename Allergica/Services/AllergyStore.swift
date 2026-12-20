@@ -34,6 +34,12 @@ final class AllergyStore {
         }
     }
 
+    /// Clears all local state, e.g. after the account was deleted.
+    func reset() {
+        selectedKeys = []
+        loadState = .idle
+    }
+
     func isSelected(_ allergen: Allergen) -> Bool {
         selectedKeys.contains(allergen.key)
     }

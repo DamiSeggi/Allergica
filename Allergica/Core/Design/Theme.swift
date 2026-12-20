@@ -71,6 +71,7 @@ enum Theme {
         static let emptyStateLogo: CGFloat = 80
         static let swipeButton: CGFloat = 68
         static let swipeCircle: CGFloat = 52
+        static let minimumTapTarget: CGFloat = 44
     }
 
     enum Motion {

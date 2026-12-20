@@ -2,7 +2,7 @@ import AVFoundation
 import SwiftUI
 import VisionKit
 
-/// Scan tab: live camera view, result sheet and the camera access states.
+/// Scan tab: live camera view, manual barcode entry, result sheet and the camera access states.
 struct ScannerView: View {
     private enum CameraAccess {
         case undetermined
@@ -18,6 +18,9 @@ struct ScannerView: View {
     @State private var model = ScannerViewModel()
     @State private var cameraAccess: CameraAccess = .undetermined
     @State private var isVisible = false
+    @State private var isEnteringBarcode = false
+    /// Typed barcode that is looked up once the entry sheet has closed, so the two sheets don't overlap.
+    @State private var submittedBarcode: String?
 
     var body: some View {
         NavigationStack {
@@ -41,6 +44,12 @@ struct ScannerView: View {
                 Task { await refreshCameraAccess() }
             }
         }
+        .sheet(isPresented: $isEnteringBarcode, onDismiss: checkSubmittedBarcode) {
+            ManualBarcodeSheet { barcode in
+                submittedBarcode = barcode
+                isEnteringBarcode = false
+            }
+        }
         .sheet(item: resultBinding) { outcome in
             ScanResultView(
                 outcome: outcome,
@@ -61,56 +70,93 @@ struct ScannerView: View {
         case .denied:
             deniedView
         case .unsupported:
-            PlaceholderView(
-                title: "Scanning isn't available",
-                message: "This device can't scan barcodes with the camera.",
-                systemImage: "camera.metering.unknown"
-            )
+            unsupportedView
         }
     }
 
     private var scanner: some View {
-        VStack(spacing: Theme.Spacing.md) {
+        VStack(spacing: Theme.Spacing.sm) {
             ZStack {
-                BarcodeScannerView(isScanning: isScanning, onScan: handleScan)
+                BarcodeScannerView(isScanning: isScanning, onScan: lookUp)
                 ScanFrameOverlay()
-                if case .loading = model.phase {
-                    LoadingOverlay(title: "Checking product…")
-                }
+                loadingOverlay
             }
+            .overlay(alignment: .top) { scanHint }
             .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.camera))
             .sensoryFeedback(.impact, trigger: model.phase)
 
-            Text("Align the barcode within the frame.")
-                .font(.subheadline)
-                .foregroundStyle(Theme.Palette.secondaryText)
+            manualEntryLink(isCameraAvailable: true)
         }
-        .padding(Theme.Spacing.md)
+        .padding([.horizontal, .top], Theme.Spacing.md)
+        .padding(.bottom, Theme.Spacing.sm)
         .background(Theme.Palette.background)
     }
 
+    private var scanHint: some View {
+        Text("Align the barcode within the frame.")
+            .font(.subheadline)
+            .foregroundStyle(Theme.Palette.navy)
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, Theme.Spacing.md)
+            .padding(.vertical, Theme.Spacing.sm)
+            .background(.regularMaterial, in: Capsule())
+            .padding(Theme.Spacing.md)
+    }
+
     private var deniedView: some View {
-        VStack(spacing: Theme.Spacing.lg) {
-            PlaceholderView(
-                title: "Camera access needed",
-                message: "Allow camera access in Settings to scan product barcodes.",
-                systemImage: "camera.fill"
-            )
+        viewWithoutCamera(PlaceholderView(
+            title: "Camera access needed",
+            message: "Allow camera access in Settings to scan product barcodes.",
+            systemImage: "camera.fill"
+        )) {
             Button("Open Settings") {
                 if let url = URL(string: UIApplication.openSettingsURLString) {
                     openURL(url)
                 }
             }
             .buttonStyle(PrimaryButtonStyle())
-            .padding(.horizontal, Theme.Spacing.xl)
         }
+    }
+
+    private var unsupportedView: some View {
+        viewWithoutCamera(PlaceholderView(
+            title: "Scanning isn't available",
+            message: "This device can't scan barcodes with the camera.",
+            systemImage: "camera.metering.unknown"
+        )) {}
+    }
+
+    /// Layout of the states without a camera: explanation, own actions and manual entry.
+    private func viewWithoutCamera(
+        _ placeholder: PlaceholderView,
+        @ViewBuilder actions: () -> some View
+    ) -> some View {
+        VStack(spacing: Theme.Spacing.md) {
+            placeholder
+            actions()
+            manualEntryLink(isCameraAvailable: false)
+        }
+        .padding(.horizontal, Theme.Spacing.md)
+        .padding(.bottom, Theme.Spacing.md)
         .background(Theme.Palette.background)
+        .overlay { loadingOverlay }
+    }
+
+    private func manualEntryLink(isCameraAvailable: Bool) -> some View {
+        ManualEntryLink(isCameraAvailable: isCameraAvailable) { isEnteringBarcode = true }
+            .disabled(model.phase != .scanning)
+    }
+
+    @ViewBuilder private var loadingOverlay: some View {
+        if case .loading = model.phase {
+            LoadingOverlay(title: "Checking product…")
+        }
     }
 
     // MARK: - State
 
     private var isScanning: Bool {
-        isVisible && model.phase == .scanning
+        isVisible && !isEnteringBarcode && submittedBarcode == nil && model.phase == .scanning
     }
 
     private var resultBinding: Binding<ScanOutcome?> {
@@ -122,8 +168,14 @@ struct ScannerView: View {
         )
     }
 
-    private func handleScan(_ barcode: String) {
-        model.scan(barcode, selectedKeys: allergies.selectedKeys)
+    private func lookUp(_ barcode: String) {
+        model.lookUp(barcode, selectedKeys: allergies.selectedKeys)
+    }
+
+    private func checkSubmittedBarcode() {
+        guard let barcode = submittedBarcode else { return }
+        submittedBarcode = nil
+        lookUp(barcode)
     }
 
     private func refreshCameraAccess() async {

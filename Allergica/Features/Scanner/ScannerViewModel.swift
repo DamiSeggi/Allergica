@@ -20,8 +20,8 @@ final class ScannerViewModel {
         self.scanChecker = scanChecker
     }
 
-    /// Starts a lookup for a scanned barcode. Ignored while another scan is in progress.
-    func scan(_ barcode: String, selectedKeys: Set<String>) {
+    /// Starts a lookup for a scanned or typed barcode. Ignored while another one is in progress or shown.
+    func lookUp(_ barcode: String, selectedKeys: Set<String>) {
         guard phase == .scanning else { return }
         start(barcode: barcode, selectedKeys: selectedKeys)
     }

@@ -9,7 +9,7 @@
 - **Data Source:** Open Food Facts API as initial product data source (custom `User-Agent` and safe error/fallback handling).
 - **Navigation (3 bottom tabs):**
   - Left: History (scanned products, re-rated live against the current allergies, sortable by date, status or name, swipe to delete).
-  - Center: Barcode Scanner with a framing guide.
+  - Center: Barcode Scanner with a framing guide and manual barcode entry.
   - Right: Allergies management, with a gear icon in the top-right corner for Settings (guest session info, appearance and language preferences, Legal pages, data sources, version) and a Critical section for full Account/Data Deletion.
 - **Permissions:** Camera permission (`NSCameraUsageDescription`) for scanning, with an explanation and a Settings shortcut when access is denied.
 - **Scan Result:** Product overview with a 3-stage traffic light status (OK, Not OK, Medium/Uncertain). The rating is conservative: OK only with complete product data and no match; traces and incomplete data are Uncertain. The result shows the reasons behind the rating, the product details, and the ingredients as a list.

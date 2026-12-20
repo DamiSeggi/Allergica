@@ -48,8 +48,7 @@ nonisolated struct OpenFoodFactsService: ProductLookup {
     // MARK: - Request
 
     private func makeRequest(barcode: String) throws -> URLRequest {
-        // EAN-8, UPC-A, EAN-13 and GTIN-14 are 8 to 14 digits.
-        guard (8 ... 14).contains(barcode.count), barcode.allSatisfy(\.isASCIIDigit) else {
+        guard Barcode.isValid(barcode) else {
             throw ProductLookupError.invalidBarcode
         }
         var components = URLComponents(
@@ -145,11 +144,5 @@ private nonisolated extension String? {
             return nil
         }
         return trimmed
-    }
-}
-
-private nonisolated extension Character {
-    var isASCIIDigit: Bool {
-        isASCII && isNumber
     }
 }

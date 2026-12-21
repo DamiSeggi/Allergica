@@ -12,7 +12,7 @@ struct HistoryView: View {
     @State private var isChecking = false
     @State private var openRowID: UUID?
     @State private var reopenedOutcome: ScanOutcome?
-    @AppStorage("historySortOrder") private var sortOrder: HistorySortOrder = .newestFirst
+    @State private var sortOrder: HistorySortOrder = .newestFirst
 
     var body: some View {
         NavigationStack {
@@ -31,6 +31,8 @@ struct HistoryView: View {
                 .overlay { if isChecking { LoadingOverlay(title: "Checking product…") } }
         }
         .task { await history.load() }
+        // The sort order applies to one visit; leaving the tab restores the default.
+        .onDisappear { sortOrder = .newestFirst }
         .sheet(item: $reopenedOutcome) { outcome in
             ScanResultView(
                 outcome: outcome,

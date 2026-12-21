@@ -3,6 +3,7 @@ import SwiftUI
 /// Searchable list of all allergens, shared by onboarding and the Allergies tab.
 struct AllergenSelectionList: View {
     @Environment(AllergyStore.self) private var store
+    @Environment(NetworkMonitor.self) private var network
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var query = ""
     @State private var expandedKeys: Set<String> = []
@@ -51,6 +52,12 @@ struct AllergenSelectionList: View {
                 }
             }
             .padding(.horizontal, Theme.Spacing.md)
+            // The selection is saved online, so without a connection it can only be looked at. The buttons use
+            // a style without its own dimming, and the list is dimmed as one layer, so overlapping parts such as
+            // the ring and the filling of a selection mark keep the same color.
+            .disabled(!network.isOnline)
+            .compositingGroup()
+            .opacity(network.isOnline ? 1 : Theme.Opacity.disabled)
         }
         .cardListMargins()
         .scrollDismissesKeyboard(.interactively)
@@ -248,7 +255,7 @@ private struct SelectionMark: View {
             .frame(minWidth: Theme.Size.minimumTapTarget, minHeight: Theme.Size.minimumTapTarget)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(NoHighlightButtonStyle())
         .sensoryFeedback(.selection, trigger: isOn)
         .accessibilityLabel(name)
         .accessibilityValue(hasSelectedTypes ? "Some types selected" : "")
@@ -272,7 +279,7 @@ private struct TypeChip: View {
                 .foregroundStyle(isSelected ? Color.white : Theme.Palette.navy)
                 .background(Capsule().fill(isSelected ? Theme.Palette.accent : Theme.Palette.background))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(NoHighlightButtonStyle())
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
@@ -296,4 +303,5 @@ private struct AllergenIcon: View {
         AllergenSelectionList()
     }
     .environment(AllergyStore())
+    .environment(NetworkMonitor())
 }

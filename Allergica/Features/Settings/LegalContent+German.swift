@@ -83,10 +83,12 @@ extension LegalContent {
             ),
             LegalSection(
                 heading: "Gespeicherte Daten",
-                body: "Deine ausgewählten Allergien und dein Scanverlauf (Barcode, Produktname, "
-                    + "Marke, Link zum Produktbild, Bewertung und Zeitpunkt des Scans) werden bei "
-                    + "unserem Backend-Anbieter Supabase gespeichert und sind mit deiner anonymen "
-                    + "Gastsitzung verknüpft."
+                body: "Deine ausgewählten Allergien, deine Favoriten und dein Scanverlauf (Barcode, "
+                    + "Produktname, Marke, Link zum Produktbild, Bewertung und Zeitpunkt des Scans) "
+                    + "werden bei unserem Backend-Anbieter Supabase gespeichert und sind mit deiner "
+                    + "anonymen Gastsitzung verknüpft. Eine Kopie liegt zusätzlich auf deinem Gerät, "
+                    + "damit die App deinen Verlauf auch ohne Internetverbindung anzeigen kann. Sie "
+                    + "ist nicht in Geräte-Backups enthalten und wird mit deinem Konto gelöscht."
             ),
             LegalSection(
                 heading: "Produktabfragen",

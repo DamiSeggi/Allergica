@@ -63,6 +63,11 @@ enum Theme {
         static let camera: CGFloat = 24
     }
 
+    enum Opacity {
+        /// Controls that can't be used right now.
+        static let disabled = 0.5
+    }
+
     enum Size {
         static let heroIcon: CGFloat = 56
         static let thumbnailSmall: CGFloat = 52

@@ -1,7 +1,7 @@
 import Foundation
 
 /// A stored scan from the user's history.
-nonisolated struct HistoryEntry: Identifiable, Equatable, Decodable, Sendable {
+nonisolated struct HistoryEntry: Identifiable, Equatable, Codable, Sendable {
     let id: UUID
     let barcode: String
     let productName: String?

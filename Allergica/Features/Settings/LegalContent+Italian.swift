@@ -82,10 +82,13 @@ extension LegalContent {
             ),
             LegalSection(
                 heading: "Dati memorizzati",
-                body: "Le allergie selezionate e la cronologia delle scansioni (codice a barre, nome "
-                    + "del prodotto, marca, link all'immagine del prodotto, valutazione e ora della "
-                    + "scansione) sono memorizzate presso il nostro fornitore di backend, Supabase, e "
-                    + "collegate alla tua sessione ospite anonima."
+                body: "Le allergie selezionate, i prodotti preferiti e la cronologia delle scansioni "
+                    + "(codice a barre, nome del prodotto, marca, link all'immagine del prodotto, "
+                    + "valutazione e ora della scansione) sono memorizzati presso il nostro fornitore "
+                    + "di backend, Supabase, e collegati alla tua sessione ospite anonima. Una copia è "
+                    + "conservata anche sul tuo dispositivo, così l'app può mostrare la cronologia senza "
+                    + "connessione internet. Non è inclusa nei backup del dispositivo e viene eliminata "
+                    + "insieme al tuo account."
             ),
             LegalSection(
                 heading: "Ricerca dei prodotti",

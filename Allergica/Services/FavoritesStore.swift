@@ -42,6 +42,7 @@ private nonisolated struct FavoriteInsert: Encodable, Sendable {
 @Observable
 final class FavoritesStore {
     private static let table = "favorite_products"
+    private static let cacheName = "favorites"
     private static let updateFailedMessage: LocalizedStringResource =
         "Your favorites couldn't be updated. Please try again."
 
@@ -50,6 +51,7 @@ final class FavoritesStore {
     var saveErrorMessage: LocalizedStringResource?
 
     private let client = SupabaseProvider.client
+    private let cache = OfflineCache.shared
     private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "Allergica", category: "favorites")
 
     func isFavorite(barcode: String) -> Bool {
@@ -63,14 +65,30 @@ final class FavoritesStore {
                 .order("created_at", ascending: false)
                 .execute()
                 .value
+            persist()
         } catch {
             logger.error("Loading favorites failed: \(error.localizedDescription)")
+            // Without favorites on screen, the copy saved on the device is shown instead.
+            if favorites.isEmpty {
+                restoreFromCache()
+            }
         }
+    }
+
+    private func restoreFromCache() {
+        guard let saved = cache.load([FavoriteProduct].self, named: Self.cacheName) else { return }
+        favorites = saved
+    }
+
+    /// Saves the favorites for the offline view.
+    private func persist() {
+        cache.save(favorites, named: Self.cacheName)
     }
 
     /// Clears all local state, e.g. after the account was deleted.
     func reset() {
         favorites = []
+        cache.remove(Self.cacheName)
     }
 
     /// Adds or removes the product right away, so the change can be animated, then syncs it with the
@@ -78,9 +96,11 @@ final class FavoritesStore {
     func toggle(_ product: Product) {
         if let index = favorites.firstIndex(where: { $0.barcode == product.barcode }) {
             let favorite = favorites.remove(at: index)
+            persist()
             Task { await removeOnServer(favorite, previousIndex: index) }
         } else {
             favorites.insert(FavoriteProduct(product: product), at: 0)
+            persist()
             Task { await addOnServer(product) }
         }
     }
@@ -93,6 +113,7 @@ final class FavoritesStore {
         } catch {
             logger.error("Adding favorite failed: \(error.localizedDescription)")
             favorites.removeAll { $0.barcode == product.barcode }
+            persist()
             saveErrorMessage = Self.updateFailedMessage
         }
     }
@@ -106,6 +127,7 @@ final class FavoritesStore {
         } catch {
             logger.error("Removing favorite failed: \(error.localizedDescription)")
             favorites.insert(favorite, at: min(previousIndex, favorites.count))
+            persist()
             saveErrorMessage = Self.updateFailedMessage
         }
     }

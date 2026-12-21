@@ -26,4 +26,5 @@ struct AllergiesView: View {
 #Preview {
     AllergiesView()
         .environment(AllergyStore())
+        .environment(NetworkMonitor())
 }

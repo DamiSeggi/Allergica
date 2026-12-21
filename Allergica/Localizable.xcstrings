@@ -668,6 +668,35 @@
         }
       }
     },
+    "Connect to the internet to scan products. Your history is still available.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbinde dich mit dem Internet, um Produkte zu scannen. Dein Verlauf bleibt verfügbar."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect to the internet to scan products. Your history is still available."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connectez-vous à internet pour scanner des produits. Votre historique reste disponible."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connettiti a internet per scansionare i prodotti. La cronologia resta disponibile."
+          }
+        }
+      }
+    },
     "Contains %@": {
       "extractionState": "manual",
       "localizations": {
@@ -2205,6 +2234,35 @@
         }
       }
     },
+    "No saved history": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein gespeicherter Verlauf"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No saved history"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun historique enregistré"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna cronologia salvata"
+          }
+        }
+      }
+    },
     "No scans yet": {
       "extractionState": "manual",
       "localizations": {
@@ -2408,6 +2466,35 @@
         }
       }
     },
+    "Offline. Changes are disabled.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offline. Änderungen sind deaktiviert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offline. Changes are disabled."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hors ligne. Modifications désactivées."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offline. Modifiche disattivate."
+          }
+        }
+      }
+    },
     "Oldest first": {
       "extractionState": "manual",
       "localizations": {
@@ -2462,6 +2549,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apri Impostazioni"
+          }
+        }
+      }
+    },
+    "Open the history once with an internet connection to see it here offline.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne den Verlauf einmal mit Internet, dann ist er hier auch offline verfügbar."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the history once with an internet connection to see it here offline."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez l'historique une fois avec internet pour le voir ici hors ligne."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri la cronologia una volta con internet per vederla qui anche offline."
           }
         }
       }
@@ -3042,6 +3158,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "La scansione non è disponibile"
+          }
+        }
+      }
+    },
+    "Scanning needs the internet": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scannen braucht Internet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scanning needs the internet"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le scan nécessite internet"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La scansione richiede internet"
           }
         }
       }

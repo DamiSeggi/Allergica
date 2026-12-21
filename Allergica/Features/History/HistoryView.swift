@@ -13,6 +13,7 @@ struct HistoryView: View {
     @Environment(HistoryStore.self) private var history
     @Environment(AllergyStore.self) private var allergies
     @Environment(FavoritesStore.self) private var favorites
+    @Environment(NetworkMonitor.self) private var network
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var scanChecker = ScanChecker()
     @State private var isChecking = false
@@ -116,7 +117,7 @@ struct HistoryView: View {
                 ContentUnavailableView.search(text: query)
             } else {
                 FavoritesList(favorites: visibleFavorites) { favorite in
-                    Task { await recheck(barcode: favorite.barcode) }
+                    open(barcode: favorite.barcode, saved: favorite.product)
                 }
                 .disabled(isChecking)
             }
@@ -128,6 +129,12 @@ struct HistoryView: View {
         switch history.loadState {
         case .idle, .loading:
             LoadingView()
+        case .failed where !network.isOnline:
+            PlaceholderView(
+                title: "No saved history",
+                message: "Open the history once with an internet connection to see it here offline.",
+                systemImage: "wifi.slash"
+            )
         case .failed:
             ErrorStateView(
                 title: "Couldn't load your history",
@@ -173,7 +180,7 @@ struct HistoryView: View {
         ScrollViewReader { proxy in
             List {
                 ForEach(entries) { entry in
-                    SwipeToDeleteRow(id: entry.id, openRowID: $openRowID) {
+                    SwipeToDeleteRow(id: entry.id, openRowID: $openRowID, isEnabled: network.isOnline) {
                         withAnimation(Theme.Motion.resolved(Theme.Motion.standard, reduceMotion: reduceMotion)) {
                             history.delete(entry)
                         }
@@ -233,7 +240,17 @@ struct HistoryView: View {
         if openRowID != nil {
             openRowID = nil
         } else {
-            Task { await recheck(barcode: entry.barcode) }
+            open(barcode: entry.barcode, saved: entry.productSnapshot)
+        }
+    }
+
+    /// Opens the product with a fresh lookup. Without a connection, the saved product data is rated instead.
+    private func open(barcode: String, saved: Product?) {
+        if !network.isOnline, let saved {
+            let result = CompatibilityChecker().evaluate(saved, selectedKeys: allergies.selectedKeys)
+            reopenedOutcome = .found(saved, result)
+        } else {
+            Task { await recheck(barcode: barcode) }
         }
     }
 
@@ -256,6 +273,7 @@ struct HistoryView: View {
 
 #Preview {
     HistoryView()
+        .environment(NetworkMonitor())
         .environment(HistoryStore())
         .environment(AllergyStore())
         .environment(FavoritesStore())

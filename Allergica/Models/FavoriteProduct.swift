@@ -1,7 +1,7 @@
 import Foundation
 
 /// A product the user marked as a favorite, with the product data from that moment.
-nonisolated struct FavoriteProduct: Identifiable, Equatable, Decodable, Sendable {
+nonisolated struct FavoriteProduct: Identifiable, Equatable, Codable, Sendable {
     let barcode: String
     let productName: String?
     let brand: String?

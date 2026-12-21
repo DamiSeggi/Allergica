@@ -83,10 +83,13 @@ extension LegalContent {
             ),
             LegalSection(
                 heading: "Données enregistrées",
-                body: "Vos allergies sélectionnées et votre historique de scans (code-barres, nom du "
-                    + "produit, marque, lien vers l'image du produit, évaluation et heure du scan) "
-                    + "sont stockés chez notre prestataire backend, Supabase, et liés à votre session "
-                    + "invité anonyme."
+                body: "Vos allergies sélectionnées, vos produits favoris et votre historique de scans "
+                    + "(code-barres, nom du produit, marque, lien vers l'image du produit, évaluation "
+                    + "et heure du scan) sont stockés chez notre prestataire backend, Supabase, et liés "
+                    + "à votre session invité anonyme. Une copie est aussi conservée sur votre appareil "
+                    + "afin que l'application puisse afficher votre historique sans connexion internet. "
+                    + "Elle n'est pas incluse dans les sauvegardes de l'appareil et est supprimée avec "
+                    + "votre compte."
             ),
             LegalSection(
                 heading: "Recherche de produits",

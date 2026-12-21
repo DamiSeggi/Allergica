@@ -7,13 +7,14 @@ struct FavoritesList: View {
 
     @Environment(FavoritesStore.self) private var store
     @Environment(AllergyStore.self) private var allergies
+    @Environment(NetworkMonitor.self) private var network
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var openRowID: String?
 
     var body: some View {
         List {
             ForEach(favorites) { favorite in
-                SwipeToDeleteRow(id: favorite.id, openRowID: $openRowID) {
+                SwipeToDeleteRow(id: favorite.id, openRowID: $openRowID, isEnabled: network.isOnline) {
                     withAnimation(Theme.Motion.resolved(Theme.Motion.standard, reduceMotion: reduceMotion)) {
                         store.toggle(favorite.product)
                     }

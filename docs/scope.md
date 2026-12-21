@@ -2,7 +2,7 @@
 
 ## In Scope
 - **Platform & Stack:** iPhone-only iOS app (iOS 26+, portrait orientation) built with Swift/SwiftUI, backed by Supabase.
-- **Connectivity:** Online-only operation; show a clear message and retry option when offline.
+- **Connectivity:** Scanning needs a connection; show a clear message and retry option when offline. The saved history and favorites can still be viewed offline; nothing can be changed.
 - **Access & Auth:** Direct guest start using Supabase Anonymous Auth (no mandatory login wall at launch); optional account linking later.
 - **Onboarding:** Guided allergy input on first use (at least one allergy required), leading directly to the Scan tab.
 - **Allergen Catalog:** Fixed list of the 14 EU main allergens with sub-types where useful, searchable by name and synonyms, with icons.
@@ -23,7 +23,7 @@
 - Mandatory email/password login wall at launch (and Sign in with Apple).
 - Additional languages beyond English, German, French and Italian.
 - Translation of ingredient lists.
-- Offline mode / local cache as primary data store.
+- Offline scanning, or a local database as the primary data store (only a saved copy of the history, favorites and allergies is kept).
 - Android version.
 - iPad, macOS, and visionOS support.
 - Landscape orientation.

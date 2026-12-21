@@ -39,8 +39,21 @@ struct RootView: View {
                 .onChange(of: auth.sessionGeneration) {
                     isOnboarding = nil
                 }
+        } else if OfflineCache.shared.contains(AllergyStore.cacheName) {
+            offlineContent
         } else {
             OfflineView(onRetry: network.retry)
+        }
+    }
+
+    /// Without a connection, the app opens with the data saved on the device: the history can be viewed,
+    /// everything that needs the server is switched off.
+    @ViewBuilder private var offlineContent: some View {
+        if allergies.loadState == .loaded {
+            MainTabView()
+        } else {
+            SplashView()
+                .task { allergies.loadFromCache() }
         }
     }
 

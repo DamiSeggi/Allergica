@@ -80,9 +80,12 @@ extension LegalContent {
             ),
             LegalSection(
                 heading: "Data we store",
-                body: "Your selected allergies and your scan history (barcode, product name, brand, "
-                    + "product image link, rating and time of the scan) are stored on our backend "
-                    + "provider, Supabase, and are linked to your anonymous guest session."
+                body: "Your selected allergies, your favorite products and your scan history (barcode, product "
+                    + "name, brand, product image link, rating and time of the scan) are stored on our "
+                    + "backend provider, Supabase, and are linked to your anonymous guest session. "
+                    + "A copy is also kept on your device so the app can show your history without an "
+                    + "internet connection. It is not included in device backups and is deleted with "
+                    + "your account."
             ),
             LegalSection(
                 heading: "Product lookups",

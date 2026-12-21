@@ -1,19 +1,21 @@
 import SwiftUI
 
 /// Long-press menu of a product card: shares the product or adds it to the favorites or removes it.
-/// Without product data there is nothing to share or add, so the card gets no menu.
+/// Without product data there is nothing to share or add, and without a connection nothing can be changed,
+/// so the card gets no menu.
 private struct ProductMenu: ViewModifier {
     let product: Product?
 
     @Environment(FavoritesStore.self) private var favorites
     @Environment(AllergyStore.self) private var allergies
+    @Environment(NetworkMonitor.self) private var network
 
     func body(content: Content) -> some View {
         content
             // The lifted preview is the card itself, not the full row with its margins.
             .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: Theme.Radius.card))
             .contextMenu {
-                if let product {
+                if let product, network.isOnline {
                     ProductShareLink(product: product, result: result(for: product)) {
                         Label("Share", systemImage: "square.and.arrow.up")
                     }

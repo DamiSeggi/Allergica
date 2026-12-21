@@ -46,9 +46,11 @@ final class AuthService {
         try await SupabaseProvider.client.rpc("delete_own_account").execute()
     }
 
-    /// Discards the stored session and starts a new anonymous one.
+    /// Discards the stored session and starts a new anonymous one. Data saved for offline use belonged to the
+    /// previous user and is removed.
     func startFreshSession() async {
         sessionGeneration += 1
+        OfflineCache.shared.removeAll()
         state = .loading
         try? await auth.signOut(scope: .local)
         do {

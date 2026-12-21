@@ -34,6 +34,7 @@ private nonisolated struct HistoryInsert: Encodable, Sendable {
 @Observable
 final class HistoryStore {
     private static let table = "scan_history"
+    private static let cacheName = "history"
     private static let pageSize = 100
 
     private(set) var entries: [HistoryEntry] = []
@@ -42,6 +43,7 @@ final class HistoryStore {
     var deleteErrorMessage: LocalizedStringResource?
 
     private let client = SupabaseProvider.client
+    private let cache = OfflineCache.shared
     private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "Allergica", category: "history")
 
     func load() async {
@@ -55,17 +57,32 @@ final class HistoryStore {
                 .value
             // Entries of products that weren't found, saved by earlier versions, have nothing to show.
             entries = stored.filter(\.hasProductInfo)
+            persist()
             loadState = .loaded
         } catch {
             logger.error("Loading history failed: \(error.localizedDescription)")
-            loadState = .failed
+            // Without a list on screen, the copy saved on the device is shown instead.
+            let restored = entries.isEmpty && restoreFromCache()
+            loadState = restored || !entries.isEmpty ? .loaded : .failed
         }
+    }
+
+    private func restoreFromCache() -> Bool {
+        guard let saved = cache.load([HistoryEntry].self, named: Self.cacheName) else { return false }
+        entries = saved
+        return true
+    }
+
+    /// Saves the list for the offline view.
+    private func persist() {
+        cache.save(entries, named: Self.cacheName)
     }
 
     /// Clears all local state, e.g. after the account was deleted.
     func reset() {
         entries = []
         loadState = .idle
+        cache.remove(Self.cacheName)
     }
 
     /// Stores a scan of a product with data. Products that weren't found, failed lookups and photos of
@@ -81,6 +98,7 @@ final class HistoryStore {
                 .value
             if loadState == .loaded {
                 entries.insert(saved, at: 0)
+                persist()
             }
         } catch {
             // The scan result stays visible; only the history entry is missing.
@@ -93,6 +111,7 @@ final class HistoryStore {
     func delete(_ entry: HistoryEntry) {
         guard let index = entries.firstIndex(where: { $0.id == entry.id }) else { return }
         entries.remove(at: index)
+        persist()
         Task { await deleteOnServer(entry, previousIndex: index) }
     }
 
@@ -105,6 +124,7 @@ final class HistoryStore {
         } catch {
             logger.error("Deleting history entry failed: \(error.localizedDescription)")
             entries.insert(entry, at: min(previousIndex, entries.count))
+            persist()
             deleteErrorMessage = "The entry couldn't be deleted. Please try again."
         }
     }

@@ -3,6 +3,7 @@ import SwiftUI
 /// Settings sheet: preferences, legal documents, app information and account deletion.
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(NetworkMonitor.self) private var network
     @AppStorage(StorageKey.appearanceMode) private var appearance: AppearanceMode = .system
     @AppStorage(StorageKey.appLanguage) private var language: AppLanguage = .system
     @State private var isShowingRestartNotice = false
@@ -35,6 +36,7 @@ struct SettingsView: View {
                 }
             }
         }
+        .offlineNotice()
     }
 
     // MARK: - Sections
@@ -109,6 +111,7 @@ struct SettingsView: View {
             } label: {
                 RowLabel("Delete account and data", systemImage: "trash")
             }
+            .disabled(!network.isOnline)
         }
     }
 
@@ -147,4 +150,5 @@ private struct RowLabel: View {
 
 #Preview {
     SettingsView()
+        .environment(NetworkMonitor())
 }

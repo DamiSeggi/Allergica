@@ -7,6 +7,8 @@ struct SwipeToDeleteRow<ID: Hashable, Content: View>: View {
     let id: ID
     /// The row whose delete button is revealed; only one row is open at a time.
     @Binding var openRowID: ID?
+    /// A disabled row can't be swiped and offers no delete action.
+    var isEnabled = true
     let onDelete: () -> Void
     @ViewBuilder let content: Content
 
@@ -38,9 +40,13 @@ struct SwipeToDeleteRow<ID: Hashable, Content: View>: View {
             .background(alignment: .trailing) { deleteButton }
             .opacity(isRemoving ? 0 : 1)
             .onGeometryChange(for: CGFloat.self, of: \.size.width) { width = $0 }
-            .gesture(HorizontalPanGesture(onChange: drag, onEnd: release))
+            .gesture(HorizontalPanGesture(isEnabled: isEnabled, onChange: drag, onEnd: release))
             .sensoryFeedback(.impact, trigger: isPastThreshold) { _, isPast in isPast }
-            .accessibilityAction(named: "Delete", delete)
+            .accessibilityActions {
+                if isEnabled {
+                    Button("Delete", action: delete)
+                }
+            }
             .onChange(of: openRowID) {
                 if openRowID != id {
                     withAnimation(resolved(Theme.Motion.swipe)) { offset = 0 }
@@ -158,6 +164,7 @@ private struct DeleteSwipeButton: View, Animatable {
 
 /// Pan that only starts for mostly horizontal movements, so vertical scrolling stays untouched.
 private struct HorizontalPanGesture: UIGestureRecognizerRepresentable {
+    let isEnabled: Bool
     let onChange: (_ translation: CGFloat) -> Void
     let onEnd: (_ velocity: CGFloat, _ isCancelled: Bool) -> Void
 
@@ -169,6 +176,10 @@ private struct HorizontalPanGesture: UIGestureRecognizerRepresentable {
         let recognizer = UIPanGestureRecognizer()
         recognizer.delegate = context.coordinator
         return recognizer
+    }
+
+    func updateUIGestureRecognizer(_ recognizer: UIPanGestureRecognizer, context _: Context) {
+        recognizer.isEnabled = isEnabled
     }
 
     func handleUIGestureRecognizerAction(_ recognizer: UIPanGestureRecognizer, context: Context) {

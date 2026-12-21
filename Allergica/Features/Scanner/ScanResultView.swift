@@ -9,6 +9,7 @@ struct ScanResultView: View {
     var onPhotograph: (() -> Void)?
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(NetworkMonitor.self) private var network
 
     /// At accessibility text sizes a pinned footer would leave little room for the result.
     private var isDisclaimerInline: Bool { dynamicTypeSize.isAccessibilitySize }
@@ -32,6 +33,7 @@ struct ScanResultView: View {
         }
         .background(Theme.Palette.background)
         .safeAreaInset(edge: .bottom) { actions }
+        .offlineNotice()
         .presentationDragIndicator(.visible)
         .favoritesErrorAlert()
     }
@@ -118,13 +120,16 @@ struct ScanResultView: View {
                 disclaimer
             }
 
+            // Without a connection there is no scanner to go back to, so the sheet is only closed by swiping.
             VStack(spacing: Theme.Spacing.sm) {
                 if case .lookupFailed = outcome {
                     Button("Try again", action: onRetry)
                         .buttonStyle(PrimaryButtonStyle())
-                    Button("Scan another product", action: onDone)
-                        .buttonStyle(SecondaryButtonStyle())
-                } else {
+                    if network.isOnline {
+                        Button("Scan another product", action: onDone)
+                            .buttonStyle(SecondaryButtonStyle())
+                    }
+                } else if network.isOnline {
                     Button("Scan another product", action: onDone)
                         .buttonStyle(PrimaryButtonStyle())
                 }
@@ -201,19 +206,23 @@ private struct StatusBanner: View {
     }
 }
 
-/// Product summary with the favorite and share buttons.
+/// Product summary with the favorite and share buttons, which are offered while there is a connection.
 private struct ProductHeader: View {
     let product: Product
     let result: CompatibilityResult
+
+    @Environment(NetworkMonitor.self) private var network
 
     var body: some View {
         HStack(spacing: Theme.Spacing.sm) {
             ProductSummary(product: product)
                 .accessibilityElement(children: .combine)
 
-            VStack(spacing: 0) {
-                FavoriteButton(product: product)
-                ShareButton(product: product, result: result)
+            if network.isOnline {
+                VStack(spacing: 0) {
+                    FavoriteButton(product: product)
+                    ShareButton(product: product, result: result)
+                }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -267,9 +276,11 @@ private struct IngredientsCard: View {
         onRetry: {}, onDone: {}
     )
     .environment(FavoritesStore())
+    .environment(NetworkMonitor())
 }
 
 #Preview("Failed") {
     ScanResultView(outcome: .lookupFailed(barcode: "123", error: .offline), onRetry: {}, onDone: {})
         .environment(FavoritesStore())
+        .environment(NetworkMonitor())
 }

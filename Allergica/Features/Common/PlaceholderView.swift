@@ -21,6 +21,7 @@ struct PlaceholderView: View {
             .foregroundStyle(Theme.Palette.navy)
         } description: {
             Text(message)
+                .padding(.top, Theme.Spacing.sm)
         }
         .background(Theme.Palette.background)
     }

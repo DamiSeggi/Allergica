@@ -14,7 +14,7 @@ private struct ActionButtonBody: View {
             .frame(maxWidth: .infinity)
             .padding(.vertical, Theme.Spacing.md)
             .background(fill, in: RoundedRectangle(cornerRadius: Theme.Radius.button))
-            .opacity(isEnabled ? (configuration.isPressed ? 0.85 : 1) : 0.5)
+            .opacity(isEnabled ? (configuration.isPressed ? 0.85 : 1) : Theme.Opacity.disabled)
     }
 }
 

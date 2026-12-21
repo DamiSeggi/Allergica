@@ -21,8 +21,11 @@ final class AllergyStore {
     var saveErrorMessage: LocalizedStringResource?
 
     private static let table = "allergies"
+    /// Name of the copy saved on the device; its presence tells that the app can be opened offline.
+    static let cacheName = "allergies"
 
     private let client = SupabaseProvider.client
+    private let cache = OfflineCache.shared
     private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "Allergica", category: "allergies")
 
     func load() async {
@@ -30,6 +33,7 @@ final class AllergyStore {
         do {
             let rows: [AllergyRow] = try await client.from(Self.table).select().execute().value
             selectedKeys = Set(rows.map(\.allergenKey))
+            persist()
             loadState = .loaded
         } catch {
             logger.error("Loading allergies failed: \(error.localizedDescription)")
@@ -37,10 +41,22 @@ final class AllergyStore {
         }
     }
 
+    /// Loads the selection saved on the device, so saved products can be rated without a connection.
+    func loadFromCache() {
+        guard let saved = cache.load(Set<String>.self, named: Self.cacheName) else { return }
+        selectedKeys = saved
+        loadState = .loaded
+    }
+
     /// Clears all local state, e.g. after the account was deleted.
     func reset() {
         selectedKeys = []
         loadState = .idle
+        cache.remove(Self.cacheName)
+    }
+
+    private func persist() {
+        cache.save(selectedKeys, named: Self.cacheName)
     }
 
     func isSelected(_ allergen: Allergen) -> Bool {
@@ -102,6 +118,7 @@ final class AllergyStore {
                     .upsert(rows, onConflict: "user_id,allergen_key", ignoreDuplicates: true)
                     .execute()
             }
+            persist()
         } catch {
             logger.error("Saving allergy change failed: \(error.localizedDescription)")
             selectedKeys = previous

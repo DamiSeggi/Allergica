@@ -35,6 +35,7 @@ struct ScanResultView: View {
         .background(Theme.Palette.background)
         .safeAreaInset(edge: .bottom) { actions }
         .presentationDragIndicator(.visible)
+        .favoritesErrorAlert()
     }
 
     // MARK: - Texts
@@ -156,32 +157,36 @@ private struct ProductHeader: View {
     let product: Product
 
     var body: some View {
-        HStack(spacing: Theme.Spacing.md) {
-            ProductThumbnail(
-                url: product.imageURL,
-                size: Theme.Size.thumbnailLarge,
-                backgroundColor: Theme.Palette.background
-            )
+        HStack(spacing: Theme.Spacing.sm) {
+            HStack(spacing: Theme.Spacing.md) {
+                ProductThumbnail(
+                    url: product.imageURL,
+                    size: Theme.Size.thumbnailLarge,
+                    backgroundColor: Theme.Palette.background
+                )
 
-            VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                Text(product.name ?? String(localized: "Unknown product"))
-                    .font(.title3.bold())
-                    .foregroundStyle(Theme.Palette.navy)
-                    .lineLimit(3)
-                if let brand = product.brand {
-                    Text(brand)
-                        .font(.subheadline)
+                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
+                    Text(product.name ?? String(localized: "Unknown product"))
+                        .font(.title3.bold())
+                        .foregroundStyle(Theme.Palette.navy)
+                        .lineLimit(3)
+                    if let brand = product.brand {
+                        Text(brand)
+                            .font(.subheadline)
+                            .foregroundStyle(Theme.Palette.secondaryText)
+                    }
+                    Text(product.barcode)
+                        .font(.caption.monospacedDigit())
                         .foregroundStyle(Theme.Palette.secondaryText)
                 }
-                Text(product.barcode)
-                    .font(.caption.monospacedDigit())
-                    .foregroundStyle(Theme.Palette.secondaryText)
+                Spacer(minLength: 0)
             }
-            Spacer(minLength: 0)
+            .accessibilityElement(children: .combine)
+
+            FavoriteButton(product: product)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .cardStyle()
-        .accessibilityElement(children: .combine)
     }
 }
 
@@ -284,8 +289,10 @@ private struct IngredientsCard: View {
         ),
         onRetry: {}, onDone: {}
     )
+    .environment(FavoritesStore())
 }
 
 #Preview("Failed") {
     ScanResultView(outcome: .lookupFailed(barcode: "123", error: .offline), onRetry: {}, onDone: {})
+        .environment(FavoritesStore())
 }

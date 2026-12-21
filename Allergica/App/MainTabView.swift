@@ -8,6 +8,7 @@ struct MainTabView: View {
         case allergies
     }
 
+    @Environment(FavoritesStore.self) private var favorites
     @State private var selection: Tab = .scan
 
     var body: some View {
@@ -24,6 +25,7 @@ struct MainTabView: View {
                 .tabItem { Label("Allergies", systemImage: "leaf") }
                 .tag(Tab.allergies)
         }
+        .task { await favorites.load() }
     }
 }
 

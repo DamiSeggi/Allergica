@@ -5,6 +5,7 @@ struct DeleteAccountView: View {
     @Environment(AuthService.self) private var auth
     @Environment(AllergyStore.self) private var allergies
     @Environment(HistoryStore.self) private var history
+    @Environment(FavoritesStore.self) private var favorites
     @AppStorage(StorageKey.hasCompletedOnboarding) private var hasCompletedOnboarding = false
     @State private var isConfirming = false
     @State private var isDeleting = false
@@ -79,6 +80,7 @@ struct DeleteAccountView: View {
         // The server data is gone; clear local state and start over as a new guest.
         allergies.reset()
         history.reset()
+        favorites.reset()
         hasCompletedOnboarding = false
         await auth.startFreshSession()
         isDeleting = false
@@ -92,4 +94,5 @@ struct DeleteAccountView: View {
     .environment(AuthService())
     .environment(AllergyStore())
     .environment(HistoryStore())
+    .environment(FavoritesStore())
 }

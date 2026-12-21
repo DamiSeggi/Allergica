@@ -1,18 +1,26 @@
 import SwiftUI
 
-/// History tab: previous scans with sorting, re-check and deletion.
+/// History tab: previous scans and favorites, with search, sorting, re-check and deletion.
 struct HistoryView: View {
     /// Called after a re-opened result is closed with "Scan another product".
     var onScanAnother: () -> Void = {}
 
+    private enum Scope: Hashable {
+        case all
+        case favorites
+    }
+
     @Environment(HistoryStore.self) private var history
     @Environment(AllergyStore.self) private var allergies
+    @Environment(FavoritesStore.self) private var favorites
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var scanChecker = ScanChecker()
     @State private var isChecking = false
     @State private var openRowID: UUID?
     @State private var reopenedOutcome: ScanOutcome?
     @State private var sortOrder: HistorySortOrder = .newestFirst
+    @State private var scope: Scope = .all
+    @State private var query = ""
 
     var body: some View {
         NavigationStack {
@@ -24,15 +32,19 @@ struct HistoryView: View {
                 .navigationTitle("History")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
-                    if !history.entries.isEmpty {
+                    if scope == .all, !history.entries.isEmpty {
                         ToolbarItem(placement: .topBarTrailing) { sortMenu }
                     }
                 }
                 .overlay { if isChecking { LoadingOverlay(title: "Checking product…") } }
         }
         .task { await history.load() }
-        // The sort order applies to one visit; leaving the tab restores the default.
-        .onDisappear { sortOrder = .newestFirst }
+        // The view settings apply to one visit; leaving the tab restores the defaults.
+        .onDisappear {
+            sortOrder = .newestFirst
+            scope = .all
+            query = ""
+        }
         .sheet(item: $reopenedOutcome) { outcome in
             ScanResultView(
                 outcome: outcome,
@@ -43,6 +55,7 @@ struct HistoryView: View {
                 }
             )
         }
+        .favoritesErrorAlert(isActive: reopenedOutcome == nil)
         .alert("Couldn't delete", isPresented: deleteErrorBinding) {
             Button("OK", role: .cancel) {}
         } message: {
@@ -53,25 +66,76 @@ struct HistoryView: View {
     // MARK: - Content
 
     @ViewBuilder private var content: some View {
-        if history.entries.isEmpty {
-            switch history.loadState {
-            case .idle, .loading:
-                LoadingView()
-            case .failed:
-                ErrorStateView(
-                    title: "Couldn't load your history",
-                    message: "Please check your connection and try again."
-                ) {
-                    Task { await history.load() }
-                }
-            case .loaded:
-                PlaceholderView(
-                    title: "No scans yet",
-                    message: "Products you scan will appear here."
-                )
-            }
+        if history.entries.isEmpty, favorites.favorites.isEmpty {
+            historyState
         } else {
-            list
+            VStack(spacing: 0) {
+                scopePicker
+                scopeContent
+            }
+            .background(Theme.Palette.background)
+            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search products")
+            .textInputAutocapitalization(.never)
+            .autocorrectionDisabled()
+        }
+    }
+
+    private var scopePicker: some View {
+        Picker("Show", selection: $scope) {
+            Text("All").tag(Scope.all)
+            Text("Favorites").tag(Scope.favorites)
+        }
+        .pickerStyle(.segmented)
+        .padding(.horizontal, Theme.Spacing.md)
+        .padding(.vertical, Theme.Spacing.sm)
+    }
+
+    @ViewBuilder private var scopeContent: some View {
+        switch scope {
+        case .all:
+            let entries = visibleEntries
+            if history.entries.isEmpty {
+                historyState
+            } else if entries.isEmpty {
+                ContentUnavailableView.search(text: query)
+            } else {
+                list(of: entries)
+            }
+        case .favorites:
+            if favorites.favorites.isEmpty {
+                PlaceholderView(
+                    title: "No favorites yet",
+                    message: "Tap the heart on a product to keep it here.",
+                    systemImage: "heart"
+                )
+            } else if visibleFavorites.isEmpty {
+                ContentUnavailableView.search(text: query)
+            } else {
+                FavoritesList(favorites: visibleFavorites) { favorite in
+                    Task { await recheck(barcode: favorite.barcode) }
+                }
+                .disabled(isChecking)
+            }
+        }
+    }
+
+    /// What the history tab shows while there are no scans to list.
+    @ViewBuilder private var historyState: some View {
+        switch history.loadState {
+        case .idle, .loading:
+            LoadingView()
+        case .failed:
+            ErrorStateView(
+                title: "Couldn't load your history",
+                message: "Please check your connection and try again."
+            ) {
+                Task { await history.load() }
+            }
+        case .loaded:
+            PlaceholderView(
+                title: "No scans yet",
+                message: "Products you scan will appear here."
+            )
         }
     }
 
@@ -92,14 +156,19 @@ struct HistoryView: View {
         }
     }
 
-    private var sortedEntries: [HistoryEntry] {
+    private var visibleEntries: [HistoryEntry] {
         sortOrder.sorted(history.entries) { $0.currentStatus(selectedKeys: allergies.selectedKeys) }
+            .filter { TextMatching.matches(query, in: [$0.productName, $0.brand]) }
     }
 
-    private var list: some View {
+    private var visibleFavorites: [FavoriteProduct] {
+        favorites.favorites.filter { TextMatching.matches(query, in: [$0.productName, $0.brand]) }
+    }
+
+    private func list(of entries: [HistoryEntry]) -> some View {
         ScrollViewReader { proxy in
             List {
-                ForEach(sortedEntries) { entry in
+                ForEach(entries) { entry in
                     SwipeToDeleteRow(id: entry.id, openRowID: $openRowID) {
                         withAnimation(Theme.Motion.resolved(Theme.Motion.standard, reduceMotion: reduceMotion)) {
                             history.delete(entry)
@@ -108,22 +177,27 @@ struct HistoryView: View {
                         Button {
                             handleTap(on: entry)
                         } label: {
-                            HistoryRow(entry: entry, status: entry.currentStatus(selectedKeys: allergies.selectedKeys))
-                                .padding(.horizontal, Theme.Spacing.md)
+                            ProductRow(
+                                name: entry.productName,
+                                subtitle: subtitle(of: entry),
+                                imageURL: entry.imageURL,
+                                status: entry.currentStatus(selectedKeys: allergies.selectedKeys),
+                                isFavorite: favorites.isFavorite(barcode: entry.barcode)
+                            )
                         }
                         .buttonStyle(.plain)
+                        .favoriteMenu(for: entry.productSnapshot)
+                        .padding(.horizontal, Theme.Spacing.md)
                     }
-                    .listRowSeparator(.hidden)
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
+                    .cardListRow()
                 }
             }
-            .listStyle(.plain)
-            .listRowSpacing(Theme.Spacing.sm)
-            .cardListMargins()
-            .scrollContentBackground(.hidden)
-            .background(Theme.Palette.background)
-            .refreshable { await history.load() }
+            .cardList()
+            .refreshable {
+                async let historyLoad: Void = history.load()
+                async let favoritesLoad: Void = favorites.load()
+                _ = await (historyLoad, favoritesLoad)
+            }
             .disabled(isChecking)
             .onScrollPhaseChange { _, phase in
                 if phase == .interacting {
@@ -131,13 +205,21 @@ struct HistoryView: View {
                 }
             }
             .onChange(of: sortOrder) {
-                if let first = sortedEntries.first {
+                if let first = entries.first {
                     withAnimation(Theme.Motion.resolved(Theme.Motion.scroll, reduceMotion: reduceMotion)) {
                         proxy.scrollTo(first.id, anchor: .top)
                     }
                 }
             }
         }
+    }
+
+    private func subtitle(of entry: HistoryEntry) -> String {
+        let date = entry.scannedAt.formatted(.relative(presentation: .named, unitsStyle: .wide))
+        if let brand = entry.brand {
+            return "\(brand) · \(date)"
+        }
+        return date
     }
 
     // MARK: - Actions
@@ -175,89 +257,9 @@ struct HistoryView: View {
     }
 }
 
-// MARK: - Row
-
-/// One scan in the history list, as a card. At accessibility text sizes its parts stack vertically.
-private struct HistoryRow: View {
-    let entry: HistoryEntry
-    let status: CompatibilityStatus
-
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-
-    private var isStacked: Bool { dynamicTypeSize.isAccessibilitySize }
-
-    var body: some View {
-        let layout = isStacked
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.sm))
-            : AnyLayout(HStackLayout(spacing: Theme.Spacing.md))
-
-        layout {
-            ProductThumbnail(
-                url: entry.imageURL,
-                size: Theme.Size.thumbnailSmall,
-                backgroundColor: Theme.Palette.background
-            )
-
-            VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                Text(entry.productName ?? String(localized: "Unknown product"))
-                    .font(.headline)
-                    .foregroundStyle(Theme.Palette.navy)
-                    .lineLimit(isStacked ? nil : 2)
-                Text(subtitle)
-                    .font(.caption)
-                    .foregroundStyle(Theme.Palette.secondaryText)
-                    .lineLimit(isStacked ? nil : 2)
-            }
-
-            if !isStacked {
-                Spacer(minLength: Theme.Spacing.sm)
-            }
-
-            StatusMark(status: status)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .cardStyle()
-        .contentShape(Rectangle())
-    }
-
-    private var subtitle: String {
-        let date = entry.scannedAt.formatted(.relative(presentation: .named, unitsStyle: .wide))
-        if let brand = entry.brand {
-            return "\(brand) · \(date)"
-        }
-        return date
-    }
-}
-
-/// Status symbol with its title in the color of the rating: below the symbol, or beside it at accessibility text sizes.
-private struct StatusMark: View {
-    private static let minimumWidth: CGFloat = 56
-
-    let status: CompatibilityStatus
-
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-
-    private var isInline: Bool { dynamicTypeSize.isAccessibilitySize }
-
-    var body: some View {
-        let layout = isInline
-            ? AnyLayout(HStackLayout(spacing: Theme.Spacing.sm))
-            : AnyLayout(VStackLayout(spacing: Theme.Spacing.xxs))
-
-        layout {
-            Image(systemName: status.symbol)
-                .font(.title2)
-            Text(status.title)
-                .font(.caption2.weight(.semibold))
-        }
-        .foregroundStyle(status.color)
-        .frame(minWidth: isInline ? nil : Self.minimumWidth)
-        .accessibilityElement(children: .combine)
-    }
-}
-
 #Preview {
     HistoryView()
         .environment(HistoryStore())
         .environment(AllergyStore())
+        .environment(FavoritesStore())
 }

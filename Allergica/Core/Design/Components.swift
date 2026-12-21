@@ -88,6 +88,22 @@ extension View {
             .contentMargins(.bottom, Theme.Spacing.md, for: .scrollContent)
     }
 
+    /// Plain list on the screen background whose rows are cards with a gap between them.
+    func cardList() -> some View {
+        listStyle(.plain)
+            .listRowSpacing(Theme.Spacing.sm)
+            .cardListMargins()
+            .scrollContentBackground(.hidden)
+            .background(Theme.Palette.background)
+    }
+
+    /// Row of a `cardList`: no separator, background or inset of its own.
+    func cardListRow() -> some View {
+        listRowSeparator(.hidden)
+            .listRowBackground(Color.clear)
+            .listRowInsets(EdgeInsets())
+    }
+
     /// Light wash of a color behind the content, used for rating-colored areas.
     func tinted(_ color: Color, cornerRadius: CGFloat) -> some View {
         background(color.opacity(0.12), in: RoundedRectangle(cornerRadius: cornerRadius))

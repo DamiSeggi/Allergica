@@ -18,4 +18,20 @@ struct TextMatchingTests {
     @Test func emptyTermNeverMatches() {
         #expect(matches("", in: "milk").isEmpty)
     }
+
+    @Test func productSearchIgnoresCaseAndDiacritics() {
+        #expect(TextMatching.matches("nutel", in: ["Nutella", "Ferrero"]))
+        #expect(TextMatching.matches("PATE", in: ["Pâté", nil]))
+    }
+
+    @Test func productSearchLooksAtEveryField() {
+        #expect(TextMatching.matches("ferr", in: ["Nutella", "Ferrero"]))
+        #expect(!TextMatching.matches("milka", in: ["Nutella", "Ferrero"]))
+        #expect(!TextMatching.matches("milka", in: [nil, nil]))
+    }
+
+    @Test func blankProductSearchMatchesEverything() {
+        #expect(TextMatching.matches("", in: ["Nutella"]))
+        #expect(TextMatching.matches("  ", in: [nil]))
+    }
 }

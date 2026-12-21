@@ -7,6 +7,7 @@ struct AllergicaApp: App {
     @State private var authService = AuthService()
     @State private var allergyStore = AllergyStore()
     @State private var historyStore = HistoryStore()
+    @State private var favoritesStore = FavoritesStore()
     @AppStorage(StorageKey.appearanceMode) private var appearance: AppearanceMode = .system
 
     init() {
@@ -20,6 +21,7 @@ struct AllergicaApp: App {
                 .environment(authService)
                 .environment(allergyStore)
                 .environment(historyStore)
+                .environment(favoritesStore)
                 .tint(Theme.Palette.accent)
                 .onChange(of: appearance, initial: true) { _, mode in mode.apply() }
         }

@@ -3,10 +3,10 @@ import UIKit
 
 /// List row that reveals a delete button when swiped to the left and deletes on a long swipe.
 /// A custom take on `swipeActions`, which offers no way to shorten the distance of a long swipe.
-struct SwipeToDeleteRow<Content: View>: View {
-    let id: UUID
+struct SwipeToDeleteRow<ID: Hashable, Content: View>: View {
+    let id: ID
     /// The row whose delete button is revealed; only one row is open at a time.
-    @Binding var openRowID: UUID?
+    @Binding var openRowID: ID?
     let onDelete: () -> Void
     @ViewBuilder let content: Content
 

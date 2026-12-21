@@ -177,13 +177,21 @@ struct HistoryView: View {
 
 // MARK: - Row
 
-/// One scan in the history list, as a card.
+/// One scan in the history list, as a card. At accessibility text sizes its parts stack vertically.
 private struct HistoryRow: View {
     let entry: HistoryEntry
     let status: CompatibilityStatus
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private var isStacked: Bool { dynamicTypeSize.isAccessibilitySize }
+
     var body: some View {
-        HStack(spacing: Theme.Spacing.md) {
+        let layout = isStacked
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.sm))
+            : AnyLayout(HStackLayout(spacing: Theme.Spacing.md))
+
+        layout {
             ProductThumbnail(
                 url: entry.imageURL,
                 size: Theme.Size.thumbnailSmall,
@@ -194,19 +202,21 @@ private struct HistoryRow: View {
                 Text(entry.productName ?? String(localized: "Unknown product"))
                     .font(.headline)
                     .foregroundStyle(Theme.Palette.navy)
-                    .lineLimit(2)
+                    .lineLimit(isStacked ? nil : 2)
                 Text(subtitle)
                     .font(.caption)
                     .foregroundStyle(Theme.Palette.secondaryText)
-                    .lineLimit(1)
+                    .lineLimit(isStacked ? nil : 2)
             }
 
-            Spacer(minLength: Theme.Spacing.sm)
+            if !isStacked {
+                Spacer(minLength: Theme.Spacing.sm)
+            }
 
             StatusMark(status: status)
         }
-        .padding(Theme.Spacing.md)
-        .background(Theme.Palette.surface, in: RoundedRectangle(cornerRadius: Theme.Radius.card))
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .cardStyle()
         .contentShape(Rectangle())
     }
 
@@ -219,21 +229,29 @@ private struct HistoryRow: View {
     }
 }
 
-/// Status symbol with its title below, in the color of the rating.
+/// Status symbol with its title in the color of the rating: below the symbol, or beside it at accessibility text sizes.
 private struct StatusMark: View {
     private static let minimumWidth: CGFloat = 56
 
     let status: CompatibilityStatus
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private var isInline: Bool { dynamicTypeSize.isAccessibilitySize }
+
     var body: some View {
-        VStack(spacing: Theme.Spacing.xxs) {
+        let layout = isInline
+            ? AnyLayout(HStackLayout(spacing: Theme.Spacing.sm))
+            : AnyLayout(VStackLayout(spacing: Theme.Spacing.xxs))
+
+        layout {
             Image(systemName: status.symbol)
                 .font(.title2)
             Text(status.title)
                 .font(.caption2.weight(.semibold))
         }
         .foregroundStyle(status.color)
-        .frame(minWidth: Self.minimumWidth)
+        .frame(minWidth: isInline ? nil : Self.minimumWidth)
         .accessibilityElement(children: .combine)
     }
 }

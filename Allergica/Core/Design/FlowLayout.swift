@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Lays out subviews left to right and wraps them onto new lines, used for chips.
 struct FlowLayout: Layout {
-    var spacing: CGFloat = 8
+    var spacing: CGFloat
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache _: inout ()) -> CGSize {
         arrange(in: proposal.width ?? .infinity, subviews: subviews).size

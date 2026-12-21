@@ -3,9 +3,9 @@ import SwiftUI
 /// Searchable list of all allergens, shared by onboarding and the Allergies tab.
 struct AllergenSelectionList: View {
     @Environment(AllergyStore.self) private var store
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var query = ""
     @State private var expandedKeys: Set<String> = []
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var results: [Allergen] {
         AllergenCatalog.all.filter { $0.matches(query) }
@@ -109,6 +109,7 @@ private struct AllergenRow: View {
     let onToggleType: (Allergen) -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var hasTypes: Bool { !allergen.children.isEmpty }
 
@@ -118,6 +119,9 @@ private struct AllergenRow: View {
     }
 
     private var isHighlighted: Bool { isOn || hasSelectedTypes }
+
+    /// The decorative icon makes way for the text at accessibility text sizes.
+    private var showsIcon: Bool { !dynamicTypeSize.isAccessibilitySize }
 
     /// A card with sub-types expands them on tap; one without selects the allergen directly.
     private var titleAction: () -> Void {
@@ -152,7 +156,7 @@ private struct AllergenRow: View {
 
             if !types.isEmpty {
                 ExpandableContent(isExpanded: isExpanded) {
-                    FlowLayout {
+                    FlowLayout(spacing: Theme.Spacing.sm) {
                         ForEach(types) { type in
                             TypeChip(
                                 title: type.name,
@@ -162,7 +166,7 @@ private struct AllergenRow: View {
                         }
                     }
                     .padding(.top, Theme.Spacing.md)
-                    .padding(.leading, AllergenIcon.size + Theme.Spacing.md)
+                    .padding(.leading, showsIcon ? AllergenIcon.size + Theme.Spacing.md : 0)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
@@ -178,7 +182,9 @@ private struct AllergenRow: View {
 
     private var title: some View {
         HStack(spacing: Theme.Spacing.md) {
-            AllergenIcon(emoji: allergen.icon)
+            if showsIcon {
+                AllergenIcon(emoji: allergen.icon)
+            }
 
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 Text(allergen.name)
@@ -200,7 +206,7 @@ private struct AllergenRow: View {
             .foregroundStyle(Theme.Palette.secondaryText)
             .rotationEffect(.degrees(isExpanded ? 180 : 0))
             .accessibilityHidden(true)
-            .frame(width: 20)
+            .frame(width: Theme.Size.disclosureIndicator)
     }
 }
 

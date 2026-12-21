@@ -10,11 +10,11 @@ struct SwipeToDeleteRow<Content: View>: View {
     let onDelete: () -> Void
     @ViewBuilder let content: Content
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var offset: CGFloat = 0
     @State private var startOffset: CGFloat?
     @State private var width: CGFloat = 0
     @State private var isRemoving = false
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     /// Share of the row width that has to be uncovered to delete on release.
     private let deleteThreshold: CGFloat = 0.35

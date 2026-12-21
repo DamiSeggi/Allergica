@@ -6,6 +6,11 @@ struct ScanResultView: View {
     let onRetry: () -> Void
     let onDone: () -> Void
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    /// At accessibility text sizes a pinned footer would leave little room for the result.
+    private var isDisclaimerInline: Bool { dynamicTypeSize.isAccessibilitySize }
+
     var body: some View {
         ScrollView {
             VStack(spacing: Theme.Spacing.lg) {
@@ -19,6 +24,10 @@ struct ScanResultView: View {
                     if let ingredients = product.ingredientsText {
                         IngredientsCard(text: ingredients)
                     }
+                }
+
+                if isDisclaimerInline {
+                    disclaimer
                 }
             }
             .padding(Theme.Spacing.lg)
@@ -80,10 +89,9 @@ struct ScanResultView: View {
 
     private var actions: some View {
         VStack(spacing: Theme.Spacing.md) {
-            Text("Always check the product packaging. Allergica does not provide medical advice.")
-                .font(.footnote)
-                .foregroundStyle(Theme.Palette.secondaryText)
-                .multilineTextAlignment(.center)
+            if !isDisclaimerInline {
+                disclaimer
+            }
 
             VStack(spacing: Theme.Spacing.sm) {
                 if case .lookupFailed = outcome {
@@ -100,6 +108,13 @@ struct ScanResultView: View {
         .padding(.horizontal, Theme.Spacing.lg)
         .padding(.vertical, Theme.Spacing.md)
         .background(Theme.Palette.background)
+    }
+
+    private var disclaimer: some View {
+        Text("Always check the product packaging. Allergica does not provide medical advice.")
+            .font(.footnote)
+            .foregroundStyle(Theme.Palette.secondaryText)
+            .multilineTextAlignment(.center)
     }
 }
 
@@ -257,7 +272,7 @@ private struct IngredientsCard: View {
     }
 }
 
-#Preview("OK") {
+#Preview("Not OK") {
     ScanResultView(
         outcome: .found(
             Product(

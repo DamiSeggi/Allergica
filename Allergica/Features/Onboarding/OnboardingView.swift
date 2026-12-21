@@ -2,8 +2,9 @@ import SwiftUI
 
 /// First-use flow: pick allergies, then continue to the Scan tab.
 struct OnboardingView: View {
-    @Environment(AllergyStore.self) private var store
     let onFinish: () -> Void
+
+    @Environment(AllergyStore.self) private var store
 
     var body: some View {
         NavigationStack {
@@ -15,7 +16,7 @@ struct OnboardingView: View {
                         .foregroundStyle(Theme.Palette.secondaryText)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .padding(.horizontal, Theme.Spacing.lg)
+                .padding(.horizontal, Theme.Spacing.md)
                 .padding(.top, Theme.Spacing.sm)
 
                 AllergenSelectionList()
@@ -30,7 +31,7 @@ struct OnboardingView: View {
                             .foregroundStyle(Theme.Palette.secondaryText)
                     }
                 }
-                .padding(Theme.Spacing.lg)
+                .padding(Theme.Spacing.md)
                 .background(Theme.Palette.background)
             }
             .background(Theme.Palette.background)

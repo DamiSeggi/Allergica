@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import OSLog
 import Supabase
 
 /// A row of the `allergies` table.
@@ -22,6 +23,7 @@ final class AllergyStore {
     private static let table = "allergies"
 
     private let client = SupabaseProvider.client
+    private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "Allergica", category: "allergies")
 
     func load() async {
         loadState = .loading
@@ -30,6 +32,7 @@ final class AllergyStore {
             selectedKeys = Set(rows.map(\.allergenKey))
             loadState = .loaded
         } catch {
+            logger.error("Loading allergies failed: \(error.localizedDescription)")
             loadState = .failed
         }
     }
@@ -100,6 +103,7 @@ final class AllergyStore {
                     .execute()
             }
         } catch {
+            logger.error("Saving allergy change failed: \(error.localizedDescription)")
             selectedKeys = previous
             saveErrorMessage = "Your change couldn't be saved. Please check your connection and try again."
         }

@@ -14,11 +14,8 @@ struct FavoriteButton: View {
             favorites.toggle(product)
         } label: {
             Image(systemName: isFavorite ? "heart.fill" : "heart")
-                .font(.title3)
-                .foregroundStyle(isFavorite ? Theme.Palette.accent : Theme.Palette.secondaryText)
+                .iconButtonLabel(color: isFavorite ? Theme.Palette.accent : Theme.Palette.secondaryText)
                 .contentTransition(.symbolEffect(.replace))
-                .frame(minWidth: Theme.Size.minimumTapTarget, minHeight: Theme.Size.minimumTapTarget)
-                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .animation(Theme.Motion.resolved(Theme.Motion.selection, reduceMotion: reduceMotion), value: isFavorite)

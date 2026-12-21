@@ -17,7 +17,7 @@ struct ScanResultView: View {
                 StatusBanner(status: outcome.status, headline: headline, detail: detail)
 
                 if case let .found(product, result) = outcome {
-                    ProductHeader(product: product)
+                    ProductHeader(product: product, result: result)
                     if !result.reasons.isEmpty {
                         ReasonList(reasons: result.reasons)
                     }
@@ -112,7 +112,7 @@ struct ScanResultView: View {
     }
 
     private var disclaimer: some View {
-        Text("Always check the product packaging. Allergica does not provide medical advice.")
+        Text(Disclaimer.packagingNotice)
             .font(.footnote)
             .foregroundStyle(Theme.Palette.secondaryText)
             .multilineTextAlignment(.center)
@@ -152,96 +152,23 @@ private struct StatusBanner: View {
     }
 }
 
-/// Product image, name, brand and barcode.
+/// Product summary with the favorite and share buttons.
 private struct ProductHeader: View {
     let product: Product
+    let result: CompatibilityResult
 
     var body: some View {
         HStack(spacing: Theme.Spacing.sm) {
-            HStack(spacing: Theme.Spacing.md) {
-                ProductThumbnail(
-                    url: product.imageURL,
-                    size: Theme.Size.thumbnailLarge,
-                    backgroundColor: Theme.Palette.background
-                )
+            ProductSummary(product: product)
+                .accessibilityElement(children: .combine)
 
-                VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                    Text(product.name ?? String(localized: "Unknown product"))
-                        .font(.title3.bold())
-                        .foregroundStyle(Theme.Palette.navy)
-                        .lineLimit(3)
-                    if let brand = product.brand {
-                        Text(brand)
-                            .font(.subheadline)
-                            .foregroundStyle(Theme.Palette.secondaryText)
-                    }
-                    Text(product.barcode)
-                        .font(.caption.monospacedDigit())
-                        .foregroundStyle(Theme.Palette.secondaryText)
-                }
-                Spacer(minLength: 0)
+            VStack(spacing: 0) {
+                FavoriteButton(product: product)
+                ShareButton(product: product, result: result)
             }
-            .accessibilityElement(children: .combine)
-
-            FavoriteButton(product: product)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .cardStyle()
-    }
-}
-
-/// The reasons behind the rating, one tinted row per reason.
-private struct ReasonList: View {
-    let reasons: [CompatibilityResult.Reason]
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
-            Text("Details")
-                .font(.headline)
-                .foregroundStyle(Theme.Palette.navy)
-            ForEach(Array(reasons.enumerated()), id: \.offset) { _, reason in
-                HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.sm) {
-                    Image(systemName: symbol(for: reason))
-                        .foregroundStyle(color(for: reason))
-                    Text(text(for: reason))
-                        .font(.subheadline)
-                        .foregroundStyle(Theme.Palette.navy)
-                    Spacer(minLength: 0)
-                }
-                .padding(.horizontal, Theme.Spacing.md)
-                .padding(.vertical, Theme.Spacing.sm)
-                .tinted(color(for: reason), cornerRadius: Theme.Radius.small)
-                .accessibilityElement(children: .combine)
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-    }
-
-    private func color(for reason: CompatibilityResult.Reason) -> Color {
-        if case .contains = reason { Theme.Palette.statusNotOK } else { Theme.Palette.statusUncertain }
-    }
-
-    private func text(for reason: CompatibilityResult.Reason) -> String {
-        switch reason {
-        case let .contains(key):
-            String(localized: "Contains \(AllergenCatalog.inlineName(forKey: key))")
-        case let .mayContain(key):
-            String(localized: "May contain traces of \(AllergenCatalog.inlineName(forKey: key))")
-        case let .unspecifiedType(key):
-            String(localized: "Contains \(AllergenCatalog.inlineName(forKey: key)), but the type isn't specified")
-        case .incompleteProductData:
-            String(localized: "Ingredient or allergen data is incomplete")
-        case .unrecognizedAllergenInfo:
-            String(localized: "Some allergen information couldn't be interpreted")
-        }
-    }
-
-    private func symbol(for reason: CompatibilityResult.Reason) -> String {
-        switch reason {
-        case .contains: "xmark.circle.fill"
-        case .mayContain, .unspecifiedType, .incompleteProductData, .unrecognizedAllergenInfo:
-            "exclamationmark.circle.fill"
-        }
     }
 }
 

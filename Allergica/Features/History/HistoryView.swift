@@ -186,7 +186,7 @@ struct HistoryView: View {
                             )
                         }
                         .buttonStyle(.plain)
-                        .favoriteMenu(for: entry.productSnapshot)
+                        .productMenu(for: entry.productSnapshot)
                         .padding(.horizontal, Theme.Spacing.md)
                     }
                     .cardListRow()

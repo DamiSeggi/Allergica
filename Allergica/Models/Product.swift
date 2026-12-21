@@ -14,6 +14,19 @@ nonisolated struct Product: Equatable, Sendable {
     /// True when contributors marked the ingredients list as complete.
     let isIngredientsListComplete: Bool
 
+    /// The product's page on Open Food Facts.
+    var openFoodFactsPageURL: URL? {
+        URL(string: "https://world.openfoodfacts.org/product/\(barcode)")
+    }
+
+    /// Shown wherever a product has no name in the source data.
+    static let unknownName: LocalizedStringResource = "Unknown product"
+
+    /// The product name, or a placeholder if the source has none.
+    var displayName: String {
+        name ?? String(localized: Self.unknownName)
+    }
+
     var hasIngredientsText: Bool {
         ingredientsText?.isEmpty == false
     }

@@ -104,6 +104,14 @@ extension View {
             .listRowInsets(EdgeInsets())
     }
 
+    /// Symbol of an icon-only button: sized like a title, in the given color, with a tap target of at least 44 pt.
+    func iconButtonLabel(color: Color) -> some View {
+        font(.title3)
+            .foregroundStyle(color)
+            .frame(minWidth: Theme.Size.minimumTapTarget, minHeight: Theme.Size.minimumTapTarget)
+            .contentShape(Rectangle())
+    }
+
     /// Light wash of a color behind the content, used for rating-colored areas.
     func tinted(_ color: Color, cornerRadius: CGFloat) -> some View {
         background(color.opacity(0.12), in: RoundedRectangle(cornerRadius: cornerRadius))

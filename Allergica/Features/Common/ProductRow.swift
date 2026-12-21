@@ -27,7 +27,7 @@ struct ProductRow: View {
 
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                 HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.compact) {
-                    Text(name ?? String(localized: "Unknown product"))
+                    Text(name ?? String(localized: Product.unknownName))
                         .font(.headline)
                         .foregroundStyle(Theme.Palette.navy)
                         .lineLimit(isStacked ? nil : 2)

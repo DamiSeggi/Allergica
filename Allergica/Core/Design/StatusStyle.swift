@@ -1,5 +1,23 @@
 import SwiftUI
 
+/// Shared presentation of a reason behind a rating.
+extension CompatibilityResult.Reason {
+    var text: String {
+        switch self {
+        case let .contains(key):
+            String(localized: "Contains \(AllergenCatalog.inlineName(forKey: key))")
+        case let .mayContain(key):
+            String(localized: "May contain traces of \(AllergenCatalog.inlineName(forKey: key))")
+        case let .unspecifiedType(key):
+            String(localized: "Contains \(AllergenCatalog.inlineName(forKey: key)), but the type isn't specified")
+        case .incompleteProductData:
+            String(localized: "Ingredient or allergen data is incomplete")
+        case .unrecognizedAllergenInfo:
+            String(localized: "Some allergen information couldn't be interpreted")
+        }
+    }
+}
+
 /// Shared presentation of the traffic-light status.
 extension CompatibilityStatus {
     var title: LocalizedStringResource {

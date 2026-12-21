@@ -30,7 +30,7 @@ struct FavoritesList: View {
                         )
                     }
                     .buttonStyle(.plain)
-                    .favoriteMenu(for: favorite.product)
+                    .productMenu(for: favorite.product)
                     .padding(.horizontal, Theme.Spacing.md)
                 }
                 .cardListRow()

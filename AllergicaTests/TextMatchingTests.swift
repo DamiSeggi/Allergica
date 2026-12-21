@@ -34,4 +34,11 @@ struct TextMatchingTests {
         #expect(TextMatching.matches("", in: ["Nutella"]))
         #expect(TextMatching.matches("  ", in: [nil]))
     }
+
+    @Test func keywordWithEqualsSignMustBeAWholeWord() {
+        #expect(TextMatching.contains(keyword: "=egg", in: "egg, sugar"))
+        #expect(TextMatching.contains(keyword: "=egg", in: "sugar and egg"))
+        #expect(!TextMatching.contains(keyword: "=egg", in: "eggplant"))
+        #expect(TextMatching.contains(keyword: "egg", in: "eggplant"))
+    }
 }

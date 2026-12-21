@@ -77,4 +77,15 @@ struct HistoryEntryTests {
         #expect(first.productSnapshot != nil)
         #expect(second.productSnapshot == nil)
     }
+
+    @Test func entryWithoutNameAndProductDataHasNothingToShow() {
+        let notFound = HistoryEntry(
+            id: UUID(), barcode: "4001234567890", productName: nil, brand: nil, imageURL: nil,
+            status: .uncertain, triggeredAllergens: [], scannedAt: Date(),
+            allergenTags: nil, traceTags: nil, ingredientsText: nil, isIngredientsListComplete: nil
+        )
+        #expect(!notFound.hasProductInfo)
+        #expect(makeEntry().hasProductInfo)
+        #expect(makeEntry(isComplete: nil).hasProductInfo)
+    }
 }

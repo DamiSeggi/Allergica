@@ -48,7 +48,11 @@ struct HistoryView: View {
         .sheet(item: $reopenedOutcome) { outcome in
             ScanResultView(
                 outcome: outcome,
-                onRetry: { Task { await recheck(barcode: barcode(of: outcome)) } },
+                onRetry: {
+                    if let barcode = outcome.barcode {
+                        Task { await recheck(barcode: barcode) }
+                    }
+                },
                 onDone: {
                     reopenedOutcome = nil
                     onScanAnother()
@@ -240,13 +244,6 @@ struct HistoryView: View {
         reopenedOutcome = nil
         reopenedOutcome = await scanChecker.check(barcode: barcode, selectedKeys: allergies.selectedKeys)
         isChecking = false
-    }
-
-    private func barcode(of outcome: ScanOutcome) -> String {
-        switch outcome {
-        case let .found(product, _): product.barcode
-        case let .notFound(barcode), let .lookupFailed(barcode, _): barcode
-        }
     }
 
     private var deleteErrorBinding: Binding<Bool> {

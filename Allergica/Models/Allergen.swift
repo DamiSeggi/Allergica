@@ -12,7 +12,8 @@ nonisolated struct Allergen: Identifiable, Hashable, Sendable {
     /// Alternative search terms, e.g. "dairy" for milk.
     let aliases: [String]
     /// Ingredient-text terms that identify a sub-type (English, German, French, Spanish, Italian).
-    /// Matched at word starts, so "oat" matches "oats" but not "goat".
+    /// Matched at word starts, so "oat" matches "oats" but not "goat". A term starting with "="
+    /// must match a whole word, so "=egg" matches "egg" but not "eggplant".
     let keywords: [String]
     /// Matching Open Food Facts allergen tag, used by the compatibility check.
     let offTag: String?

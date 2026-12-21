@@ -34,6 +34,11 @@ nonisolated struct HistoryEntry: Identifiable, Equatable, Decodable, Sendable {
 
 /// Product snapshot and current rating of a stored scan.
 extension HistoryEntry {
+    /// False for the entry of a barcode that wasn't found: it has neither a name nor product data.
+    var hasProductInfo: Bool {
+        productName != nil || productSnapshot != nil
+    }
+
     /// The product data stored with the scan, if there is any.
     var productSnapshot: Product? {
         guard let isIngredientsListComplete else { return nil }

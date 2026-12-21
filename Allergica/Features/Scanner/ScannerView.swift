@@ -19,6 +19,9 @@ struct ScannerView: View {
     @State private var cameraAccess: CameraAccess = .undetermined
     @State private var isVisible = false
     @State private var isEnteringBarcode = false
+    @State private var isPhotographing = false
+    /// Set by the result's photo button; the camera opens once the result has closed, so the two don't overlap.
+    @State private var isPhotoRequested = false
     /// Typed barcode that is looked up once the entry sheet has closed, so the two sheets don't overlap.
     @State private var submittedBarcode: String?
 
@@ -50,12 +53,30 @@ struct ScannerView: View {
                 isEnteringBarcode = false
             }
         }
-        .sheet(item: resultBinding) { outcome in
+        .sheet(item: resultBinding, onDismiss: openRequestedCamera) { outcome in
             ScanResultView(
                 outcome: outcome,
                 onRetry: { model.retry(selectedKeys: allergies.selectedKeys) },
-                onDone: { model.finishResult() }
+                onDone: { model.finishResult() },
+                onPhotograph: {
+                    isPhotoRequested = true
+                    model.finishResult()
+                }
             )
+        }
+        .fullScreenCover(isPresented: $isPhotographing) {
+            IngredientsCameraView(
+                onFinish: { image in
+                    isPhotographing = false
+                    model.readIngredients(from: image, selectedKeys: allergies.selectedKeys)
+                },
+                onCancel: { isPhotographing = false }
+            )
+        }
+        .alert("Couldn't read the text", isPresented: $model.didFailToReadPhoto) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("No text found. Hold the camera close to the ingredients in good light and try again.")
         }
     }
 
@@ -148,15 +169,21 @@ struct ScannerView: View {
     }
 
     @ViewBuilder private var loadingOverlay: some View {
-        if case .loading = model.phase {
+        switch model.phase {
+        case .loading:
             LoadingOverlay(title: "Checking product…")
+        case .readingPhoto:
+            LoadingOverlay(title: "Reading text…")
+        case .scanning, .result:
+            EmptyView()
         }
     }
 
     // MARK: - State
 
     private var isScanning: Bool {
-        isVisible && !isEnteringBarcode && submittedBarcode == nil && model.phase == .scanning
+        isVisible && model.phase == .scanning
+            && !isEnteringBarcode && submittedBarcode == nil && !isPhotographing && !isPhotoRequested
     }
 
     private var resultBinding: Binding<ScanOutcome?> {
@@ -170,6 +197,12 @@ struct ScannerView: View {
 
     private func lookUp(_ barcode: String) {
         model.lookUp(barcode, selectedKeys: allergies.selectedKeys)
+    }
+
+    private func openRequestedCamera() {
+        guard isPhotoRequested else { return }
+        isPhotoRequested = false
+        isPhotographing = true
     }
 
     private func checkSubmittedBarcode() {

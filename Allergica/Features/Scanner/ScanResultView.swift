@@ -5,6 +5,8 @@ struct ScanResultView: View {
     let outcome: ScanOutcome
     let onRetry: () -> Void
     let onDone: () -> Void
+    /// Opens the camera to photograph the ingredients; offered on uncertain results.
+    var onPhotograph: (() -> Void)?
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -14,17 +16,13 @@ struct ScanResultView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: Theme.Spacing.lg) {
+                if case .ingredientsPhoto = outcome {
+                    PhotoBadge()
+                }
+
                 StatusBanner(status: outcome.status, headline: headline, detail: detail)
 
-                if case let .found(product, result) = outcome {
-                    ProductHeader(product: product, result: result)
-                    if !result.reasons.isEmpty {
-                        ReasonList(reasons: result.reasons)
-                    }
-                    if let ingredients = product.ingredientsText {
-                        IngredientsCard(text: ingredients)
-                    }
-                }
+                details
 
                 if isDisclaimerInline {
                     disclaimer
@@ -38,11 +36,29 @@ struct ScanResultView: View {
         .favoritesErrorAlert()
     }
 
+    @ViewBuilder private var details: some View {
+        switch outcome {
+        case let .found(product, result):
+            ProductHeader(product: product, result: result)
+            if !result.reasons.isEmpty {
+                ReasonList(reasons: result.reasons)
+            }
+            if let ingredients = product.ingredientsText {
+                IngredientsCard(text: ingredients)
+            }
+        case let .ingredientsPhoto(text, result):
+            ReasonList(reasons: result.reasons)
+            IngredientsCard(title: "Recognized text", text: text)
+        case .notFound, .lookupFailed:
+            EmptyView()
+        }
+    }
+
     // MARK: - Texts
 
     private var headline: String {
         switch outcome {
-        case let .found(_, result):
+        case let .found(_, result), let .ingredientsPhoto(_, result):
             String(localized: result.status.title)
         case .notFound: String(localized: "Product not found")
         case .lookupFailed: String(localized: "Couldn't check")
@@ -59,6 +75,14 @@ struct ScanResultView: View {
                 String(localized: "This product contains \(allergenNames(in: result)). Do not eat it.")
             case .uncertain:
                 String(localized: "We can't be sure this product is safe for you. Please check the packaging.")
+            }
+        case let .ingredientsPhoto(_, result):
+            if result.status == .notOK {
+                String(localized: "The text we read contains \(allergenNames(in: result)). Do not eat it.")
+            } else {
+                String(
+                    localized: "None of your allergens were found, but the text may be incomplete. Check the packaging."
+                )
             }
         case .notFound:
             String(localized: "We couldn't find this barcode. Please check the ingredients on the packaging.")
@@ -104,11 +128,24 @@ struct ScanResultView: View {
                     Button("Scan another product", action: onDone)
                         .buttonStyle(PrimaryButtonStyle())
                 }
+                if let onPhotograph, let title = photographTitle {
+                    Button(action: onPhotograph) { Text(title) }
+                        .buttonStyle(SecondaryButtonStyle())
+                }
             }
         }
         .padding(.horizontal, Theme.Spacing.lg)
         .padding(.vertical, Theme.Spacing.md)
         .background(Theme.Palette.background)
+    }
+
+    /// The photo button is offered wherever the result is uncertain, e.g. the product wasn't found.
+    private var photographTitle: LocalizedStringResource? {
+        guard outcome.status == .uncertain else { return nil }
+        if case .ingredientsPhoto = outcome {
+            return "Photograph again"
+        }
+        return "Photograph the ingredients on the packaging"
     }
 
     private var disclaimer: some View {
@@ -120,6 +157,18 @@ struct ScanResultView: View {
 }
 
 // MARK: - Subviews
+
+/// Marks a result that was created from a photo of the packaging instead of product data.
+private struct PhotoBadge: View {
+    var body: some View {
+        Label("Created from a photo of the packaging", systemImage: "camera.fill")
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(Theme.Palette.accent)
+            .padding(.horizontal, Theme.Spacing.md)
+            .padding(.vertical, Theme.Spacing.sm)
+            .background(Theme.Palette.selectedFill, in: Capsule())
+    }
+}
 
 /// Status card at the top of the result: large symbol, headline and explanation.
 private struct StatusBanner: View {
@@ -174,6 +223,7 @@ private struct ProductHeader: View {
 
 /// The ingredients as a collapsible list.
 private struct IngredientsCard: View {
+    var title: LocalizedStringResource = "Ingredients"
     let text: String
     @State private var isExpanded = false
 
@@ -195,7 +245,7 @@ private struct IngredientsCard: View {
                 }
             }
         } label: {
-            Text("Ingredients")
+            Text(title)
                 .font(.headline)
                 .foregroundStyle(Theme.Palette.navy)
         }

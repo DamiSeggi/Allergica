@@ -47,12 +47,14 @@ final class HistoryStore {
     func load() async {
         loadState = .loading
         do {
-            entries = try await client.from(Self.table)
+            let stored: [HistoryEntry] = try await client.from(Self.table)
                 .select()
                 .order("scanned_at", ascending: false)
                 .limit(Self.pageSize)
                 .execute()
                 .value
+            // Entries of products that weren't found, saved by earlier versions, have nothing to show.
+            entries = stored.filter(\.hasProductInfo)
             loadState = .loaded
         } catch {
             logger.error("Loading history failed: \(error.localizedDescription)")
@@ -66,7 +68,8 @@ final class HistoryStore {
         loadState = .idle
     }
 
-    /// Stores a finished scan. Failed lookups are not scans and are not stored.
+    /// Stores a scan of a product with data. Products that weren't found, failed lookups and photos of
+    /// ingredients have nothing to show and are not stored.
     func add(_ outcome: ScanOutcome) async {
         guard let row = Self.row(for: outcome) else { return }
         do {
@@ -121,20 +124,7 @@ final class HistoryStore {
                 ingredientsText: product.ingredientsText,
                 isIngredientsListComplete: product.isIngredientsListComplete
             )
-        case let .notFound(barcode):
-            HistoryInsert(
-                barcode: barcode,
-                productName: nil,
-                brand: nil,
-                imageURL: nil,
-                status: .uncertain,
-                triggeredAllergens: [],
-                allergenTags: nil,
-                traceTags: nil,
-                ingredientsText: nil,
-                isIngredientsListComplete: nil
-            )
-        case .lookupFailed:
+        case .notFound, .lookupFailed, .ingredientsPhoto:
             nil
         }
     }

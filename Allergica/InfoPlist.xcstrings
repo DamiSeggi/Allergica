@@ -36,25 +36,25 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Allergica verwendet die Kamera, um Produkt-Barcodes zu scannen und sie mit deinen Allergien abzugleichen."
+            "value": "Allergica verwendet die Kamera, um Produkt-Barcodes zu scannen und Zutatenlisten zu lesen, und gleicht sie mit deinen Allergien ab."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Allergica uses the camera to scan product barcodes and check them against your allergies."
+            "value": "Allergica uses the camera to scan product barcodes and to read ingredient lists, and checks them against your allergies."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Allergica utilise l'appareil photo pour scanner les codes-barres des produits et les comparer à vos allergies."
+            "value": "Allergica utilise l'appareil photo pour scanner les codes-barres des produits et lire les listes d'ingrédients, et les compare à vos allergies."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Allergica usa la fotocamera per scansionare i codici a barre dei prodotti e confrontarli con le tue allergie."
+            "value": "Allergica usa la fotocamera per scansionare i codici a barre dei prodotti e leggere le liste degli ingredienti, e le confronta con le tue allergie."
           }
         }
       }

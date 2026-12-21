@@ -97,8 +97,9 @@ extension LegalContent {
             ),
             LegalSection(
                 heading: "Appareil photo",
-                body: "L'appareil photo sert uniquement à lire les codes-barres. Les images sont "
-                    + "traitées sur votre appareil et ne sont ni enregistrées ni transmises."
+                body: "L'appareil photo sert uniquement à lire les codes-barres et, si vous le choisissez, les "
+                    + "ingrédients figurant sur l'emballage. Les images et le texte qui en est extrait sont "
+                    + "traités sur votre appareil et ne sont ni enregistrés ni transmis."
             ),
             LegalSection(
                 heading: "Suppression",

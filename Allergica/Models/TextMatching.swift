@@ -11,6 +11,16 @@ nonisolated enum TextMatching {
         }
     }
 
+    /// True if the keyword occurs in the text, ignoring case and diacritics. A keyword matches at the start
+    /// of a word; one that starts with "=" must also end at the end of a word.
+    static func contains(keyword: String, in text: String) -> Bool {
+        let isWholeWord = keyword.hasPrefix("=")
+        let term = isWholeWord ? String(keyword.dropFirst()) : keyword
+        return ranges(of: term, in: text).contains { range in
+            !isWholeWord || range.upperBound == text.endIndex || !text[range.upperBound].isLetter
+        }
+    }
+
     /// Ranges of `term` in `text`, ignoring case and diacritics. A match must begin at the start
     /// of a word, so "oat" matches "oats" but not "goat".
     static func ranges(of term: String, in text: String) -> [Range<String.Index>] {

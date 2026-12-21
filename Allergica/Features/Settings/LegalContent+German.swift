@@ -96,7 +96,8 @@ extension LegalContent {
             ),
             LegalSection(
                 heading: "Kamera",
-                body: "Die Kamera wird nur zum Lesen von Barcodes verwendet. Bilder werden auf deinem "
+                body: "Die Kamera wird nur zum Lesen von Barcodes und, wenn du es wählst, der Zutaten auf der "
+                    + "Verpackung verwendet. Bilder und der daraus gelesene Text werden auf deinem "
                     + "Gerät verarbeitet und weder gespeichert noch übertragen."
             ),
             LegalSection(

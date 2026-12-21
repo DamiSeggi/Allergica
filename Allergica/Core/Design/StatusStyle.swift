@@ -14,6 +14,8 @@ extension CompatibilityResult.Reason {
             String(localized: "Ingredient or allergen data is incomplete")
         case .unrecognizedAllergenInfo:
             String(localized: "Some allergen information couldn't be interpreted")
+        case .readFromPhoto:
+            String(localized: "Read from a photo, so words may have been misread or missed")
         }
     }
 }

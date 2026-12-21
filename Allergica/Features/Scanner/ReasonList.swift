@@ -10,7 +10,7 @@ struct ReasonList: View {
                 .font(.headline)
                 .foregroundStyle(Theme.Palette.navy)
             ForEach(Array(reasons.enumerated()), id: \.offset) { _, reason in
-                HStack(alignment: .firstTextBaseline, spacing: Theme.Spacing.sm) {
+                HStack(spacing: Theme.Spacing.comfortable) {
                     Image(systemName: symbol(for: reason))
                         .foregroundStyle(color(for: reason))
                     Text(reason.text)
@@ -34,7 +34,7 @@ struct ReasonList: View {
     private func symbol(for reason: CompatibilityResult.Reason) -> String {
         switch reason {
         case .contains: "xmark.circle.fill"
-        case .mayContain, .unspecifiedType, .incompleteProductData, .unrecognizedAllergenInfo:
+        case .mayContain, .unspecifiedType, .incompleteProductData, .unrecognizedAllergenInfo, .readFromPhoto:
             "exclamationmark.circle.fill"
         }
     }

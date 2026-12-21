@@ -581,6 +581,35 @@
         }
       }
     },
+    "Close": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schließen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fermer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiudi"
+          }
+        }
+      }
+    },
     "Close and reopen the app to use the new language.": {
       "extractionState": "manual",
       "localizations": {
@@ -842,6 +871,35 @@
         }
       }
     },
+    "Couldn't read the text": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text konnte nicht gelesen werden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read the text"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de lire le texte"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile leggere il testo"
+          }
+        }
+      }
+    },
     "Couldn't save": {
       "extractionState": "manual",
       "localizations": {
@@ -896,6 +954,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "Avvio non riuscito"
+          }
+        }
+      }
+    },
+    "Couldn't take the photo": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foto konnte nicht aufgenommen werden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't take the photo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de prendre la photo"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile scattare la foto"
+          }
+        }
+      }
+    },
+    "Created from a photo of the packaging": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus einem Foto der Verpackung erstellt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Created from a photo of the packaging"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créé à partir d'une photo de l'emballage"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creato da una foto della confezione"
           }
         }
       }
@@ -1538,6 +1654,35 @@
         }
       }
     },
+    "Hold the camera close to the ingredients, then tap the button.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halte die Kamera nah an die Zutaten und tippe dann auf den Auslöser."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold the camera close to the ingredients, then tap the button."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approchez l'appareil des ingrédients, puis touchez le bouton."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avvicina la fotocamera agli ingredienti, poi tocca il pulsante."
+          }
+        }
+      }
+    },
     "Including lactose": {
       "extractionState": "manual",
       "localizations": {
@@ -2118,6 +2263,64 @@
         }
       }
     },
+    "No text found. Hold the camera close to the ingredients in good light and try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Text gefunden. Halte die Kamera nah an die Zutaten, bei gutem Licht, und versuche es erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No text found. Hold the camera close to the ingredients in good light and try again."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun texte trouvé. Approchez l'appareil des ingrédients, avec une bonne lumière, et réessayez."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun testo trovato. Avvicina la fotocamera agli ingredienti, con buona luce, e riprova."
+          }
+        }
+      }
+    },
+    "None of your allergens were found, but the text may be incomplete. Check the packaging.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keines deiner Allergene wurde gefunden, aber der Text kann unvollständig sein. Prüfe die Verpackung."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None of your allergens were found, but the text may be incomplete. Check the packaging."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun de vos allergènes n'a été trouvé, mais le texte peut être incomplet. Vérifiez l'emballage."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuno dei tuoi allergeni è stato trovato, ma il testo potrebbe essere incompleto. Controlla la confezione."
+          }
+        }
+      }
+    },
     "Not OK": {
       "extractionState": "manual",
       "localizations": {
@@ -2350,6 +2553,64 @@
         }
       }
     },
+    "Photograph again": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nochmals fotografieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photograph again"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photographier à nouveau"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotografa di nuovo"
+          }
+        }
+      }
+    },
+    "Photograph the ingredients on the packaging": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zutaten auf der Verpackung fotografieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photograph the ingredients on the packaging"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photographier les ingrédients sur l'emballage"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotografa gli ingredienti sulla confezione"
+          }
+        }
+      }
+    },
     "Pistachios": {
       "extractionState": "manual",
       "localizations": {
@@ -2520,6 +2781,93 @@
           "stringUnit": {
             "state": "translated",
             "value": "I prodotti che scansioni appariranno qui."
+          }
+        }
+      }
+    },
+    "Read from a photo, so words may have been misread or missed": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus einem Foto gelesen, Wörter können falsch oder gar nicht erkannt sein"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read from a photo, so words may have been misread or missed"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lu à partir d'une photo, des mots ont pu être mal lus ou manqués"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letto da una foto, alcune parole potrebbero essere state lette male o non riconosciute"
+          }
+        }
+      }
+    },
+    "Reading text…": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text wird gelesen …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading text…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture du texte…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lettura del testo…"
+          }
+        }
+      }
+    },
+    "Recognized text": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erkannter Text"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recognized text"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texte reconnu"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testo riconosciuto"
           }
         }
       }
@@ -3307,6 +3655,35 @@
         }
       }
     },
+    "Take photo": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foto aufnehmen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take photo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prendre la photo"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scatta la foto"
+          }
+        }
+      }
+    },
     "Tap the heart on a product to keep it here.": {
       "extractionState": "manual",
       "localizations": {
@@ -3448,6 +3825,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Il database dei prodotti ha impiegato troppo tempo a rispondere."
+          }
+        }
+      }
+    },
+    "The text we read contains %@. Do not eat it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der gelesene Text enthält %@. Iss es nicht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The text we read contains %@. Do not eat it."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le texte lu contient %@. Ne le consommez pas."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il testo letto contiene %@. Non consumarlo."
           }
         }
       }

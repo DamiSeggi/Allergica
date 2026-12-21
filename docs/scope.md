@@ -13,7 +13,7 @@
   - Right: Allergies management, with a gear icon in the top-right corner for Settings (guest session info, appearance and language preferences, Legal pages, data sources, version) and a Critical section for full Account/Data Deletion.
 - **Permissions:** Camera permission (`NSCameraUsageDescription`) for scanning, with an explanation and a Settings shortcut when access is denied.
 - **Scan Result:** Product overview with a 3-stage traffic light status (OK, Not OK, Medium/Uncertain). The rating is conservative: OK only with complete product data and no match; traces and incomplete data are Uncertain. The result shows the reasons behind the rating, the product details, and the ingredients as a list, and can be shared as a branded image card.
-- **Missing Product Fallback:** Clear message that the product was not found, advising the user to check the packaging.
+- **Missing Product Fallback:** Clear message that the product was not found, advising the user to check the packaging, with the option to photograph the ingredient list on any uncertain result; the text is read on the device and never rated OK.
 - **Languages:** English, German, French and Italian, following the system language by default, with a language choice in Settings (applied after restarting the app). Ingredient lists are shown as delivered by Open Food Facts and are not translated.
 - **Appearance:** Light and dark mode, following the system by default, with a System / Light / Dark choice in Settings.
 - **Branding & Accessibility:** App icon, launch screen and in-app logo; VoiceOver, Dynamic Type, contrast and Reduce Motion support; Apple privacy manifest.

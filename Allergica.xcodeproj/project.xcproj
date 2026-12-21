@@ -61,7 +61,7 @@
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_FILE": "Config/LaunchScreen-Info.plist",
-        "INFOPLIST_KEY_NSCameraUsageDescription": "Allergica uses the camera to scan product barcodes and check them against your allergies.",
+        "INFOPLIST_KEY_NSCameraUsageDescription": "Allergica uses the camera to scan product barcodes and to read ingredient lists, and checks them against your allergies.",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]": "YES",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]": "YES",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]": "YES",

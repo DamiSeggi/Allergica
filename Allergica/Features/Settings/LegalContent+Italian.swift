@@ -96,8 +96,9 @@ extension LegalContent {
             ),
             LegalSection(
                 heading: "Fotocamera",
-                body: "La fotocamera viene utilizzata solo per leggere i codici a barre. Le immagini "
-                    + "vengono elaborate sul tuo dispositivo e non vengono né salvate né trasmesse."
+                body: "La fotocamera viene utilizzata solo per leggere i codici a barre e, se lo scegli, gli "
+                    + "ingredienti sulla confezione. Le immagini e il testo che ne viene letto "
+                    + "vengono elaborati sul tuo dispositivo e non vengono né salvati né trasmessi."
             ),
             LegalSection(
                 heading: "Eliminazione",

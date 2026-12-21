@@ -74,7 +74,7 @@ nonisolated struct CompatibilityChecker: Sendable {
     // MARK: - Text matching
 
     private static func mentions(_ allergen: Allergen, in text: String) -> Bool {
-        allergen.keywords.contains { !TextMatching.ranges(of: $0, in: text).isEmpty }
+        allergen.keywords.contains { TextMatching.contains(keyword: $0, in: text) }
     }
 }
 

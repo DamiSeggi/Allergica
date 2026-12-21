@@ -50,6 +50,7 @@ enum Theme {
         static let xs: CGFloat = 4
         static let compact: CGFloat = 6
         static let sm: CGFloat = 8
+        static let comfortable: CGFloat = 12
         static let md: CGFloat = 16
         static let lg: CGFloat = 24
         static let xl: CGFloat = 32
@@ -71,6 +72,8 @@ enum Theme {
         static let splashLogo: CGFloat = 120
         static let emptyStateLogo: CGFloat = 80
         static let swipeButton: CGFloat = 68
+        static let shutterButton: CGFloat = 72
+        static let shutterRing: CGFloat = 4
         static let swipeCircle: CGFloat = 52
         static let minimumTapTarget: CGFloat = 44
         static let disclosureIndicator: CGFloat = 20

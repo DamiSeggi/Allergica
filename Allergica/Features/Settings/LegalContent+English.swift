@@ -92,7 +92,8 @@ extension LegalContent {
             ),
             LegalSection(
                 heading: "Camera",
-                body: "The camera is only used to read barcodes. Images are processed on your device "
+                body: "The camera is only used to read barcodes and, if you choose to, the ingredients on the "
+                    + "packaging. Images and the text read from them are processed on your device "
                     + "and are neither stored nor transmitted."
             ),
             LegalSection(

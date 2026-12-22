@@ -51,6 +51,10 @@ struct ShareCard: View {
             Text(result.status.title)
                 .font(.title.bold())
                 .foregroundStyle(Theme.Palette.navy)
+            Text(Disclaimer.senderOnlyNotice)
+                .font(.footnote)
+                .foregroundStyle(Theme.Palette.secondaryText)
+                .multilineTextAlignment(.center)
         }
         .padding(.vertical, Theme.Spacing.md)
         .frame(maxWidth: .infinity)

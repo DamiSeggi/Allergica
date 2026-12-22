@@ -610,6 +610,35 @@
         }
       }
     },
+    "Clear": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Löschen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effacer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancella"
+          }
+        }
+      }
+    },
     "Close": {
       "extractionState": "manual",
       "localizations": {
@@ -2843,6 +2872,35 @@
         }
       }
     },
+    "Privacy policy": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datenschutzerklärung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy policy"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Politique de confidentialité"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informativa sulla privacy"
+          }
+        }
+      }
+    },
     "Product not found": {
       "extractionState": "manual",
       "localizations": {
@@ -2897,6 +2955,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "I prodotti che scansioni appariranno qui."
+          }
+        }
+      }
+    },
+    "Rated for the sender's allergies only": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur für die Allergien des Absenders bewertet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rated for the sender's allergies only"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Évalué uniquement pour les allergies de l'expéditeur"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valutato solo per le allergie del mittente"
           }
         }
       }
@@ -4666,6 +4753,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Non è stato possibile eliminare l'account. Controlla la connessione e riprova."
+          }
+        }
+      }
+    },
+    "Your allergies are health data, stored in the EU (Ireland).": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Allergien sind Gesundheitsdaten und werden in der EU (Irland) gespeichert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your allergies are health data, stored in the EU (Ireland)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos allergies sont des données de santé, stockées dans l'UE (Irlande)."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le tue allergie sono dati sanitari, memorizzati nell'UE (Irlanda)."
           }
         }
       }

@@ -14,7 +14,7 @@ struct BrandMark: View {
             .frame(width: size, height: size)
             .background(Theme.Palette.background, in: shape)
             .clipShape(shape)
-            .overlay(shape.strokeBorder(Theme.Palette.separator, lineWidth: 1))
+            .overlay(shape.strokeBorder(Theme.Palette.separator, lineWidth: Theme.Size.hairline))
             .shadow(color: .black.opacity(0.08), radius: size * 0.08, y: size * 0.03)
             .accessibilityHidden(true)
     }

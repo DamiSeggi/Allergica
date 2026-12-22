@@ -1,27 +1,48 @@
 import SwiftUI
 
 /// Searchable list of all allergens, shared by onboarding and the Allergies tab.
-struct AllergenSelectionList: View {
+/// With a header, the list starts with it and the search field scrolls along below it; without one, the search
+/// field is the system search bar.
+struct AllergenSelectionList<Header: View>: View {
     @Environment(AllergyStore.self) private var store
     @Environment(NetworkMonitor.self) private var network
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var query = ""
     @State private var expandedKeys: Set<String> = []
 
+    private let header: Header
+    private let searchesInline: Bool
+
+    init(@ViewBuilder header: () -> Header) {
+        self.header = header()
+        searchesInline = true
+    }
+
     private var results: [Allergen] {
         AllergenCatalog.all.filter { $0.matches(query) }
     }
 
     var body: some View {
+        if searchesInline {
+            content
+        } else {
+            content.searchable(
+                text: $query,
+                placement: .navigationBarDrawer(displayMode: .always),
+                prompt: "Search allergens"
+            )
+        }
+    }
+
+    private var content: some View {
         Group {
-            if results.isEmpty {
+            if results.isEmpty, !searchesInline {
                 ContentUnavailableView.search(text: query)
             } else {
                 list
             }
         }
         .background(Theme.Palette.background)
-        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search allergens")
         .textInputAutocapitalization(.never)
         .autocorrectionDisabled()
         .alert("Couldn't save", isPresented: saveErrorBinding) {
@@ -35,32 +56,46 @@ struct AllergenSelectionList: View {
 
     private var list: some View {
         ScrollView {
-            VStack(spacing: Theme.Spacing.sm) {
-                ForEach(results) { allergen in
-                    AllergenRow(
-                        allergen: allergen,
-                        isOn: binding(for: allergen),
-                        types: allergen.visibleChildren(for: query),
-                        isExpanded: isExpanded(allergen),
-                        onToggleExpand: { toggleExpanded(allergen) },
-                        isTypeSelected: { store.isSelected($0, of: allergen) },
-                        onToggleType: { type in
-                            let newValue = !store.isSelected(type, of: allergen)
-                            Task { await store.setSelected(type, of: allergen, newValue) }
-                        }
-                    )
+            VStack(spacing: Theme.Spacing.md) {
+                header
+                if searchesInline {
+                    AllergenSearchField(text: $query)
+                }
+                if results.isEmpty {
+                    ContentUnavailableView.search(text: query)
+                } else {
+                    rows
                 }
             }
             .padding(.horizontal, Theme.Spacing.md)
-            // The selection is saved online, so without a connection it can only be looked at. The buttons use
-            // a style without its own dimming, and the list is dimmed as one layer, so overlapping parts such as
-            // the ring and the filling of a selection mark keep the same color.
-            .disabled(!network.isOnline)
-            .compositingGroup()
-            .opacity(network.isOnline ? 1 : Theme.Opacity.disabled)
         }
         .cardListMargins()
         .scrollDismissesKeyboard(.interactively)
+    }
+
+    private var rows: some View {
+        VStack(spacing: Theme.Spacing.sm) {
+            ForEach(results) { allergen in
+                AllergenRow(
+                    allergen: allergen,
+                    isOn: binding(for: allergen),
+                    types: allergen.visibleChildren(for: query),
+                    isExpanded: isExpanded(allergen),
+                    onToggleExpand: { toggleExpanded(allergen) },
+                    isTypeSelected: { store.isSelected($0, of: allergen) },
+                    onToggleType: { type in
+                        let newValue = !store.isSelected(type, of: allergen)
+                        Task { await store.setSelected(type, of: allergen, newValue) }
+                    }
+                )
+            }
+        }
+        // The selection is saved online, so without a connection it can only be looked at. The buttons use
+        // a style without its own dimming, and the list is dimmed as one layer, so overlapping parts such as
+        // the ring and the filling of a selection mark keep the same color.
+        .disabled(!network.isOnline)
+        .compositingGroup()
+        .opacity(network.isOnline ? 1 : Theme.Opacity.disabled)
     }
 
     // MARK: - State
@@ -295,6 +330,13 @@ private struct AllergenIcon: View {
             .frame(width: Self.size, height: Self.size)
             .background(Theme.Palette.background, in: RoundedRectangle(cornerRadius: Theme.Radius.small))
             .accessibilityHidden(true)
+    }
+}
+
+extension AllergenSelectionList where Header == EmptyView {
+    init() {
+        header = EmptyView()
+        searchesInline = false
     }
 }
 

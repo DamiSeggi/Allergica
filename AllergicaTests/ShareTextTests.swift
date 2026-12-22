@@ -18,7 +18,8 @@ struct ShareTextTests {
 
         #expect(sections.count == 5)
         #expect(sections[0] == "Nutella · Ferrero")
-        #expect(sections[1].hasSuffix(String(localized: result.status.title)))
+        #expect(sections[1].contains(String(localized: result.status.title)))
+        #expect(sections[1].hasSuffix(String(localized: Disclaimer.senderOnlyNotice)))
         #expect(sections[2].components(separatedBy: "\n").count == 2)
         #expect(sections[2].hasPrefix("• " + CompatibilityResult.Reason.contains(allergenKey: "milk").text))
         #expect(sections[3] == "https://world.openfoodfacts.org/product/3017620422003")
@@ -34,7 +35,7 @@ struct ShareTextTests {
 
         #expect(sections.count == 4)
         #expect(sections[0] == String(localized: "Unknown product"))
-        #expect(sections[1].hasSuffix(String(localized: CompatibilityStatus.ok.title)))
+        #expect(sections[1].contains(String(localized: CompatibilityStatus.ok.title)))
         #expect(!text.contains("•"))
     }
 

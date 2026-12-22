@@ -82,6 +82,8 @@ enum Theme {
         static let swipeCircle: CGFloat = 52
         static let minimumTapTarget: CGFloat = 44
         static let disclosureIndicator: CGFloat = 20
+        /// Width of thin separator lines and outlines.
+        static let hairline: CGFloat = 1
     }
 
     enum Motion {

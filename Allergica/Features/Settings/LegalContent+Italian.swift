@@ -93,14 +93,15 @@ extension LegalContent {
                 heading: "Dati memorizzati",
                 body: "Le allergie selezionate, i prodotti preferiti e la cronologia delle scansioni sono "
                     + "memorizzati presso il nostro fornitore di backend, Supabase, su server in Irlanda "
-                    + "(UE), e collegati alla tua sessione ospite anonima. Per ogni prodotto sono inclusi "
-                    + "il codice a barre, il nome, la marca, il link all'immagine, l'elenco degli "
-                    + "ingredienti, le informazioni su allergeni e tracce, gli allergeni che hanno "
-                    + "determinato la valutazione, la valutazione e l'ora della scansione. Supabase "
-                    + "tratta inoltre dati tecnici, come il tuo indirizzo IP, quando l'app si connette. "
-                    + "Una copia di allergie, preferiti e cronologia è conservata sul tuo dispositivo, "
-                    + "così l'app può mostrarli senza connessione a Internet. Questa copia non è inclusa "
-                    + "nei backup del dispositivo e viene eliminata insieme al tuo account."
+                    + "(UE), e collegati alla tua sessione ospite anonima. Le allergie sono dati "
+                    + "sanitari. Per ogni prodotto sono inclusi il codice a barre, il nome, la marca, il "
+                    + "link all'immagine, l'elenco degli ingredienti, le informazioni su allergeni e "
+                    + "tracce, gli allergeni che hanno determinato la valutazione, la valutazione e l'ora "
+                    + "della scansione. Supabase tratta inoltre dati tecnici, come il tuo indirizzo IP, "
+                    + "quando l'app si connette. Una copia di allergie, preferiti e cronologia è "
+                    + "conservata sul tuo dispositivo, così l'app può mostrarli senza connessione a "
+                    + "Internet. Questa copia non è inclusa nei backup del dispositivo e viene eliminata "
+                    + "insieme al tuo account."
             ),
             LegalSection(
                 heading: "Ricerca dei prodotti",

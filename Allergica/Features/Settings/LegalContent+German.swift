@@ -92,14 +92,14 @@ extension LegalContent {
                 heading: "Gespeicherte Daten",
                 body: "Deine ausgewählten Allergien, deine Favoriten und dein Scanverlauf werden bei "
                     + "unserem Backend-Anbieter Supabase auf Servern in Irland (EU) gespeichert und sind "
-                    + "mit deiner anonymen Gastsitzung verknüpft. Zu jedem Produkt gehören der Barcode, "
-                    + "der Name, die Marke, der Link zum Produktbild, die Zutatenliste, Angaben zu "
-                    + "Allergenen und Spuren, die ausgelösten Allergene, die Bewertung und der Zeitpunkt "
-                    + "des Scans. Supabase verarbeitet außerdem technische Daten wie deine IP-Adresse, "
-                    + "wenn sich die App verbindet. Eine Kopie deiner Allergien, Favoriten und deines "
-                    + "Verlaufs liegt zusätzlich auf deinem Gerät, damit die App sie auch ohne "
-                    + "Internetverbindung anzeigen kann. Diese Kopie ist nicht in Geräte-Backups "
-                    + "enthalten und wird mit deinem Konto gelöscht."
+                    + "mit deiner anonymen Gastsitzung verknüpft. Allergien gelten als Gesundheitsdaten. "
+                    + "Zu jedem Produkt gehören der Barcode, der Name, die Marke, der Link zum "
+                    + "Produktbild, die Zutatenliste, Angaben zu Allergenen und Spuren, die ausgelösten "
+                    + "Allergene, die Bewertung und der Zeitpunkt des Scans. Supabase verarbeitet "
+                    + "außerdem technische Daten wie deine IP-Adresse, wenn sich die App verbindet. Eine "
+                    + "Kopie deiner Allergien, Favoriten und deines Verlaufs liegt zusätzlich auf deinem "
+                    + "Gerät, damit die App sie auch ohne Internetverbindung anzeigen kann. Diese Kopie "
+                    + "ist nicht in Geräte-Backups enthalten und wird mit deinem Konto gelöscht."
             ),
             LegalSection(
                 heading: "Produktabfragen",

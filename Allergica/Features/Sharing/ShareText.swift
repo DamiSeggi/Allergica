@@ -1,10 +1,10 @@
 import Foundation
 
 /// Text summary of a rated product, sent along with the shared image.
-/// Sections are separated by a blank line: product, rating, reasons, link and packaging reminder.
+/// Sections are separated by a blank line: product, rating with its note, reasons, link and packaging reminder.
 enum ShareText {
     static func make(for product: Product, result: CompatibilityResult) -> String {
-        var sections = [title(of: product), statusLine(for: result.status)]
+        var sections = [title(of: product), statusSection(for: result.status)]
         if !result.reasons.isEmpty {
             sections.append(result.reasons.map { "• \($0.text)" }.joined(separator: "\n"))
         }
@@ -21,12 +21,12 @@ enum ShareText {
             .joined(separator: " · ")
     }
 
-    private static func statusLine(for status: CompatibilityStatus) -> String {
+    private static func statusSection(for status: CompatibilityStatus) -> String {
         let symbol = switch status {
         case .ok: "✅"
         case .notOK: "⛔️"
         case .uncertain: "⚠️"
         }
-        return "\(symbol) \(String(localized: status.title))"
+        return "\(symbol) \(String(localized: status.title))\n\(String(localized: Disclaimer.senderOnlyNotice))"
     }
 }

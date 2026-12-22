@@ -94,15 +94,15 @@ extension LegalContent {
                 heading: "Données enregistrées",
                 body: "Vos allergies sélectionnées, vos produits favoris et votre historique de scans "
                     + "sont stockés chez notre prestataire backend, Supabase, sur des serveurs situés en "
-                    + "Irlande (UE), et liés à votre session invité anonyme. Pour chaque produit, cela "
-                    + "comprend le code-barres, le nom, la marque, le lien vers l'image, la liste des "
-                    + "ingrédients, les informations sur les allergènes et les traces, les allergènes "
-                    + "ayant déclenché l'évaluation, l'évaluation et l'heure du scan. Supabase traite "
-                    + "aussi des données techniques, comme votre adresse IP, lorsque l'application se "
-                    + "connecte. Une copie de vos allergies, favoris et historique est conservée sur "
-                    + "votre appareil afin que l'application puisse les afficher sans connexion Internet. "
-                    + "Cette copie n'est pas incluse dans les sauvegardes de l'appareil et est supprimée "
-                    + "avec votre compte."
+                    + "Irlande (UE), et liés à votre session invité anonyme. Les allergies sont des "
+                    + "données de santé. Pour chaque produit, cela comprend le code-barres, le nom, la "
+                    + "marque, le lien vers l'image, la liste des ingrédients, les informations sur les "
+                    + "allergènes et les traces, les allergènes ayant déclenché l'évaluation, "
+                    + "l'évaluation et l'heure du scan. Supabase traite aussi des données techniques, "
+                    + "comme votre adresse IP, lorsque l'application se connecte. Une copie de vos "
+                    + "allergies, favoris et historique est conservée sur votre appareil afin que "
+                    + "l'application puisse les afficher sans connexion Internet. Cette copie n'est pas "
+                    + "incluse dans les sauvegardes de l'appareil et est supprimée avec votre compte."
             ),
             LegalSection(
                 heading: "Recherche de produits",

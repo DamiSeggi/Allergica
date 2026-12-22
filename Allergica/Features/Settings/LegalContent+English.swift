@@ -90,13 +90,13 @@ extension LegalContent {
                 heading: "Data we store",
                 body: "Your selected allergies, your favorite products and your scan history are stored "
                     + "with our backend provider, Supabase, on servers in Ireland (EU), and are linked to "
-                    + "your anonymous guest session. For each product this includes the barcode, name, "
-                    + "brand, image link, ingredient list, allergen and trace information, the allergens "
-                    + "that triggered the rating, the rating and the time of the scan. Supabase also "
-                    + "processes technical data such as your IP address when the app connects. A copy of "
-                    + "your allergies, favorites and history is kept on your device so the app can show "
-                    + "them without an internet connection. This copy is not included in device backups "
-                    + "and is deleted with your account."
+                    + "your anonymous guest session. Allergies count as health data. For each product "
+                    + "this includes the barcode, name, brand, image link, ingredient list, allergen and "
+                    + "trace information, the allergens that triggered the rating, the rating and the "
+                    + "time of the scan. Supabase also processes technical data such as your IP address "
+                    + "when the app connects. A copy of your allergies, favorites and history is kept on "
+                    + "your device so the app can show them without an internet connection. This copy is "
+                    + "not included in device backups and is deleted with your account."
             ),
             LegalSection(
                 heading: "Product lookups",

@@ -77,6 +77,7 @@ private struct StatusMark: View {
         layout {
             Image(systemName: status.symbol)
                 .font(.title2)
+                .accessibilityHidden(true)
             Text(status.title)
                 .font(.caption2.weight(.semibold))
         }

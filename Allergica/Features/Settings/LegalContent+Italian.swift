@@ -40,9 +40,9 @@ extension LegalContent {
         systemImage: "cross.case",
         sections: [
             LegalSection(
-                heading: "Nessun parere medico",
+                heading: "Nessuna consulenza medica",
                 body: "Allergica ti aiuta a confrontare gli alimenti confezionati con le tue "
-                    + "allergie. Non fornisce pareri medici, diagnosi o trattamenti."
+                    + "allergie. Non fornisce consulenza medica, diagnosi o trattamenti."
             ),
             LegalSection(
                 heading: "Fa fede la confezione",
@@ -53,19 +53,28 @@ extension LegalContent {
             LegalSection(
                 heading: "I dati possono essere errati",
                 body: "I dati dei prodotti provengono da Open Food Facts, un database gestito dalla "
-                    + "comunità. Possono essere incompleti, non aggiornati o errati e i produttori "
+                    + "comunità. Possono essere incompleti, non aggiornati o errati, e i produttori "
                     + "possono modificare le ricette."
             ),
             LegalSection(
                 heading: "Cosa significano le valutazioni",
-                body: "OK significa che nei dati disponibili non è stato trovato nessuno degli "
-                    + "allergeni selezionati. Non è una garanzia. Non OK significa che è stato "
-                    + "trovato un allergene. Incerto significa che i dati sono mancanti, incompleti o "
-                    + "ambigui. Se hai dubbi, non consumare il prodotto."
+                body: "OK significa che nei dati disponibili non è stato trovato nessuno degli allergeni "
+                    + "selezionati. Non è una garanzia. Non OK significa che è stato trovato uno dei tuoi "
+                    + "allergeni. Incerto significa che i dati sono mancanti, incompleti o ambigui, "
+                    + "oppure che il prodotto può contenere tracce di uno dei tuoi allergeni. Se hai "
+                    + "dubbi, non consumare il prodotto."
+            ),
+            LegalSection(
+                heading: "Foto della confezione",
+                body: "Se fotografi gli ingredienti, il testo viene letto automaticamente e può essere "
+                    + "letto male o in modo incompleto. Un risultato di questo tipo non è mai valutato "
+                    + "come OK. Controlla sempre la confezione di persona."
             ),
             LegalSection(
                 heading: "In caso di emergenza",
-                body: "Se hai una reazione allergica, rivolgiti immediatamente a un medico."
+                body: "Se hai una reazione allergica, rivolgiti immediatamente a un medico. In caso di "
+                    + "difficoltà respiratorie o sintomi gravi, chiama subito il numero di emergenza (144 "
+                    + "in Svizzera, 112 nell'UE)."
             )
         ]
     )
@@ -82,20 +91,23 @@ extension LegalContent {
             ),
             LegalSection(
                 heading: "Dati memorizzati",
-                body: "Le allergie selezionate, i prodotti preferiti e la cronologia delle scansioni "
-                    + "(codice a barre, nome del prodotto, marca, link all'immagine del prodotto, "
-                    + "valutazione e ora della scansione) sono memorizzati presso il nostro fornitore "
-                    + "di backend, Supabase, e collegati alla tua sessione ospite anonima. Una copia è "
-                    + "conservata anche sul tuo dispositivo, così l'app può mostrare la cronologia senza "
-                    + "connessione internet. Non è inclusa nei backup del dispositivo e viene eliminata "
-                    + "insieme al tuo account."
+                body: "Le allergie selezionate, i prodotti preferiti e la cronologia delle scansioni sono "
+                    + "memorizzati presso il nostro fornitore di backend, Supabase, su server in Irlanda "
+                    + "(UE), e collegati alla tua sessione ospite anonima. Per ogni prodotto sono inclusi "
+                    + "il codice a barre, il nome, la marca, il link all'immagine, l'elenco degli "
+                    + "ingredienti, le informazioni su allergeni e tracce, gli allergeni che hanno "
+                    + "determinato la valutazione, la valutazione e l'ora della scansione. Supabase "
+                    + "tratta inoltre dati tecnici, come il tuo indirizzo IP, quando l'app si connette. "
+                    + "Una copia di allergie, preferiti e cronologia è conservata sul tuo dispositivo, "
+                    + "così l'app può mostrarli senza connessione a Internet. Questa copia non è inclusa "
+                    + "nei backup del dispositivo e viene eliminata insieme al tuo account."
             ),
             LegalSection(
                 heading: "Ricerca dei prodotti",
                 body: "Quando scansioni un codice a barre, questo viene inviato a Open Food Facts per "
-                    + "recuperare i dati del prodotto. Open Food Facts riceve il tuo indirizzo IP "
-                    + "come parte della richiesta. Le tue allergie non vengono inviate a Open Food "
-                    + "Facts."
+                    + "recuperare i dati del prodotto. Open Food Facts riceve il tuo indirizzo IP con la "
+                    + "richiesta, così come quando le immagini dei prodotti vengono caricate dai suoi "
+                    + "server. Le tue allergie non vengono inviate a Open Food Facts."
             ),
             LegalSection(
                 heading: "Fotocamera",

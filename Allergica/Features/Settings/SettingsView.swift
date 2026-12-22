@@ -45,7 +45,7 @@ struct SettingsView: View {
         Section("Session") {
             RowLabel("Guest session", systemImage: "person.crop.circle")
             Text("""
-            You're using Allergica as a guest. Your allergies and history are linked to this session \
+            You're using Allergica as a guest. Your allergies, favorites and history are linked to this session \
             and can't be restored on another device.
             """)
             .font(.footnote)
@@ -105,7 +105,7 @@ struct SettingsView: View {
     }
 
     private var criticalSection: some View {
-        Section("Critical") {
+        Section("Account") {
             NavigationLink {
                 DeleteAccountView()
             } label: {

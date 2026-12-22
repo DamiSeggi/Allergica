@@ -59,6 +59,35 @@
         }
       }
     },
+    "Account": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konto"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compte"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account"
+          }
+        }
+      }
+    },
     "Add to favorites": {
       "extractionState": "manual",
       "localizations": {
@@ -152,7 +181,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Allergica benötigt eine Internetverbindung, um Produkte zu prüfen. Bitte verbinde dich und versuche es erneut."
+            "value": "Allergica benötigt eine Internetverbindung, um Produkte zu prüfen. Bitte stelle eine Internetverbindung her und versuche es erneut."
           }
         },
         "en": {
@@ -222,7 +251,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Autorisez l'accès à la caméra dans les Réglages pour scanner les codes-barres des produits."
+            "value": "Autorisez l'accès à l'appareil photo dans les Réglages pour scanner les codes-barres des produits."
           }
         },
         "it": {
@@ -280,7 +309,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Amandes, noisettes, noix et plus"
+            "value": "Amandes, noisettes, noix, etc."
           }
         },
         "it": {
@@ -454,7 +483,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Accès à la caméra requis"
+            "value": "Accès à l'appareil photo requis"
           }
         },
         "it": {
@@ -686,13 +715,13 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Connectez-vous à internet pour scanner des produits. Votre historique reste disponible."
+            "value": "Connectez-vous à Internet pour scanner des produits. Votre historique reste disponible."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Connettiti a internet per scansionare i prodotti. La cronologia resta disponibile."
+            "value": "Connettiti a Internet per scansionare i prodotti. La cronologia resta disponibile."
           }
         }
       }
@@ -715,7 +744,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Contient %@"
+            "value": "Contient : %@"
           }
         },
         "it": {
@@ -732,7 +761,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enthält %@, die Art ist aber nicht angegeben"
+            "value": "Enthält %@, aber die Art ist nicht angegeben"
           }
         },
         "en": {
@@ -744,7 +773,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Contient %@, mais le type n'est pas précisé"
+            "value": "Contient : %@, mais le type n'est pas précisé"
           }
         },
         "it": {
@@ -1045,35 +1074,6 @@
         }
       }
     },
-    "Critical": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kritisch"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Critical"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zone critique"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zona critica"
-          }
-        }
-      }
-    },
     "Crustaceans": {
       "extractionState": "manual",
       "localizations": {
@@ -1237,7 +1237,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Supprimer votre compte et vos données ?"
+            "value": "Supprimer votre compte et vos données ?"
           }
         },
         "it": {
@@ -1254,7 +1254,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gelöschte Daten können nicht wiederhergestellt werden. Danach startet Allergica mit einer neuen Gastsitzung und der Einrichtung neu."
+            "value": "Gelöschte Daten können nicht wiederhergestellt werden. Danach beginnt Allergica mit einer neuen Gastsitzung und der Einrichtung von vorn."
           }
         },
         "en": {
@@ -1266,13 +1266,13 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les données supprimées ne peuvent pas être restaurées. Ensuite, Allergica redémarre avec une nouvelle session invité et la configuration."
+            "value": "Les données supprimées ne peuvent pas être restaurées. Ensuite, Allergica redémarre avec une nouvelle session invité et l'écran de configuration."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "I dati eliminati non possono essere ripristinati. Poi Allergica riparte con una nuova sessione ospite e la configurazione."
+            "value": "I dati eliminati non possono essere ripristinati. Poi Allergica riparte con una nuova sessione ospite e la configurazione iniziale."
           }
         }
       }
@@ -1417,7 +1417,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inserisci il codice"
+            "value": "Inserisci il codice a barre"
           }
         }
       }
@@ -1718,7 +1718,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Einschließlich Laktose"
+            "value": "Inklusive Laktose"
           }
         },
         "en": {
@@ -1747,7 +1747,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Einschließlich Dinkel und Kamut"
+            "value": "Inklusive Dinkel und Kamut"
           }
         },
         "en": {
@@ -1770,31 +1770,31 @@
         }
       }
     },
-    "Ingredient or allergen data is incomplete": {
+    "Ingredient or allergen data may be incomplete": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zutaten- oder Allergendaten sind unvollständig"
+            "value": "Zutaten- oder Allergendaten sind möglicherweise unvollständig"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ingredient or allergen data is incomplete"
+            "value": "Ingredient or allergen data may be incomplete"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les données sur les ingrédients ou les allergènes sont incomplètes"
+            "value": "Les données sur les ingrédients ou les allergènes sont peut-être incomplètes"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "I dati su ingredienti o allergeni sono incompleti"
+            "value": "I dati su ingredienti o allergeni potrebbero essere incompleti"
           }
         }
       }
@@ -1939,36 +1939,36 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lupini"
+            "value": "Lupino"
           }
         }
       }
     },
-    "Macadamia": {
+    "Macadamia nuts": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Macadamia"
+            "value": "Macadamianüsse"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Macadamia"
+            "value": "Macadamia nuts"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Macadamia"
+            "value": "Noix de macadamia"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Macadamia"
+            "value": "Noci di macadamia"
           }
         }
       }
@@ -1979,7 +1979,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kann Spuren von %@ enthalten"
+            "value": "Kann Spuren enthalten: %@"
           }
         },
         "en": {
@@ -1991,7 +1991,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Peut contenir des traces de %@"
+            "value": "Peut contenir des traces : %@"
           }
         },
         "it": {
@@ -2031,7 +2031,7 @@
         }
       }
     },
-    "Molluscs": {
+    "Mollusks": {
       "extractionState": "manual",
       "localizations": {
         "de": {
@@ -2043,7 +2043,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Molluscs"
+            "value": "Mollusks"
           }
         },
         "fr": {
@@ -2165,13 +2165,13 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plus récents d'abord"
+            "value": "Les plus récents d'abord"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Più recenti prima"
+            "value": "Prima i più recenti"
           }
         }
       }
@@ -2327,7 +2327,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kein Text gefunden. Halte die Kamera nah an die Zutaten, bei gutem Licht, und versuche es erneut."
+            "value": "Kein Text gefunden. Halte die Kamera bei gutem Licht nah an die Zutaten und versuche es erneut."
           }
         },
         "en": {
@@ -2339,13 +2339,13 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aucun texte trouvé. Approchez l'appareil des ingrédients, avec une bonne lumière, et réessayez."
+            "value": "Aucun texte trouvé. Approchez l'appareil des ingrédients dans un bon éclairage, puis réessayez."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nessun testo trovato. Avvicina la fotocamera agli ingredienti, con buona luce, e riprova."
+            "value": "Nessun testo trovato. Avvicina la fotocamera agli ingredienti con una buona illuminazione e riprova."
           }
         }
       }
@@ -2513,13 +2513,13 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plus anciens d'abord"
+            "value": "Les plus anciens d'abord"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Meno recenti prima"
+            "value": "Prima i meno recenti"
           }
         }
       }
@@ -2548,7 +2548,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apri Impostazioni"
+            "value": "Apri le Impostazioni"
           }
         }
       }
@@ -2559,7 +2559,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Öffne den Verlauf einmal mit Internet, dann ist er hier auch offline verfügbar."
+            "value": "Öffne den Verlauf einmal mit Internetverbindung, dann ist er hier auch offline verfügbar."
           }
         },
         "en": {
@@ -2571,13 +2571,13 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrez l'historique une fois avec internet pour le voir ici hors ligne."
+            "value": "Ouvrez l'historique une fois avec une connexion Internet pour le consulter ici hors ligne."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apri la cronologia una volta con internet per vederla qui anche offline."
+            "value": "Apri la cronologia una volta con una connessione a Internet per vederla qui anche offline."
           }
         }
       }
@@ -2675,7 +2675,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nochmals fotografieren"
+            "value": "Erneut fotografieren"
           }
         },
         "en": {
@@ -2907,7 +2907,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aus einem Foto gelesen, Wörter können falsch oder gar nicht erkannt sein"
+            "value": "Aus einem Foto gelesen, daher können Wörter falsch oder gar nicht erkannt worden sein"
           }
         },
         "en": {
@@ -2919,13 +2919,13 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lu à partir d'une photo, des mots ont pu être mal lus ou manqués"
+            "value": "Lu à partir d'une photo : des mots ont pu être mal lus ou manqués"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Letto da una foto, alcune parole potrebbero essere state lette male o non riconosciute"
+            "value": "Letto da una foto: alcune parole potrebbero essere state lette male o non riconosciute"
           }
         }
       }
@@ -3168,7 +3168,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Scannen braucht Internet"
+            "value": "Scannen braucht eine Internetverbindung"
           }
         },
         "en": {
@@ -3180,13 +3180,13 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le scan nécessite internet"
+            "value": "Le scan nécessite une connexion Internet"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La scansione richiede internet"
+            "value": "La scansione richiede una connessione a Internet"
           }
         }
       }
@@ -3499,13 +3499,13 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Crevettes, crabe, homard"
+            "value": "Crevettes, crabes, homards"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gamberi, granchio, aragosta"
+            "value": "Gamberi, granchi, aragoste"
           }
         }
       }
@@ -3516,7 +3516,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Einige Allergeninformationen konnten nicht interpretiert werden"
+            "value": "Einige Allergeninformationen konnten nicht ausgewertet werden"
           }
         },
         "en": {
@@ -3534,7 +3534,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alcune informazioni sugli allergeni non hanno potuto essere interpretate"
+            "value": "Non è stato possibile interpretare alcune informazioni sugli allergeni"
           }
         }
       }
@@ -3545,7 +3545,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Einige Typen ausgewählt"
+            "value": "Einige Arten ausgewählt"
           }
         },
         "en": {
@@ -3708,12 +3708,12 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stato (Non OK prima)"
+            "value": "Stato (prima Non OK)"
           }
         }
       }
     },
-    "Sulphites": {
+    "Sulfites": {
       "extractionState": "manual",
       "localizations": {
         "de": {
@@ -3725,7 +3725,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sulphites"
+            "value": "Sulfites"
           }
         },
         "fr": {
@@ -3742,7 +3742,7 @@
         }
       }
     },
-    "Sulphur dioxide": {
+    "Sulfur dioxide": {
       "extractionState": "manual",
       "localizations": {
         "de": {
@@ -3754,7 +3754,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sulphur dioxide"
+            "value": "Sulfur dioxide"
           }
         },
         "fr": {
@@ -3824,7 +3824,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Scatta la foto"
+            "value": "Scatta una foto"
           }
         }
       }
@@ -3835,7 +3835,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tippe auf das Herz bei einem Produkt, um es hier zu behalten."
+            "value": "Tippe bei einem Produkt auf das Herz, um es hier zu speichern."
           }
         },
         "en": {
@@ -3847,13 +3847,13 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Touchez le cœur d'un produit pour le garder ici."
+            "value": "Touchez le cœur d'un produit pour l'enregistrer ici."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tocca il cuore di un prodotto per tenerlo qui."
+            "value": "Tocca il cuore di un prodotto per salvarlo qui."
           }
         }
       }
@@ -3974,31 +3974,31 @@
         }
       }
     },
-    "The text we read contains %@. Do not eat it.": {
+    "The text we read contains %@. Do not eat the product.": {
       "extractionState": "manual",
       "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Der gelesene Text enthält %@. Iss es nicht."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The text we read contains %@. Do not eat it."
+            "value": "The text we read contains %@. Do not eat the product."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der gelesene Text enthält %@. Iss das Produkt nicht."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le texte lu contient %@. Ne le consommez pas."
+            "value": "Le texte lu contient : %@. Ne consommez pas ce produit."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il testo letto contiene %@. Non consumarlo."
+            "value": "Il testo letto contiene %@. Non consumare il prodotto."
           }
         }
       }
@@ -4050,7 +4050,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cet appareil ne peut pas scanner de codes-barres avec la caméra."
+            "value": "Cet appareil ne permet pas de scanner les codes-barres avec l'appareil photo."
           }
         },
         "it": {
@@ -4108,7 +4108,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ce produit contient %@. Ne le consommez pas."
+            "value": "Ce produit contient : %@. Ne le consommez pas."
           }
         },
         "it": {
@@ -4462,7 +4462,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Benvenuto in Allergica"
+            "value": "Ti diamo il benvenuto in Allergica"
           }
         }
       }
@@ -4560,7 +4560,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Scannt nicht?"
+            "value": "Scannen klappt nicht?"
           }
         },
         "en": {
@@ -4572,13 +4572,13 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Scan impossible ?"
+            "value": "Impossible de scanner ?"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Non si scansiona?"
+            "value": "Non riesci a scansionare?"
           }
         }
       }
@@ -4612,31 +4612,31 @@
         }
       }
     },
-    "You're using Allergica as a guest. Your allergies and history are linked to this session and can't be restored on another device.": {
+    "You're using Allergica as a guest. Your allergies, favorites and history are linked to this session and can't be restored on another device.": {
       "extractionState": "manual",
       "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Du nutzt Allergica als Gast. Deine Allergien und dein Verlauf sind mit dieser Sitzung verknüpft und können auf einem anderen Gerät nicht wiederhergestellt werden."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You're using Allergica as a guest. Your allergies and history are linked to this session and can't be restored on another device."
+            "value": "You're using Allergica as a guest. Your allergies, favorites and history are linked to this session and can't be restored on another device."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du nutzt Allergica als Gast. Deine Allergien, Favoriten und dein Verlauf sind mit dieser Sitzung verknüpft und können auf einem anderen Gerät nicht wiederhergestellt werden."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vous utilisez Allergica en tant qu'invité. Vos allergies et votre historique sont liés à cette session et ne peuvent pas être restaurés sur un autre appareil."
+            "value": "Vous utilisez Allergica en tant qu'invité. Vos allergies, vos favoris et votre historique sont liés à cette session et ne peuvent pas être restaurés sur un autre appareil."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stai usando Allergica come ospite. Le tue allergie e la cronologia sono collegate a questa sessione e non possono essere ripristinate su un altro dispositivo."
+            "value": "Stai usando Allergica come ospite. Le tue allergie, i preferiti e la cronologia sono collegati a questa sessione e non possono essere ripristinati su un altro dispositivo."
           }
         }
       }
@@ -4670,31 +4670,31 @@
         }
       }
     },
-    "Your allergies, scan history and guest account will be permanently deleted.": {
+    "Your allergies, favorites, scan history and guest account will be permanently deleted.": {
       "extractionState": "manual",
       "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deine Allergien, dein Scanverlauf und dein Gastkonto werden dauerhaft gelöscht."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your allergies, scan history and guest account will be permanently deleted."
+            "value": "Your allergies, favorites, scan history and guest account will be permanently deleted."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Allergien, deine Favoriten, dein Scanverlauf und dein Gastkonto werden dauerhaft gelöscht."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vos allergies, votre historique de scans et votre compte invité seront définitivement supprimés."
+            "value": "Vos allergies, vos favoris, votre historique de scans et votre compte invité seront définitivement supprimés."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le tue allergie, la cronologia delle scansioni e l'account ospite verranno eliminati definitivamente."
+            "value": "Le tue allergie, i preferiti, la cronologia delle scansioni e l'account ospite verranno eliminati definitivamente."
           }
         }
       }
@@ -4757,31 +4757,31 @@
         }
       }
     },
-    "Your selected allergies, your complete scan history and your guest account are permanently removed from our servers.": {
+    "Your selected allergies, your favorites, your complete scan history and your guest account are permanently removed from our servers.": {
       "extractionState": "manual",
       "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deine ausgewählten Allergien, dein gesamter Scanverlauf und dein Gastkonto werden dauerhaft von unseren Servern entfernt."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your selected allergies, your complete scan history and your guest account are permanently removed from our servers."
+            "value": "Your selected allergies, your favorites, your complete scan history and your guest account are permanently removed from our servers."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine ausgewählten Allergien, deine Favoriten, dein gesamter Scanverlauf und dein Gastkonto werden dauerhaft von unseren Servern entfernt."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vos allergies sélectionnées, tout votre historique de scans et votre compte invité sont définitivement supprimés de nos serveurs."
+            "value": "Vos allergies sélectionnées, vos favoris, tout votre historique de scans et votre compte invité sont définitivement supprimés de nos serveurs."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le allergie selezionate, l'intera cronologia delle scansioni e l'account ospite vengono rimossi definitivamente dai nostri server."
+            "value": "Le allergie selezionate, i preferiti, l'intera cronologia delle scansioni e l'account ospite vengono rimossi definitivamente dai nostri server."
           }
         }
       }

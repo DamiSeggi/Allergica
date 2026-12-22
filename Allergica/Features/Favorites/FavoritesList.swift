@@ -14,7 +14,12 @@ struct FavoritesList: View {
     var body: some View {
         List {
             ForEach(favorites) { favorite in
-                SwipeToDeleteRow(id: favorite.id, openRowID: $openRowID, isEnabled: network.isOnline) {
+                SwipeToDeleteRow(
+                    id: favorite.id,
+                    openRowID: $openRowID,
+                    isEnabled: network.isOnline,
+                    actionName: "Remove from favorites"
+                ) {
                     withAnimation(Theme.Motion.resolved(Theme.Motion.standard, reduceMotion: reduceMotion)) {
                         store.toggle(favorite.product)
                     }

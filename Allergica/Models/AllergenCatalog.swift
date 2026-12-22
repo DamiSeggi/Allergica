@@ -26,7 +26,8 @@ nonisolated enum AllergenCatalog {
                         "trigo",
                         "espelta",
                         "frumento",
-                        "farro"
+                        "farro",
+                        "grano"
                     ]
                 ),
                 Allergen(
@@ -89,7 +90,7 @@ nonisolated enum AllergenCatalog {
         Allergen(
             key: "milk", name: String(localized: "Milk"), detail: String(localized: "Including lactose"), icon: "🥛",
             aliases: [
-                "dairy", "lactose", "cheese", "butter", "milch", "laktose", "käse", "molkerei", "lait",
+                "dairy", "lactose", "cheese", "butter", "milch", "laktose", "käse", "molke", "lait",
                 "fromage", "beurre", "produits laitiers", "latte", "lattosio", "formaggio", "burro", "latticini"
             ],
             offTag: "en:milk"
@@ -108,7 +109,7 @@ nonisolated enum AllergenCatalog {
                         "mandel",
                         "amande",
                         "almendra",
-                        "mandorla"
+                        "mandorl"
                     ]
                 ),
                 Allergen(
@@ -153,16 +154,17 @@ nonisolated enum AllergenCatalog {
                         "paranu",
                         "noix du bresil",
                         "castana de brasil",
-                        "noce del brasile"
+                        "noce del brasile",
+                        "noci del brasile"
                     ]
                 ),
                 Allergen(
                     key: "tree_nuts.pistachios",
                     name: String(localized: "Pistachios"),
                     aliases: ["pistazien", "pistaches", "pistacchi"],
-                    keywords: ["pistach", "pistazi"]
+                    keywords: ["pistach", "pistazi", "pistacc"]
                 ),
-                Allergen(key: "tree_nuts.macadamia", name: String(localized: "Macadamia"), keywords: ["macadamia"])
+                Allergen(key: "tree_nuts.macadamia", name: String(localized: "Macadamia nuts"), keywords: ["macadamia"])
             ]
         ),
         Allergen(
@@ -187,11 +189,11 @@ nonisolated enum AllergenCatalog {
             offTag: "en:sesame-seeds"
         ),
         Allergen(
-            key: "sulphites", name: String(localized: "Sulphites"), detail: String(localized: "Sulphur dioxide"),
+            key: "sulphites", name: String(localized: "Sulfites"), detail: String(localized: "Sulfur dioxide"),
             icon: "🍷",
             aliases: [
-                "sulfites", "sulfur dioxide", "wine", "sulfite", "schwefeldioxid", "wein", "dioxyde de soufre", "vin",
-                "solfiti", "anidride solforosa", "vino"
+                "sulphites", "sulphite", "sulphur dioxide", "wine", "schwefeldioxid", "wein", "dioxyde de soufre",
+                "anhydride sulfureux", "vin", "solfiti", "anidride solforosa", "vino"
             ],
             offTag: "en:sulphur-dioxide-and-sulphites"
         ),
@@ -199,14 +201,15 @@ nonisolated enum AllergenCatalog {
             key: "lupin",
             name: String(localized: "Lupin"),
             icon: "🌸",
-            aliases: ["lupine", "lupini"],
+            aliases: ["lupine", "lupini", "lupino"],
             offTag: "en:lupin"
         ),
         Allergen(
-            key: "molluscs", name: String(localized: "Molluscs"), detail: String(localized: "Mussels, squid, snails"),
+            key: "molluscs", name: String(localized: "Mollusks"), detail: String(localized: "Mussels, squid, snails"),
             icon: "🦪",
             aliases: [
-                "shellfish", "oyster", "mussel", "weichtiere", "muscheln", "schnecken", "tintenfisch", "mollusques",
+                "mollusc", "shellfish", "oyster", "mussel", "weichtiere", "muscheln", "schnecken", "tintenfisch",
+                "mollusques",
                 "moules", "huîtres", "escargots", "molluschi", "cozze", "ostriche", "calamari"
             ],
             offTag: "en:molluscs"
@@ -223,10 +226,16 @@ nonisolated enum AllergenCatalog {
         allergen(forKey: key)?.name ?? key
     }
 
+    /// Words of allergen names that keep their capital letter inside a sentence in every language.
+    private static let properNouns: Set<String> = ["Brazil", "Brésil", "Brasile"]
+
     /// Name for use inside a sentence. German nouns keep their capital letter; other languages
-    /// write the name in lowercase.
+    /// write the name in lowercase, apart from proper nouns.
     static func inlineName(forKey key: String) -> String {
         let name = displayName(forKey: key)
-        return Bundle.main.preferredLocalizations.first == "de" ? name : name.lowercased()
+        guard Bundle.main.preferredLocalizations.first != "de" else { return name }
+        return name.split(separator: " ", omittingEmptySubsequences: false)
+            .map { properNouns.contains(String($0)) ? String($0) : $0.lowercased() }
+            .joined(separator: " ")
     }
 }

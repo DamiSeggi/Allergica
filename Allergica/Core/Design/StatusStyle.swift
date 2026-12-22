@@ -11,7 +11,7 @@ extension CompatibilityResult.Reason {
         case let .unspecifiedType(key):
             String(localized: "Contains \(AllergenCatalog.inlineName(forKey: key)), but the type isn't specified")
         case .incompleteProductData:
-            String(localized: "Ingredient or allergen data is incomplete")
+            String(localized: "Ingredient or allergen data may be incomplete")
         case .unrecognizedAllergenInfo:
             String(localized: "Some allergen information couldn't be interpreted")
         case .readFromPhoto:

@@ -21,6 +21,21 @@ struct IngredientTextCheckerTests {
         #expect(!result.reasons.contains(.contains(allergenKey: "milk")))
     }
 
+    @Test func findsItalianTermsInTheirCommonForms() {
+        #expect(status(of: "farina di frumento, glutine", selecting: ["gluten"]) == .notOK)
+        #expect(status(of: "latte intero, lattosio", selecting: ["milk"]) == .notOK)
+        #expect(status(of: "zucchero, formaggi", selecting: ["milk"]) == .notOK)
+        #expect(status(of: "mandorle, zucchero", selecting: ["tree_nuts.almonds"]) == .notOK)
+        #expect(status(of: "pistacchi tostati", selecting: ["tree_nuts.pistachios"]) == .notOK)
+        #expect(status(of: "gamberetti, granchi", selecting: ["crustaceans"]) == .notOK)
+        #expect(status(of: "grano duro", selecting: ["gluten.wheat"]) == .notOK)
+    }
+
+    @Test func buckwheatAndAlmondMilkAreNotMistakenForAllergens() {
+        #expect(status(of: "farina di grano saraceno", selecting: ["gluten"]) == .uncertain)
+        #expect(status(of: "latte di mandorle", selecting: ["milk"]) == .uncertain)
+    }
+
     @Test func neverRatesTextAsOK() {
         let result = checker.evaluate(text: "Wasser, Salz, Zucker", selectedKeys: ["milk", "peanuts"])
         #expect(result.status == .uncertain)

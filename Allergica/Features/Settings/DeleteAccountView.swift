@@ -15,7 +15,7 @@ struct DeleteAccountView: View {
         LegalSection(
             heading: String(localized: "What will be deleted"),
             body: String(localized: """
-            Your selected allergies, your complete scan history and your guest account \
+            Your selected allergies, your favorites, your complete scan history and your guest account \
             are permanently removed from our servers.
             """)
         ),
@@ -52,7 +52,7 @@ struct DeleteAccountView: View {
                     Task { await deleteAccount() }
                 }
             } message: {
-                Text("Your allergies, scan history and guest account will be permanently deleted.")
+                Text("Your allergies, favorites, scan history and guest account will be permanently deleted.")
             }
             .alert("Couldn't delete", isPresented: errorBinding) {
                 Button("OK", role: .cancel) {}

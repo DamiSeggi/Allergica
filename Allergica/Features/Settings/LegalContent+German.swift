@@ -14,10 +14,9 @@ extension LegalContent {
         sections: [
             LegalSection(
                 heading: "Open Food Facts",
-                body: "Produktnamen, Zutaten, Allergeninformationen und Produktbilder stammen von "
-                    + "Open Food Facts (openfoodfacts.org), einer freien, gemeinschaftlich gepflegten "
-                    + "Lebensmitteldatenbank, die von einer Community von Mitwirkenden betrieben "
-                    + "wird."
+                body: "Produktnamen, Zutaten, Allergeninformationen und Produktbilder stammen von Open "
+                    + "Food Facts (openfoodfacts.org), einer freien Lebensmitteldatenbank, die von einer "
+                    + "Community gepflegt wird."
             ),
             LegalSection(
                 heading: "Lizenzen",
@@ -28,9 +27,9 @@ extension LegalContent {
             ),
             LegalSection(
                 heading: "Genauigkeit",
-                body: "Da jeder Daten beitragen kann, können sie unvollständig, veraltet oder "
-                    + "fehlerhaft sein. Allergica steht in keiner Verbindung zu Open Food Facts. "
-                    + "Prüfe vor dem Verzehr eines Produkts immer die Verpackung."
+                body: "Da jeder Daten beitragen kann, können die Angaben unvollständig, veraltet oder "
+                    + "fehlerhaft sein. Allergica steht in keiner Verbindung zu Open Food Facts. Prüfe "
+                    + "vor dem Verzehr eines Produkts immer die Verpackung."
             )
         ]
     )
@@ -58,15 +57,23 @@ extension LegalContent {
             ),
             LegalSection(
                 heading: "Was die Bewertungen bedeuten",
-                body: "OK bedeutet, dass in den verfügbaren Daten keines deiner ausgewählten "
-                    + "Allergene gefunden wurde. Das ist keine Garantie. Nicht OK bedeutet, dass ein "
-                    + "Allergen gefunden wurde. Unsicher bedeutet, dass die Daten fehlen, "
-                    + "unvollständig oder nicht eindeutig sind. Wenn du unsicher bist, iss das "
-                    + "Produkt nicht."
+                body: "OK bedeutet, dass in den verfügbaren Daten keines deiner ausgewählten Allergene "
+                    + "gefunden wurde. Das ist keine Garantie. Nicht OK bedeutet, dass ein Allergen "
+                    + "gefunden wurde. Unsicher bedeutet, dass die Daten lückenhaft oder nicht eindeutig "
+                    + "sind oder das Produkt Spuren eines deiner Allergene enthalten kann. Wenn du "
+                    + "unsicher bist, iss das Produkt nicht."
+            ),
+            LegalSection(
+                heading: "Fotos der Verpackung",
+                body: "Wenn du die Zutaten fotografierst, wird der Text automatisch gelesen und kann "
+                    + "falsch oder unvollständig erkannt werden. Ein solches Ergebnis wird nie mit OK "
+                    + "bewertet. Prüfe die Verpackung immer selbst."
             ),
             LegalSection(
                 heading: "Im Notfall",
-                body: "Wenn du eine allergische Reaktion hast, suche sofort ärztliche Hilfe."
+                body: "Wenn du eine allergische Reaktion hast, suche umgehend ärztliche Hilfe. Bei "
+                    + "Atemnot oder schweren Symptomen ruf sofort den Notruf an (144 in der Schweiz, 112 "
+                    + "in der EU)."
             )
         ]
     )
@@ -78,35 +85,40 @@ extension LegalContent {
             LegalSection(
                 heading: "Nutzung als Gast",
                 body: "Allergica funktioniert ohne Konto. Beim Öffnen der App wird eine anonyme "
-                    + "Gastsitzung erstellt. Es werden weder Name noch E-Mail-Adresse oder "
-                    + "Telefonnummer erhoben."
+                    + "Gastsitzung erstellt. Es werden weder dein Name noch deine E-Mail-Adresse noch "
+                    + "deine Telefonnummer erhoben."
             ),
             LegalSection(
                 heading: "Gespeicherte Daten",
-                body: "Deine ausgewählten Allergien, deine Favoriten und dein Scanverlauf (Barcode, "
-                    + "Produktname, Marke, Link zum Produktbild, Bewertung und Zeitpunkt des Scans) "
-                    + "werden bei unserem Backend-Anbieter Supabase gespeichert und sind mit deiner "
-                    + "anonymen Gastsitzung verknüpft. Eine Kopie liegt zusätzlich auf deinem Gerät, "
-                    + "damit die App deinen Verlauf auch ohne Internetverbindung anzeigen kann. Sie "
-                    + "ist nicht in Geräte-Backups enthalten und wird mit deinem Konto gelöscht."
+                body: "Deine ausgewählten Allergien, deine Favoriten und dein Scanverlauf werden bei "
+                    + "unserem Backend-Anbieter Supabase auf Servern in Irland (EU) gespeichert und sind "
+                    + "mit deiner anonymen Gastsitzung verknüpft. Zu jedem Produkt gehören der Barcode, "
+                    + "der Name, die Marke, der Link zum Produktbild, die Zutatenliste, Angaben zu "
+                    + "Allergenen und Spuren, die ausgelösten Allergene, die Bewertung und der Zeitpunkt "
+                    + "des Scans. Supabase verarbeitet außerdem technische Daten wie deine IP-Adresse, "
+                    + "wenn sich die App verbindet. Eine Kopie deiner Allergien, Favoriten und deines "
+                    + "Verlaufs liegt zusätzlich auf deinem Gerät, damit die App sie auch ohne "
+                    + "Internetverbindung anzeigen kann. Diese Kopie ist nicht in Geräte-Backups "
+                    + "enthalten und wird mit deinem Konto gelöscht."
             ),
             LegalSection(
                 heading: "Produktabfragen",
                 body: "Wenn du einen Barcode scannst, wird er an Open Food Facts gesendet, um "
-                    + "Produktdaten abzurufen. Open Food Facts erhält dabei deine IP-Adresse. Deine "
+                    + "Produktdaten abzurufen. Dabei erhält Open Food Facts deine IP-Adresse. Das gilt "
+                    + "auch, wenn Produktbilder von den Servern von Open Food Facts geladen werden. Deine "
                     + "Allergien werden nicht an Open Food Facts übermittelt."
             ),
             LegalSection(
                 heading: "Kamera",
-                body: "Die Kamera wird nur zum Lesen von Barcodes und, wenn du es wählst, der Zutaten auf der "
-                    + "Verpackung verwendet. Bilder und der daraus gelesene Text werden auf deinem "
-                    + "Gerät verarbeitet und weder gespeichert noch übertragen."
+                body: "Die Kamera wird nur verwendet, um Barcodes zu lesen und – wenn du es auswählst – "
+                    + "die Zutaten auf der Verpackung. Bilder und der daraus gelesene Text werden auf "
+                    + "deinem Gerät verarbeitet und weder gespeichert noch übertragen."
             ),
             LegalSection(
                 heading: "Löschung",
-                body: "Du kannst dein Gastkonto und alle zugehörigen Daten jederzeit unter "
-                    + "Einstellungen > Konto und Daten löschen entfernen. Das kann nicht rückgängig "
-                    + "gemacht werden."
+                body: "Du kannst dein Gastkonto und alle zugehörigen Daten jederzeit löschen, und zwar "
+                    + "unter Einstellungen > Konto und Daten löschen. Das kann nicht rückgängig gemacht "
+                    + "werden."
             ),
             LegalSection(
                 heading: "Kontakt",

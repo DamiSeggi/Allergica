@@ -20,7 +20,7 @@ struct FavoriteButton: View {
         .buttonStyle(.plain)
         .animation(Theme.Motion.resolved(Theme.Motion.selection, reduceMotion: reduceMotion), value: isFavorite)
         .sensoryFeedback(.selection, trigger: isFavorite)
-        .accessibilityLabel("Favorite")
+        .accessibilityLabel(isFavorite ? Text("Remove from favorites") : Text("Add to favorites"))
         .accessibilityAddTraits(.isToggle)
         .accessibilityAddTraits(isFavorite ? .isSelected : [])
     }

@@ -9,6 +9,8 @@ struct SwipeToDeleteRow<ID: Hashable, Content: View>: View {
     @Binding var openRowID: ID?
     /// A disabled row can't be swiped and offers no delete action.
     var isEnabled = true
+    /// Name of the delete action for VoiceOver.
+    var actionName: LocalizedStringKey = "Delete"
     let onDelete: () -> Void
     @ViewBuilder let content: Content
 
@@ -44,7 +46,7 @@ struct SwipeToDeleteRow<ID: Hashable, Content: View>: View {
             .sensoryFeedback(.impact, trigger: isPastThreshold) { _, isPast in isPast }
             .accessibilityActions {
                 if isEnabled {
-                    Button("Delete", action: delete)
+                    Button(actionName, action: delete)
                 }
             }
             .onChange(of: openRowID) {

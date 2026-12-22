@@ -13,6 +13,7 @@ struct ReasonList: View {
                 HStack(spacing: Theme.Spacing.comfortable) {
                     Image(systemName: symbol(for: reason))
                         .foregroundStyle(color(for: reason))
+                        .accessibilityHidden(true)
                     Text(reason.text)
                         .font(.subheadline)
                         .foregroundStyle(Theme.Palette.navy)

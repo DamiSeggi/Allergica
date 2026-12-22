@@ -16,6 +16,9 @@ nonisolated enum IngredientTerms {
         excluded[allergen.key] ?? []
     }
 
+    /// Buckwheat contains no gluten, but "grano saraceno" starts with the Italian word for wheat.
+    private static let buckwheatPhrases = ["grano saraceno"]
+
     private static let excluded: [String: [String]] = [
         "milk": [
             "cocoa butter",
@@ -41,8 +44,10 @@ nonisolated enum IngredientTerms {
             "burro di cacao",
             "burro di karité",
             "burro di arachidi",
+            "burro di mandorle",
             "latte di cocco",
             "latte di mandorla",
+            "latte di mandorle",
             "latte di avena",
             "latte d'avena",
             "latte di riso",
@@ -50,6 +55,8 @@ nonisolated enum IngredientTerms {
             "creme de coco",
             "crème de coco"
         ],
+        "gluten": buckwheatPhrases,
+        "gluten.wheat": buckwheatPhrases,
         "tree_nuts": [
             "noix de coco",
             "noix de muscade",

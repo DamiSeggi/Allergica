@@ -35,7 +35,7 @@ extension LegalContent {
     )
 
     static let englishDisclaimer = LegalContent.Document(
-        title: "Medical Disclaimer",
+        title: "Medical disclaimer",
         systemImage: "cross.case",
         sections: [
             LegalSection(
@@ -57,20 +57,28 @@ extension LegalContent {
             ),
             LegalSection(
                 heading: "What the ratings mean",
-                body: "OK means that none of your selected allergens was found in the available data. "
-                    + "It is not a guarantee. Not OK means an allergen was found. Uncertain means the "
-                    + "data is missing, incomplete or ambiguous. If you are unsure, do not eat the "
-                    + "product."
+                body: "OK means that none of your selected allergens was found in the available data. It "
+                    + "is not a guarantee. Not OK means an allergen was found. Uncertain means the data "
+                    + "is missing, incomplete or ambiguous, or the product may contain traces of one of "
+                    + "your allergens. If you are unsure, do not eat the product."
+            ),
+            LegalSection(
+                heading: "Photos of the packaging",
+                body: "If you photograph the ingredients, the text is read automatically and may be "
+                    + "misread or incomplete. Such a result is never rated OK. Always check the packaging "
+                    + "yourself."
             ),
             LegalSection(
                 heading: "In an emergency",
-                body: "If you experience an allergic reaction, seek medical help immediately."
+                body: "If you experience an allergic reaction, seek medical help immediately. In case of "
+                    + "difficulty breathing or severe symptoms, call the emergency number right away (144 "
+                    + "in Switzerland, 112 in the EU)."
             )
         ]
     )
 
     static let englishPrivacy = LegalContent.Document(
-        title: "Privacy Policy",
+        title: "Privacy policy",
         systemImage: "hand.raised",
         sections: [
             LegalSection(
@@ -80,18 +88,22 @@ extension LegalContent {
             ),
             LegalSection(
                 heading: "Data we store",
-                body: "Your selected allergies, your favorite products and your scan history (barcode, product "
-                    + "name, brand, product image link, rating and time of the scan) are stored on our "
-                    + "backend provider, Supabase, and are linked to your anonymous guest session. "
-                    + "A copy is also kept on your device so the app can show your history without an "
-                    + "internet connection. It is not included in device backups and is deleted with "
-                    + "your account."
+                body: "Your selected allergies, your favorite products and your scan history are stored "
+                    + "with our backend provider, Supabase, on servers in Ireland (EU), and are linked to "
+                    + "your anonymous guest session. For each product this includes the barcode, name, "
+                    + "brand, image link, ingredient list, allergen and trace information, the allergens "
+                    + "that triggered the rating, the rating and the time of the scan. Supabase also "
+                    + "processes technical data such as your IP address when the app connects. A copy of "
+                    + "your allergies, favorites and history is kept on your device so the app can show "
+                    + "them without an internet connection. This copy is not included in device backups "
+                    + "and is deleted with your account."
             ),
             LegalSection(
                 heading: "Product lookups",
                 body: "When you scan a barcode, the barcode is sent to Open Food Facts to retrieve "
-                    + "product data. Open Food Facts receives your IP address as part of the request. "
-                    + "Your allergies are not sent to Open Food Facts."
+                    + "product data. Open Food Facts receives your IP address as part of the request, and "
+                    + "again when product images are loaded from its servers. Your allergies are not sent "
+                    + "to Open Food Facts."
             ),
             LegalSection(
                 heading: "Camera",
@@ -113,7 +125,7 @@ extension LegalContent {
     )
 
     static let englishImprint = LegalContent.Document(
-        title: "Imprint",
+        title: "Legal notice",
         systemImage: "building.2",
         sections: [
             LegalSection(

@@ -80,7 +80,7 @@ struct ScanResultView: View {
             }
         case let .ingredientsPhoto(_, result):
             if result.status == .notOK {
-                String(localized: "The text we read contains \(allergenNames(in: result)). Do not eat it.")
+                String(localized: "The text we read contains \(allergenNames(in: result)). Do not eat the product.")
             } else {
                 String(
                     localized: "None of your allergens were found, but the text may be incomplete. Check the packaging."

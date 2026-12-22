@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The reasons behind the rating, one tinted row per reason.
+/// The reasons behind the rating, one tinted row per reason. Each row is as wide as its text.
 struct ReasonList: View {
     let reasons: [CompatibilityResult.Reason]
 
@@ -17,7 +17,6 @@ struct ReasonList: View {
                     Text(reason.text)
                         .font(.subheadline)
                         .foregroundStyle(Theme.Palette.navy)
-                    Spacer(minLength: 0)
                 }
                 .padding(.horizontal, Theme.Spacing.md)
                 .padding(.vertical, Theme.Spacing.sm)

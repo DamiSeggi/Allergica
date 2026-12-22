@@ -62,6 +62,7 @@ struct ShareCard: View {
             if let url = product.openFoodFactsPageURL {
                 Text(verbatim: url.absoluteString)
                     .font(.caption2)
+                    .foregroundStyle(Theme.Palette.accent)
             }
             Text(Disclaimer.packagingNotice)
                 .font(.footnote)

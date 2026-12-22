@@ -88,6 +88,35 @@
         }
       }
     },
+    "Add this product on Open Food Facts": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Produkt bei Open Food Facts hinzufügen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add this product on Open Food Facts"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter ce produit sur Open Food Facts"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi questo prodotto su Open Food Facts"
+          }
+        }
+      }
+    },
     "Add to favorites": {
       "extractionState": "manual",
       "localizations": {
@@ -2611,6 +2640,35 @@
         }
       }
     },
+    "Opens Open Food Facts in your browser": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnet Open Food Facts im Browser"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens Open Food Facts in your browser"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvre Open Food Facts dans le navigateur"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apre Open Food Facts nel browser"
+          }
+        }
+      }
+    },
     "Or type the number": {
       "extractionState": "manual",
       "localizations": {
@@ -3100,6 +3158,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rimuovi dai preferiti"
+          }
+        }
+      }
+    },
+    "Report wrong or missing data": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falsche oder fehlende Daten melden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Report wrong or missing data"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signaler des données erronées ou manquantes"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segnala dati errati o mancanti"
           }
         }
       }

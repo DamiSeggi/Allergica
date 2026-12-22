@@ -25,6 +25,8 @@ struct ScanResultView: View {
 
                 details
 
+                reportLink
+
                 if isDisclaimerInline {
                     disclaimer
                 }
@@ -53,6 +55,28 @@ struct ScanResultView: View {
             IngredientsCard(title: "Recognized text", text: text)
         case .notFound, .lookupFailed:
             EmptyView()
+        }
+    }
+
+    /// Leads to the Open Food Facts form where the product's data can be corrected, or the missing product added.
+    @ViewBuilder private var reportLink: some View {
+        if network.isOnline, let target = reportTarget {
+            Link(destination: target.url) {
+                Label(target.title, systemImage: "flag")
+                    .font(.subheadline.weight(.semibold))
+            }
+            .accessibilityHint("Opens Open Food Facts in your browser")
+        }
+    }
+
+    private var reportTarget: (title: LocalizedStringResource, url: URL)? {
+        switch outcome {
+        case let .found(product, _):
+            Product.openFoodFactsEditURL(forBarcode: product.barcode).map { ("Report wrong or missing data", $0) }
+        case let .notFound(barcode):
+            Product.openFoodFactsAddURL(forBarcode: barcode).map { ("Add this product on Open Food Facts", $0) }
+        case .lookupFailed, .ingredientsPhoto:
+            nil
         }
     }
 

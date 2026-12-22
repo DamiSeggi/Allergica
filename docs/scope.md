@@ -10,7 +10,7 @@
 - **Navigation (3 bottom tabs):**
   - Left: History (scanned products, re-rated live against the current allergies, searchable, sortable by date, status or name, swipe to delete) with a Favorites view for products marked with a heart.
   - Center: Barcode Scanner with a framing guide and manual barcode entry.
-  - Right: Allergies management, with a gear icon in the top-right corner for Settings (guest session info, appearance and language preferences, Legal pages, data sources, version) and a Critical section for full Account/Data Deletion.
+  - Right: Allergies management, with a gear icon in the top-right corner for Settings (guest session info, appearance and language preferences, Legal pages, data sources, version) and an Account section for full Account/Data Deletion.
 - **Permissions:** Camera permission (`NSCameraUsageDescription`) for scanning, with an explanation and a Settings shortcut when access is denied.
 - **Scan Result:** Product overview with a 3-stage traffic light status (OK, Not OK, Medium/Uncertain). The rating is conservative: OK only with complete product data and no match; traces and incomplete data are Uncertain. The result shows the reasons behind the rating, the product details, and the ingredients as a list, and can be shared as a branded image card.
 - **Missing Product Fallback:** Clear message that the product was not found, advising the user to check the packaging, with the option to photograph the ingredient list on any uncertain result; the text is read on the device and never rated OK.

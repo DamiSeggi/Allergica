@@ -20,23 +20,25 @@ struct OnboardingView: View {
         }
     }
 
-    /// The title sits in the scrolling content, where it can wrap, instead of in a navigation bar title.
+    /// Logo, title and a short explanation, centered. The title sits in the scrolling content, where it can wrap,
+    /// instead of in a navigation bar title.
     private var introduction: some View {
-        VStack(alignment: .leading, spacing: Theme.Spacing.md) {
-            Text("Welcome to Allergica")
-                .font(.largeTitle.bold())
-                .foregroundStyle(Theme.Palette.navy)
-                .accessibilityAddTraits(.isHeader)
-            HStack(spacing: Theme.Spacing.md) {
-                BrandMark()
+        VStack(spacing: Theme.Spacing.md) {
+            BrandMark(size: Theme.Size.onboardingLogo)
+            VStack(spacing: Theme.Spacing.sm) {
+                Text("Welcome to Allergica")
+                    .font(.title.bold())
+                    .foregroundStyle(Theme.Palette.navy)
+                    .accessibilityAddTraits(.isHeader)
                 Text("Select your allergies so we can check products for you. You can change this anytime.")
                     .font(.body)
                     .foregroundStyle(Theme.Palette.secondaryText)
-                    .frame(maxWidth: .infinity, alignment: .leading)
             }
+            .multilineTextAlignment(.center)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.top, Theme.Spacing.md)
+        .frame(maxWidth: .infinity)
+        .padding(.top, Theme.Spacing.lg)
+        .padding(.bottom, Theme.Spacing.sm)
     }
 
     /// Selected allergies are saved right away, so the notice is part of the list they are chosen from.

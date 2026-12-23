@@ -2,7 +2,7 @@ import SwiftUI
 
 /// The Allergica logo on a rounded tile in the shape of the app icon.
 struct BrandMark: View {
-    var size: CGFloat = Theme.Size.brandMark
+    let size: CGFloat
 
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: size * 0.2237, style: .continuous)

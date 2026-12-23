@@ -3,6 +3,8 @@ import SwiftUI
 /// Card for one allergen with its selection mark and, if it has sub-types, an expandable list of them.
 struct AllergenRow: View {
     let allergen: Allergen
+    /// Tile color behind the illustration, the color of the allergen's group.
+    let tint: Color
     @Binding var isOn: Bool
     let types: [Allergen]
     let isExpanded: Bool
@@ -85,7 +87,7 @@ struct AllergenRow: View {
     private var title: some View {
         HStack(spacing: Theme.Spacing.md) {
             if showsIcon {
-                AllergenIcon(emoji: allergen.icon)
+                AllergenIcon(name: allergen.icon, tint: tint)
             }
 
             VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
@@ -179,16 +181,26 @@ private struct TypeChip: View {
     }
 }
 
-/// Emoji tile shown next to an allergen name.
+/// Tile with the food illustration shown next to an allergen name.
 private struct AllergenIcon: View {
     static let size: CGFloat = 40
-    let emoji: String?
+    let name: String?
+    let tint: Color
+
+    /// Share of the tile left free around the illustration.
+    private static let inset = 0.12
 
     var body: some View {
-        Text(emoji ?? "")
-            .font(.title3)
-            .frame(width: Self.size, height: Self.size)
-            .background(Theme.Palette.background, in: RoundedRectangle(cornerRadius: Theme.Radius.small))
-            .accessibilityHidden(true)
+        ZStack {
+            if let name {
+                Image(name)
+                    .resizable()
+                    .scaledToFit()
+                    .padding(Self.size * Self.inset)
+            }
+        }
+        .frame(width: Self.size, height: Self.size)
+        .background(tint, in: RoundedRectangle(cornerRadius: Theme.Radius.small))
+        .accessibilityHidden(true)
     }
 }

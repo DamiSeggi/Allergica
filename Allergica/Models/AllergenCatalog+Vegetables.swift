@@ -23,13 +23,13 @@ nonisolated extension AllergenCatalog {
         allergens: [
             Allergen(
                 key: "tomato", name: String(localized: "Tomato"),
-                icon: "🍅",
+                icon: "food-tomato",
                 aliases: ["Tomato", "Tomate", "Pomodoro", "tomaten", "ketchup"],
                 keywords: ["tomato", "tomate", "pomodor", "ketchup", "passata"]
             ),
             Allergen(
                 key: "carrot", name: String(localized: "Carrot"),
-                icon: "🥕",
+                icon: "food-carrot",
                 aliases: ["Carrot", "Karotte", "Carotte", "Carota", "rüebli", "möhre", "karotten"],
                 keywords: [
                     "carrot",
@@ -48,7 +48,7 @@ nonisolated extension AllergenCatalog {
             ),
             Allergen(
                 key: "potato", name: String(localized: "Potato"),
-                icon: "🥔",
+                icon: "food-potato",
                 aliases: [
                     "Potato",
                     "Kartoffel",
@@ -72,14 +72,14 @@ nonisolated extension AllergenCatalog {
             ),
             Allergen(
                 key: "garlic", name: String(localized: "Garlic"),
-                icon: "🧄",
+                icon: "food-garlic",
                 aliases: ["Garlic", "Knoblauch", "Ail", "Aglio"],
                 keywords: ["garlic", "knoblauch", "knobli", "=ail", "=aglio", "=agli", "=ajo", "=ajos"]
             ),
             Allergen(
                 key: "onion", name: String(localized: "Onion"),
                 detail: String(localized: "Including shallots"),
-                icon: "🧅",
+                icon: "food-onion",
                 aliases: ["Onion", "Zwiebel", "Oignon", "Cipolla", "schalotte", "échalote", "shallot", "scalogno"],
                 keywords: [
                     "onion",
@@ -97,13 +97,13 @@ nonisolated extension AllergenCatalog {
             Allergen(
                 key: "bell_pepper", name: String(localized: "Bell pepper"),
                 detail: String(localized: "Including paprika"),
-                icon: "🫑",
+                icon: "food-bell-pepper",
                 aliases: ["Bell pepper", "Paprika", "Poivron", "Peperone", "peperoni"],
                 keywords: ["paprika", "bell pepper", "peperoni", "poivron", "peperone", "pimiento", "pimentón"]
             ),
             Allergen(
                 key: "coriander", name: String(localized: "Coriander"),
-                icon: "🌿",
+                icon: "food-herb",
                 aliases: ["Coriander", "Koriander", "Coriandre", "Coriandolo", "cilantro"],
                 keywords: ["coriander", "koriander", "coriandre", "coriandolo", "cilantro", "culantro"]
             )

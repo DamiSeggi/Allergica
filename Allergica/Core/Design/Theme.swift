@@ -23,6 +23,20 @@ enum Theme {
         /// Fill behind white button labels. Identical in both modes so the label contrast stays above 4.5:1.
         static let actionFill = Color(light: RGB(0.145, 0.388, 0.922), dark: RGB(0.145, 0.388, 0.922))
         static let destructiveFill = Color(light: RGB(0.86, 0.21, 0.27), dark: RGB(0.86, 0.21, 0.27))
+
+        /// Soft tile color behind the illustration of an allergen group; an unknown group gets the background.
+        static func groupTint(_ groupID: String) -> Color {
+            switch groupID {
+            case "main": Color(light: RGB(0.867, 0.894, 0.992), dark: RGB(0.16, 0.18, 0.30))
+            case "fruit": Color(light: RGB(0.996, 0.871, 0.855), dark: RGB(0.30, 0.17, 0.17))
+            case "vegetables": Color(light: RGB(0.855, 0.945, 0.875), dark: RGB(0.14, 0.25, 0.18))
+            case "legumes": Color(light: RGB(0.965, 0.918, 0.835), dark: RGB(0.27, 0.22, 0.14))
+            case "grains": Color(light: RGB(0.996, 0.945, 0.792), dark: RGB(0.29, 0.25, 0.12))
+            case "meat": Color(light: RGB(0.992, 0.847, 0.882), dark: RGB(0.30, 0.15, 0.20))
+            case "other": Color(light: RGB(0.906, 0.875, 0.984), dark: RGB(0.22, 0.17, 0.32))
+            default: background
+            }
+        }
     }
 
     /// Gives navigation and tab bars the same solid background as the screens.

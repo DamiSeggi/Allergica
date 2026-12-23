@@ -9,7 +9,7 @@ nonisolated extension AllergenCatalog {
         allergens: [
             Allergen(
                 key: "gelatin", name: String(localized: "Gelatin"),
-                icon: "🍮",
+                icon: "food-custard",
                 aliases: ["Gelatin", "Gelatine", "Gélatine", "Gelatina"],
                 keywords: ["gelatin", "*gelatine", "=e441"],
                 offTag: "en:gelatin",
@@ -17,14 +17,14 @@ nonisolated extension AllergenCatalog {
             ),
             Allergen(
                 key: "honey", name: String(localized: "Honey"),
-                icon: "🍯",
+                icon: "food-honey-pot",
                 aliases: ["Honey", "Honig", "Miel", "Miele"],
                 keywords: ["honey", "*honig", "miel", "bienenhonig", "blütenhonig", "waldhonig"],
                 excludedPhrases: ["honeydew", "honigmelone"]
             ),
             Allergen(
                 key: "yeast", name: String(localized: "Yeast"),
-                icon: "🍞",
+                icon: "food-bread",
                 aliases: ["Yeast", "Hefe", "Levure", "Lievito", "hefeextrakt"],
                 keywords: ["yeast", "hefe", "levure", "lievito", "levadura", "backhefe", "bierhefe"],
                 excludedPhrases: ["levure chimique", "lievito chimico", "levadura quimica"]
@@ -32,13 +32,13 @@ nonisolated extension AllergenCatalog {
             Allergen(
                 key: "cocoa", name: String(localized: "Cocoa"),
                 detail: String(localized: "Including chocolate"),
-                icon: "🍫",
+                icon: "food-chocolate-bar",
                 aliases: ["Cocoa", "Kakao", "Cacao", "chocolate", "schokolade", "chocolat", "cioccolato"],
                 keywords: ["cocoa", "cacao", "kakao", "choc", "schoko", "cioccol"]
             ),
             Allergen(
                 key: "mushrooms", name: String(localized: "Mushrooms"),
-                icon: "🍄",
+                icon: "food-mushroom",
                 aliases: ["Mushrooms", "Pilze", "Champignons", "Funghi", "champignon"],
                 keywords: [
                     "mushroom",

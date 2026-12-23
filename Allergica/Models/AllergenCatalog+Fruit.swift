@@ -9,7 +9,7 @@ nonisolated extension AllergenCatalog {
         allergens: [
             Allergen(
                 key: "apple", name: String(localized: "Apple"),
-                icon: "🍎",
+                icon: "food-red-apple",
                 aliases: ["Apple", "Apfel", "Pomme", "Mela", "äpfel", "apples"],
                 keywords: ["apple", "apfel", "=pomme", "=pommes", "=mela", "=mele", "manzana"],
                 offTag: "en:apple",
@@ -28,7 +28,7 @@ nonisolated extension AllergenCatalog {
             ),
             Allergen(
                 key: "pear", name: String(localized: "Pear"),
-                icon: "🍐",
+                icon: "food-pear",
                 aliases: ["Pear", "Birne", "Poire", "Pera", "birnen"],
                 keywords: ["=pear", "=pears", "birne", "poire", "=pera", "=pere"],
                 excludedPhrases: ["poireau"]
@@ -36,7 +36,7 @@ nonisolated extension AllergenCatalog {
             Allergen(
                 key: "peach", name: String(localized: "Peach"),
                 detail: String(localized: "Including nectarines"),
-                icon: "🍑",
+                icon: "food-peach",
                 aliases: ["Peach", "Pfirsich", "Pêche", "Pesca", "nectarine", "nektarine", "nettarina"],
                 keywords: [
                     "peach",
@@ -63,7 +63,7 @@ nonisolated extension AllergenCatalog {
             ),
             Allergen(
                 key: "cherry", name: String(localized: "Cherry"),
-                icon: "🍒",
+                icon: "food-cherries",
                 aliases: ["Cherry", "Kirsche", "Cerise", "Ciliegia", "kirschen"],
                 keywords: ["cherry", "cherries", "*kirsch", "cerise", "griotte", "ciliegi", "cereza"],
                 excludedPhrases: [
@@ -82,20 +82,20 @@ nonisolated extension AllergenCatalog {
             ),
             Allergen(
                 key: "strawberry", name: String(localized: "Strawberry"),
-                icon: "🍓",
+                icon: "food-strawberry",
                 aliases: ["Strawberry", "Erdbeere", "Fraise", "Fragola", "erdbeeren"],
                 keywords: ["strawberr", "erdbeer", "fraise", "fragol", "=fresa", "=fresas"]
             ),
             Allergen(
                 key: "kiwi", name: String(localized: "Kiwi"),
-                icon: "🥝",
+                icon: "food-kiwi-fruit",
                 aliases: ["Kiwi"],
                 keywords: ["kiwi"],
                 offTag: "en:kiwi"
             ),
             Allergen(
                 key: "banana", name: String(localized: "Banana"),
-                icon: "🍌",
+                icon: "food-banana",
                 aliases: ["Banana", "Banane"],
                 keywords: ["banana", "banane", "platano", "banano", "plantain"],
                 offTag: "en:banana"
@@ -103,7 +103,7 @@ nonisolated extension AllergenCatalog {
             Allergen(
                 key: "citrus", name: String(localized: "Citrus fruits"),
                 detail: String(localized: "Orange, lemon, mandarin, grapefruit"),
-                icon: "🍊",
+                icon: "food-tangerine",
                 aliases: [
                     "Citrus fruits",
                     "Zitrusfrüchte",
@@ -158,7 +158,7 @@ nonisolated extension AllergenCatalog {
             Allergen(
                 key: "melon", name: String(localized: "Melon"),
                 detail: String(localized: "Including watermelon"),
-                icon: "🍈",
+                icon: "food-melon",
                 aliases: ["Melon", "Melone", "watermelon", "wassermelone", "pastèque", "anguria"],
                 keywords: [
                     "melon",
@@ -174,20 +174,20 @@ nonisolated extension AllergenCatalog {
             ),
             Allergen(
                 key: "avocado", name: String(localized: "Avocado"),
-                icon: "🥑",
+                icon: "food-avocado",
                 aliases: ["Avocado", "Avocat"],
                 keywords: ["avocado", "avocat", "aguacate", "palta"]
             ),
             Allergen(
                 key: "mango", name: String(localized: "Mango"),
-                icon: "🥭",
+                icon: "food-mango",
                 aliases: ["Mango", "Mangue"],
                 keywords: ["mango", "mangue"],
                 excludedPhrases: ["mangold", "mangostan", "mangosteen"]
             ),
             Allergen(
                 key: "pineapple", name: String(localized: "Pineapple"),
-                icon: "🍍",
+                icon: "food-pineapple",
                 aliases: ["Pineapple", "Ananas"],
                 keywords: ["pineapple", "ananas", "=pina"]
             )

@@ -6,7 +6,7 @@ nonisolated enum AllergenCatalog {
     static let main: [Allergen] = [
         Allergen(
             key: "gluten", name: String(localized: "Gluten"), detail: String(localized: "Wheat, rye, barley, oats"),
-            icon: "🌾",
+            icon: "food-sheaf-of-rice",
             aliases: [
                 "cereals", "coeliac", "celiac", "grain", "getreide", "zöliakie", "céréales", "cœliaque",
                 "cereali", "celiachia"
@@ -55,7 +55,7 @@ nonisolated enum AllergenCatalog {
         ),
         Allergen(
             key: "crustaceans", name: String(localized: "Crustaceans"),
-            detail: String(localized: "Shrimp, crab, lobster"), icon: "🦐",
+            detail: String(localized: "Shrimp, crab, lobster"), icon: "food-shrimp",
             aliases: [
                 "shellfish", "prawn", "krebstiere", "garnele", "krabbe", "hummer", "crustacés", "crevette",
                 "crabe", "homard", "crostacei", "gamberi", "granchio", "aragosta"
@@ -65,21 +65,21 @@ nonisolated enum AllergenCatalog {
         Allergen(
             key: "eggs",
             name: String(localized: "Eggs"),
-            icon: "🥚",
+            icon: "food-egg",
             aliases: ["egg", "ei", "eier", "œuf", "oeufs", "uova", "uovo"],
             offTag: "en:eggs"
         ),
         Allergen(
             key: "fish",
             name: String(localized: "Fish"),
-            icon: "🐟",
+            icon: "food-fish",
             aliases: ["fisch", "poisson", "pesce"],
             offTag: "en:fish"
         ),
         Allergen(
             key: "peanuts",
             name: String(localized: "Peanuts"),
-            icon: "🥜",
+            icon: "food-peanuts",
             aliases: ["groundnut", "erdnuss", "erdnüsse", "cacahuète", "arachide", "arachidi"],
             offTag: "en:peanuts"
         ),
@@ -87,12 +87,13 @@ nonisolated enum AllergenCatalog {
             key: "soybeans",
             name: String(localized: "Soy"),
             detail: String(localized: "Soybeans"),
-            icon: "🫘",
+            icon: "food-beans",
             aliases: ["soya", "soja", "sojabohne", "soia"],
             offTag: "en:soybeans"
         ),
         Allergen(
-            key: "milk", name: String(localized: "Milk"), detail: String(localized: "Including lactose"), icon: "🥛",
+            key: "milk", name: String(localized: "Milk"), detail: String(localized: "Including lactose"),
+            icon: "food-glass-of-milk",
             aliases: [
                 "dairy", "lactose", "cheese", "butter", "milch", "laktose", "käse", "molke", "lait",
                 "fromage", "beurre", "produits laitiers", "latte", "lattosio", "formaggio", "burro", "latticini"
@@ -101,7 +102,7 @@ nonisolated enum AllergenCatalog {
         ),
         Allergen(
             key: "tree_nuts", name: String(localized: "Tree nuts"),
-            detail: String(localized: "Almonds, hazelnuts, walnuts and more"), icon: "🌰",
+            detail: String(localized: "Almonds, hazelnuts, walnuts and more"), icon: "food-chestnut",
             aliases: ["nuts", "nüsse", "schalenfrüchte", "noix", "fruits à coque", "frutta a guscio", "noci"],
             offTag: "en:nuts",
             children: [
@@ -174,27 +175,27 @@ nonisolated enum AllergenCatalog {
         Allergen(
             key: "celery",
             name: String(localized: "Celery"),
-            icon: "🥬",
+            icon: "food-leafy-green",
             aliases: ["sellerie", "céleri", "sedano"],
             offTag: "en:celery"
         ),
         Allergen(
             key: "mustard",
             name: String(localized: "Mustard"),
-            icon: "🫙",
+            icon: "food-jar",
             aliases: ["senf", "moutarde", "senape"],
             offTag: "en:mustard"
         ),
         Allergen(
             key: "sesame",
             name: String(localized: "Sesame"),
-            icon: "🥯",
+            icon: "food-bagel",
             aliases: ["tahini", "sesam", "sésame", "sesamo"],
             offTag: "en:sesame-seeds"
         ),
         Allergen(
             key: "sulphites", name: String(localized: "Sulfites"), detail: String(localized: "Sulfur dioxide"),
-            icon: "🍷",
+            icon: "food-wine-glass",
             aliases: [
                 "sulphites", "sulphite", "sulphur dioxide", "wine", "schwefeldioxid", "wein", "dioxyde de soufre",
                 "anhydride sulfureux", "vin", "solfiti", "anidride solforosa", "vino"
@@ -204,13 +205,13 @@ nonisolated enum AllergenCatalog {
         Allergen(
             key: "lupin",
             name: String(localized: "Lupin"),
-            icon: "🌸",
+            icon: "food-cherry-blossom",
             aliases: ["lupine", "lupini", "lupino"],
             offTag: "en:lupin"
         ),
         Allergen(
             key: "molluscs", name: String(localized: "Mollusks"), detail: String(localized: "Mussels, squid, snails"),
-            icon: "🦪",
+            icon: "food-oyster",
             aliases: [
                 "mollusc", "shellfish", "oyster", "mussel", "weichtiere", "muscheln", "schnecken", "tintenfisch",
                 "mollusques",

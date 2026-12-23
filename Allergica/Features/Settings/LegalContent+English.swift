@@ -30,7 +30,13 @@ extension LegalContent {
                 body: "Because anyone can contribute, the data can be incomplete, outdated or "
                     + "incorrect. Allergica is not affiliated with Open Food Facts. Always check the "
                     + "packaging before you eat a product."
-            )
+            ),
+            LegalSection(
+                heading: "Illustrations",
+                body: "The food illustrations are from Fluent Emoji by Microsoft (3D style) and are used under the MIT "
+                    + "License."
+            ),
+            LegalSection(heading: "Fluent Emoji license (original text)", body: fluentEmojiLicense)
         ]
     )
 

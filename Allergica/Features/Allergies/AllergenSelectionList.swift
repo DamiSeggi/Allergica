@@ -96,7 +96,11 @@ struct AllergenSelectionList<Header: View>: View {
                         .foregroundStyle(Theme.Palette.secondaryText)
                         .padding(.horizontal, Theme.Spacing.sm)
                         .accessibilityAddTraits(.isHeader)
-                    cards(entry.allergens, showsAllTypes: entry.isGroupMatch)
+                    cards(
+                        entry.allergens,
+                        tint: Theme.Palette.groupTint(entry.group.id),
+                        showsAllTypes: entry.isGroupMatch
+                    )
                 }
             }
         }
@@ -108,11 +112,12 @@ struct AllergenSelectionList<Header: View>: View {
         .opacity(network.isOnline ? 1 : Theme.Opacity.disabled)
     }
 
-    private func cards(_ allergens: [Allergen], showsAllTypes: Bool) -> some View {
+    private func cards(_ allergens: [Allergen], tint: Color, showsAllTypes: Bool) -> some View {
         VStack(spacing: Theme.Spacing.sm) {
             ForEach(allergens) { allergen in
                 AllergenRow(
                     allergen: allergen,
+                    tint: tint,
                     isOn: binding(for: allergen),
                     types: showsAllTypes ? allergen.children : allergen.visibleChildren(for: query),
                     isExpanded: isExpanded(allergen, showsAllTypes: showsAllTypes),

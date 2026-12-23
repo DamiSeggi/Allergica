@@ -17,7 +17,7 @@
 - **Languages:** English, German, French and Italian, following the system language by default, with a language choice in Settings (applied after restarting the app). Ingredient lists are shown as delivered by Open Food Facts and are not translated.
 - **Appearance:** Light and dark mode, following the system by default, with a System / Light / Dark choice in Settings.
 - **Branding & Accessibility:** App icon, launch screen and in-app logo; VoiceOver, Dynamic Type, contrast and Reduce Motion support; Apple privacy manifest.
-- **Legal & Disclaimer:** Privacy, imprint, and disclaimer placed in the Legal section (via the gear icon), noting no medical advice and that packaging is binding. Open Food Facts attribution and licenses are listed under Data sources.
+- **Legal & Disclaimer:** Privacy, imprint, and disclaimer placed in the Legal section (via the gear icon), noting no medical advice and that packaging is binding. Attribution and licenses of Open Food Facts and of the allergen icons (Fluent Emoji, MIT) are listed under Data sources.
 
 ## Out of Scope (Later)
 - Mandatory email/password login wall at launch (and Sign in with Apple).

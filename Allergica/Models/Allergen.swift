@@ -7,7 +7,7 @@ nonisolated struct Allergen: Identifiable, Hashable, Sendable {
     let key: String
     let name: String
     let detail: String?
-    /// Emoji shown next to the name for quick visual recognition.
+    /// Name of the food illustration in the asset catalog, shown next to the name for quick recognition.
     let icon: String?
     /// Alternative search terms, e.g. "dairy" for milk.
     let aliases: [String]

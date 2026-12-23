@@ -10,7 +10,7 @@ nonisolated extension AllergenCatalog {
             Allergen(
                 key: "beef", name: String(localized: "Beef"),
                 detail: String(localized: "Including veal"),
-                icon: "🥩",
+                icon: "food-cut-of-meat",
                 aliases: ["Beef", "Rindfleisch", "Bœuf", "Manzo", "rind", "boeuf", "vitello"],
                 keywords: [
                     "beef",
@@ -36,7 +36,7 @@ nonisolated extension AllergenCatalog {
             Allergen(
                 key: "pork", name: String(localized: "Pork"),
                 detail: String(localized: "Including ham and bacon"),
-                icon: "🐖",
+                icon: "food-pig",
                 aliases: ["Pork", "Schweinefleisch", "Porc", "Maiale", "schwein", "schinken", "speck"],
                 keywords: [
                     "pork",
@@ -67,7 +67,7 @@ nonisolated extension AllergenCatalog {
             Allergen(
                 key: "chicken", name: String(localized: "Chicken"),
                 detail: String(localized: "Including poultry"),
-                icon: "🍗",
+                icon: "food-poultry-leg",
                 aliases: ["Chicken", "Huhn", "Poulet", "Pollo", "hähnchen", "geflügel"],
                 keywords: [
                     "chicken",
@@ -102,7 +102,7 @@ nonisolated extension AllergenCatalog {
             ),
             Allergen(
                 key: "turkey", name: String(localized: "Turkey"),
-                icon: "🦃",
+                icon: "food-turkey",
                 aliases: ["Turkey", "Pute", "Dinde", "Tacchino", "truthahn"],
                 keywords: ["turkey", "pute", "truthahn", "dinde", "tacchino", "=pavo"],
                 excludedPhrases: [
@@ -116,7 +116,7 @@ nonisolated extension AllergenCatalog {
             Allergen(
                 key: "lamb", name: String(localized: "Lamb"),
                 detail: String(localized: "Including mutton"),
-                icon: "🐑",
+                icon: "food-ewe",
                 aliases: ["Lamb", "Lamm", "Agneau", "Agnello", "hammel", "mutton", "mouton"],
                 keywords: ["lamb", "lamm", "agneau", "agnello", "cordero", "mutton", "hammel", "mouton", "montone"],
                 excludedPhrases: ["lambrusco", "lambertsnuss", "lambertnuss"]

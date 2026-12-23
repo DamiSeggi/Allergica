@@ -26,7 +26,7 @@ nonisolated extension AllergenCatalog {
         allergens: [
             Allergen(
                 key: "buckwheat", name: String(localized: "Buckwheat"),
-                icon: "🌾",
+                icon: "food-sheaf-of-rice",
                 aliases: ["Buckwheat", "Buchweizen", "Sarrasin", "Grano saraceno", "soba", "pizokel"],
                 keywords: [
                     "buckwheat",
@@ -45,14 +45,14 @@ nonisolated extension AllergenCatalog {
             Allergen(
                 key: "corn", name: String(localized: "Corn"),
                 detail: String(localized: "Including corn starch"),
-                icon: "🌽",
+                icon: "food-ear-of-corn",
                 aliases: ["Corn", "Mais", "Maïs", "maize", "polenta"],
                 keywords: ["corn", "maize", "*mais", "polenta", "granturco", "maiz", "popcorn"],
                 excludedPhrases: ["corned beef", "cornichon", "corn salad", "cornish", "cornwall", "maison"]
             ),
             Allergen(
                 key: "rice", name: String(localized: "Rice"),
-                icon: "🍚",
+                icon: "food-cooked-rice",
                 aliases: ["Rice", "Reis", "Riz", "Riso", "arroz"],
                 keywords: [
                     "rice",
@@ -70,7 +70,7 @@ nonisolated extension AllergenCatalog {
             ),
             Allergen(
                 key: "sunflower_seeds", name: String(localized: "Sunflower seeds"),
-                icon: "🌻",
+                icon: "food-sunflower",
                 aliases: [
                     "Sunflower seeds",
                     "Sonnenblumenkerne",
@@ -85,13 +85,13 @@ nonisolated extension AllergenCatalog {
             ),
             Allergen(
                 key: "poppy_seeds", name: String(localized: "Poppy seeds"),
-                icon: "🌺",
+                icon: "food-hibiscus",
                 aliases: ["Poppy seeds", "Mohn", "Pavot", "Papavero", "mohnsamen"],
                 keywords: ["poppy", "mohn", "pavot", "papaver", "amapola"]
             ),
             Allergen(
                 key: "flaxseed", name: String(localized: "Flaxseed"),
-                icon: "🌱",
+                icon: "food-seedling",
                 aliases: [
                     "Flaxseed",
                     "Leinsamen",
@@ -119,7 +119,7 @@ nonisolated extension AllergenCatalog {
             ),
             Allergen(
                 key: "coconut", name: String(localized: "Coconut"),
-                icon: "🥥",
+                icon: "food-coconut",
                 aliases: ["Coconut", "Kokosnuss", "Noix de coco", "Cocco", "kokos", "coco"],
                 keywords: [
                     "coconut",
@@ -134,13 +134,13 @@ nonisolated extension AllergenCatalog {
             ),
             Allergen(
                 key: "pine_nuts", name: String(localized: "Pine nuts"),
-                icon: "🌲",
+                icon: "food-evergreen-tree",
                 aliases: ["Pine nuts", "Pinienkerne", "Pignons de pin", "Pinoli", "pignon"],
                 keywords: ["pine nut", "pine kernel", "pinienkern", "pignon", "pignoli", "pinoli", "piñón", "piñones"]
             ),
             Allergen(
                 key: "chestnut", name: String(localized: "Chestnut"),
-                icon: "🌰",
+                icon: "food-chestnut",
                 aliases: ["Chestnut", "Esskastanie", "Châtaigne", "Castagna", "kastanie", "marron", "maroni"],
                 keywords: [
                     "chestnut",

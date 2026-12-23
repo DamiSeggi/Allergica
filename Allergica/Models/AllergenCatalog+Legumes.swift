@@ -9,7 +9,7 @@ nonisolated extension AllergenCatalog {
         allergens: [
             Allergen(
                 key: "peas", name: String(localized: "Peas"),
-                icon: "🫛",
+                icon: "food-pea-pod",
                 aliases: ["Peas", "Erbsen", "Pois", "Piselli", "petits pois", "erbse"],
                 keywords: [
                     "=pea",
@@ -27,7 +27,7 @@ nonisolated extension AllergenCatalog {
             ),
             Allergen(
                 key: "chickpeas", name: String(localized: "Chickpeas"),
-                icon: "🧆",
+                icon: "food-falafel",
                 aliases: ["Chickpeas", "Kichererbsen", "Pois chiches", "Ceci", "hummus", "falafel"],
                 keywords: [
                     "chickpea",
@@ -45,7 +45,7 @@ nonisolated extension AllergenCatalog {
             ),
             Allergen(
                 key: "lentils", name: String(localized: "Lentils"),
-                icon: "🫘",
+                icon: "food-beans",
                 aliases: ["Lentils", "Linsen", "Lentilles", "Lenticchie", "lentille", "lenticchia"],
                 keywords: ["lentil", "linse", "lenticchi", "lenteja"],
                 excludedPhrases: ["linseed"]
@@ -53,7 +53,7 @@ nonisolated extension AllergenCatalog {
             Allergen(
                 key: "beans", name: String(localized: "Beans"),
                 detail: String(localized: "Garden, kidney and broad beans"),
-                icon: "🫘",
+                icon: "food-beans",
                 aliases: ["Beans", "Bohnen", "Haricots", "Fagioli", "fève", "fave", "kidneybohnen", "judías"],
                 keywords: [
                     "=bean",

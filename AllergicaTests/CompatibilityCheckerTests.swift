@@ -156,8 +156,8 @@ struct CompatibilityCheckerTests {
 
     // MARK: - Catalog consistency
 
-    @Test func everyCatalogAllergenHasAnOpenFoodFactsTag() {
-        for allergen in AllergenCatalog.all {
+    @Test func everyMainAllergenHasAnOpenFoodFactsTag() {
+        for allergen in AllergenCatalog.main {
             #expect(allergen.offTag != nil, "Missing tag for \(allergen.key)")
         }
     }

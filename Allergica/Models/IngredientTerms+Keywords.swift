@@ -44,7 +44,9 @@ extension IngredientTerms {
             "astice",
             "crostace",
             "camaron",
-            "cangrejo"
+            "cangrejo",
+            "gamba",
+            "langoust"
         ],
         "eggs": [
             "=egg",
@@ -67,7 +69,9 @@ extension IngredientTerms {
             "=uovo",
             "albume",
             "tuorlo",
-            "huevo"
+            "huevo",
+            "œuf",
+            "hühnerei"
         ],
         "fish": [
             "fish",
@@ -107,7 +111,9 @@ extension IngredientTerms {
             "scholle",
             "zander",
             "pangasius",
-            "surimi"
+            "surimi",
+            "atun",
+            "sardell"
         ],
         "peanuts": [
             "peanut",
@@ -188,7 +194,7 @@ extension IngredientTerms {
         ],
         "celery": [
             "celer",
-            "seller",
+            "*seller",
             "sedano",
             "apio"
         ],
@@ -205,11 +211,10 @@ extension IngredientTerms {
             "gomasio"
         ],
         "sulphites": [
-            "sulphite",
-            "sulfite",
+            "*sulphit",
             "sulphur dioxide",
             "sulfur dioxide",
-            "sulfit",
+            "*sulfit",
             "schwefeldioxid",
             "dioxyde de soufre",
             "anidride solforosa",
@@ -226,12 +231,13 @@ extension IngredientTerms {
         ],
         "lupin": [
             "lupin",
-            "altramuz"
+            "altramuz",
+            "altramuc"
         ],
         "molluscs": [
             "mollus",
             "weichtier",
-            "muschel",
+            "*muschel",
             "mussel",
             "oyster",
             "auster",
@@ -259,7 +265,8 @@ extension IngredientTerms {
             "scallop",
             "jakobsmusch",
             "abalone",
-            "seeohr"
+            "seeohr",
+            "seiche"
         ]
     ]
 }

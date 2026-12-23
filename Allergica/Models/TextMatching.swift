@@ -12,8 +12,13 @@ nonisolated enum TextMatching {
     }
 
     /// True if the keyword occurs in the text, ignoring case and diacritics. A keyword matches at the start
-    /// of a word; one that starts with "=" must also end at the end of a word.
+    /// of a word; one that starts with "=" must also end at the end of a word, and one that starts with "*" may
+    /// also occur inside a word, so "*zwiebel" matches "Röstzwiebeln".
     static func contains(keyword: String, in text: String) -> Bool {
+        if keyword.hasPrefix("*") {
+            return text
+                .range(of: String(keyword.dropFirst()), options: [.caseInsensitive, .diacriticInsensitive]) != nil
+        }
         let isWholeWord = keyword.hasPrefix("=")
         let term = isWholeWord ? String(keyword.dropFirst()) : keyword
         return ranges(of: term, in: text).contains { range in

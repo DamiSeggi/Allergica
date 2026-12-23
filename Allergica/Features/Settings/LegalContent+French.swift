@@ -60,10 +60,14 @@ extension LegalContent {
             LegalSection(
                 heading: "Signification des évaluations",
                 body: "OK signifie qu'aucun de vos allergènes sélectionnés n'a été trouvé dans les "
-                    + "données disponibles. Ce n'est pas une garantie. Pas OK signifie qu'un de vos allergènes a "
-                    + "été trouvé. Incertain signifie que les données sont manquantes, incomplètes ou "
-                    + "ambiguës, ou que le produit peut contenir des traces de l'un de vos allergènes. En "
-                    + "cas de doute, ne consommez pas le produit."
+                    + "données disponibles. Ce n'est pas une garantie. Pas OK signifie qu'un de vos "
+                    + "allergènes a été trouvé. Incertain signifie que les données sont manquantes, "
+                    + "incomplètes ou ambiguës, ou que le produit peut contenir des traces de l'un de vos "
+                    + "allergènes. Les produits sont vérifiés d'après les informations sur les allergènes "
+                    + "et la liste des ingrédients. Pour les allergènes en dehors des 14 allergènes "
+                    + "principaux de l'UE, seule la liste des ingrédients est disponible, qui peut passer "
+                    + "à côté d'ingrédients cachés dans des arômes ou des ingrédients composés. En cas de "
+                    + "doute, ne consommez pas le produit."
             ),
             LegalSection(
                 heading: "Photos de l'emballage",

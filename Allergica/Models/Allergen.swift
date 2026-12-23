@@ -1,7 +1,7 @@
 import Foundation
 
-/// An allergen users can select. Top-level entries are the 14 EU main allergens;
-/// `children` are optional, more specific types (e.g. almonds under tree nuts).
+/// An allergen users can select. Top-level entries are the 14 EU main allergens and the further allergens of
+/// `AllergenCatalog.more`; `children` are optional, more specific types (e.g. almonds under tree nuts).
 nonisolated struct Allergen: Identifiable, Hashable, Sendable {
     /// Stable key stored in the database, e.g. `tree_nuts` or `tree_nuts.almonds`.
     let key: String
@@ -11,12 +11,15 @@ nonisolated struct Allergen: Identifiable, Hashable, Sendable {
     let icon: String?
     /// Alternative search terms, e.g. "dairy" for milk.
     let aliases: [String]
-    /// Ingredient-text terms that identify a sub-type (English, German, French, Spanish, Italian).
+    /// Ingredient-text terms that identify the allergen or sub-type (English, German, French, Spanish, Italian).
     /// Matched at word starts, so "oat" matches "oats" but not "goat". A term starting with "="
-    /// must match a whole word, so "=egg" matches "egg" but not "eggplant".
+    /// must match a whole word, so "=egg" matches "egg" but not "eggplant". A term starting with "*" also matches
+    /// inside a word, e.g. "*zwiebel" in "Röstzwiebeln".
     let keywords: [String]
     /// Matching Open Food Facts allergen tag, used by the compatibility check.
     let offTag: String?
+    /// Phrases that contain a keyword without containing the allergen, e.g. "cherry tomato" for cherries.
+    let excludedPhrases: [String]
     let children: [Allergen]
 
     var id: String { key }
@@ -29,6 +32,7 @@ nonisolated struct Allergen: Identifiable, Hashable, Sendable {
         aliases: [String] = [],
         keywords: [String] = [],
         offTag: String? = nil,
+        excludedPhrases: [String] = [],
         children: [Allergen] = []
     ) {
         self.key = key
@@ -38,6 +42,7 @@ nonisolated struct Allergen: Identifiable, Hashable, Sendable {
         self.aliases = aliases
         self.keywords = keywords
         self.offTag = offTag
+        self.excludedPhrases = excludedPhrases
         self.children = children
     }
 

@@ -61,8 +61,11 @@ extension LegalContent {
                 body: "OK significa che nei dati disponibili non è stato trovato nessuno degli allergeni "
                     + "selezionati. Non è una garanzia. Non OK significa che è stato trovato uno dei tuoi "
                     + "allergeni. Incerto significa che i dati sono mancanti, incompleti o ambigui, "
-                    + "oppure che il prodotto può contenere tracce di uno dei tuoi allergeni. Se hai "
-                    + "dubbi, non consumare il prodotto."
+                    + "oppure che il prodotto può contenere tracce di uno dei tuoi allergeni. I prodotti "
+                    + "vengono controllati in base alle informazioni sugli allergeni e all'elenco degli "
+                    + "ingredienti. Per gli allergeni al di fuori dei 14 allergeni principali dell'UE è "
+                    + "disponibile solo l'elenco degli ingredienti, che può non rivelare ingredienti "
+                    + "nascosti in aromi o ingredienti composti. Se hai dubbi, non consumare il prodotto."
             ),
             LegalSection(
                 heading: "Foto della confezione",

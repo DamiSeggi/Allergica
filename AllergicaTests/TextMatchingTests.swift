@@ -41,4 +41,11 @@ struct TextMatchingTests {
         #expect(!TextMatching.contains(keyword: "=egg", in: "eggplant"))
         #expect(TextMatching.contains(keyword: "egg", in: "eggplant"))
     }
+
+    @Test func keywordWithAsteriskAlsoMatchesInsideAWord() {
+        #expect(TextMatching.contains(keyword: "*zwiebel", in: "Röstzwiebeln"))
+        #expect(TextMatching.contains(keyword: "*zwiebel", in: "Zwiebel, Salz"))
+        #expect(!TextMatching.contains(keyword: "zwiebel", in: "Röstzwiebeln"))
+        #expect(!TextMatching.contains(keyword: "*zwiebel", in: "Karotten"))
+    }
 }

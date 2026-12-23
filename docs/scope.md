@@ -5,7 +5,7 @@
 - **Connectivity:** Scanning needs a connection; show a clear message and retry option when offline. The saved history and favorites can still be viewed offline; nothing can be changed.
 - **Access & Auth:** Direct guest start using Supabase Anonymous Auth (no mandatory login wall at launch); optional account linking later.
 - **Onboarding:** Guided allergy input on first use (at least one allergy required) with a privacy notice, leading directly to the Scan tab.
-- **Allergen Catalog:** Fixed list of the 14 EU main allergens with sub-types where useful, searchable by name and synonyms, with icons.
+- **Allergen Catalog:** Fixed list of the 14 EU main allergens with sub-types where useful, plus further common allergens in groups (fruit, vegetables and herbs, legumes, grains, seeds and nuts, meat, other). Searchable by name and synonyms, with icons.
 - **Data Source:** Open Food Facts API as initial product data source (custom `User-Agent` and safe error/fallback handling).
 - **Navigation (3 bottom tabs):**
   - Left: History (scanned products, re-rated live against the current allergies, searchable, sortable by date, status or name, swipe to delete) with a Favorites view for products marked with a heart.

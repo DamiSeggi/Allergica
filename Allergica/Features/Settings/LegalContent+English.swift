@@ -60,7 +60,10 @@ extension LegalContent {
                 body: "OK means that none of your selected allergens was found in the available data. It "
                     + "is not a guarantee. Not OK means an allergen was found. Uncertain means the data "
                     + "is missing, incomplete or ambiguous, or the product may contain traces of one of "
-                    + "your allergens. If you are unsure, do not eat the product."
+                    + "your allergens. Products are checked against the allergen information and the "
+                    + "ingredient list. For allergens beyond the 14 EU main allergens, only the "
+                    + "ingredient list is available, which can miss ingredients hidden in flavorings or "
+                    + "compound ingredients. If you are unsure, do not eat the product."
             ),
             LegalSection(
                 heading: "Photos of the packaging",

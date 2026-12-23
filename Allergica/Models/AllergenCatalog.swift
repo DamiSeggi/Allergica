@@ -1,8 +1,9 @@
 import Foundation
 
-/// The fixed allergen list: the 14 EU main allergens, with sub-types where useful.
+/// The fixed allergen list: the 14 EU main allergens, with sub-types where useful, followed by further allergens.
 nonisolated enum AllergenCatalog {
-    static let all: [Allergen] = [
+    /// The 14 EU main allergens.
+    static let main: [Allergen] = [
         Allergen(
             key: "gluten", name: String(localized: "Gluten"), detail: String(localized: "Wheat, rye, barley, oats"),
             icon: "🌾",
@@ -20,7 +21,10 @@ nonisolated enum AllergenCatalog {
                         "wheat",
                         "spelt",
                         "kamut",
-                        "weizen",
+                        "*weizen",
+                        "=ble",
+                        "=bles",
+                        "froment",
                         "dinkel",
                         "epeautre",
                         "trigo",
@@ -216,7 +220,10 @@ nonisolated enum AllergenCatalog {
         )
     ]
 
-    /// Finds a main allergen or sub-type by its stored key.
+    /// The main allergens followed by the further ones.
+    static let all: [Allergen] = main + more
+
+    /// Finds an allergen or sub-type by its stored key.
     static func allergen(forKey key: String) -> Allergen? {
         all.first { $0.key == key } ?? all.lazy.flatMap(\.children).first { $0.key == key }
     }

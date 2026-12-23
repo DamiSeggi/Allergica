@@ -24,32 +24,56 @@ nonisolated struct CompatibilityChecker: Sendable {
     // MARK: - Allergen matching
 
     private func allergenReasons(for product: Product, selectedKeys: Set<String>) -> [CompatibilityResult.Reason] {
-        let allergenTags = Set(product.allergenTags ?? [])
-        let traceTags = Set(product.traceTags)
-        let ingredients = product.ingredientsText ?? ""
-        var reasons: [CompatibilityResult.Reason] = []
+        let text = IngredientTerms.split(product.ingredientsText ?? "")
+        let facts = AllergenFacts(
+            allergenTags: Set(product.allergenTags ?? []),
+            traceTags: Set(product.traceTags),
+            ingredients: text.ingredients,
+            traceStatements: text.traces
+        )
+        return AllergenCatalog.all.flatMap { reasons(for: $0, selectedKeys: selectedKeys, facts: facts) }
+    }
 
-        for allergen in AllergenCatalog.all {
-            let isWholeSelected = selectedKeys.contains(allergen.key)
-            let selectedTypes = allergen.children.filter { selectedKeys.contains($0.key) }
-            guard isWholeSelected || !selectedTypes.isEmpty, let tag = allergen.offTag else { continue }
+    /// What the product data says about allergens.
+    private struct AllergenFacts {
+        let allergenTags: Set<String>
+        let traceTags: Set<String>
+        /// The ingredient text without its trace statements.
+        let ingredients: String
+        let traceStatements: String
+    }
 
-            if allergenTags.contains(tag) {
-                if isWholeSelected {
-                    reasons.append(.contains(allergenKey: allergen.key))
-                } else {
-                    let mentioned = selectedTypes.filter { Self.mentions($0, in: ingredients) }
-                    if mentioned.isEmpty {
-                        reasons.append(.unspecifiedType(allergenKey: allergen.key))
-                    } else {
-                        reasons.append(contentsOf: mentioned.map { .contains(allergenKey: $0.key) })
-                    }
-                }
-            } else if traceTags.contains(tag) {
-                reasons.append(.mayContain(allergenKey: allergen.key))
+    /// The reasons for one allergen. A tag is the declared information, and the ingredient text is a second source
+    /// for what a tag misses. A mention in a trace statement of the text counts like a trace tag. With only some
+    /// sub-types selected, a tag without a mention in the text can not tell whether the selected types are in the
+    /// product.
+    private func reasons(
+        for allergen: Allergen,
+        selectedKeys: Set<String>,
+        facts: AllergenFacts
+    ) -> [CompatibilityResult.Reason] {
+        let isWholeSelected = selectedKeys.contains(allergen.key)
+        let selectedTypes = allergen.children.filter { selectedKeys.contains($0.key) }
+        guard isWholeSelected || !selectedTypes.isEmpty else { return [] }
+
+        let isTagged = allergen.offTag.map(facts.allergenTags.contains) ?? false
+        if isWholeSelected {
+            if isTagged || IngredientTerms.text(facts.ingredients, mentions: allergen) {
+                return [.contains(allergenKey: allergen.key)]
+            }
+        } else {
+            let mentioned = selectedTypes.filter { IngredientTerms.text(facts.ingredients, mentions: $0) }
+            if !mentioned.isEmpty {
+                return mentioned.map { .contains(allergenKey: $0.key) }
+            }
+            if isTagged {
+                return [.unspecifiedType(allergenKey: allergen.key)]
             }
         }
-        return reasons
+        let hasTraceTag = allergen.offTag.map(facts.traceTags.contains) ?? false
+        let tracedTypes = isWholeSelected ? [allergen] : selectedTypes
+        let hasTraceMention = tracedTypes.contains { IngredientTerms.text(facts.traceStatements, mentions: $0) }
+        return hasTraceTag || hasTraceMention ? [.mayContain(allergenKey: allergen.key)] : []
     }
 
     // MARK: - Data quality
@@ -69,12 +93,6 @@ nonisolated struct CompatibilityChecker: Sendable {
             reasons.append(.unrecognizedAllergenInfo)
         }
         return reasons
-    }
-
-    // MARK: - Text matching
-
-    private static func mentions(_ allergen: Allergen, in text: String) -> Bool {
-        allergen.keywords.contains { TextMatching.contains(keyword: $0, in: text) }
     }
 }
 

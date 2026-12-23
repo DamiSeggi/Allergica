@@ -60,8 +60,11 @@ extension LegalContent {
                 body: "OK bedeutet, dass in den verfügbaren Daten keines deiner ausgewählten Allergene "
                     + "gefunden wurde. Das ist keine Garantie. Nicht OK bedeutet, dass ein Allergen "
                     + "gefunden wurde. Unsicher bedeutet, dass die Daten lückenhaft oder nicht eindeutig "
-                    + "sind oder das Produkt Spuren eines deiner Allergene enthalten kann. Wenn du "
-                    + "unsicher bist, iss das Produkt nicht."
+                    + "sind oder das Produkt Spuren eines deiner Allergene enthalten kann. Produkte "
+                    + "werden anhand der Allergenangaben und der Zutatenliste geprüft. Bei Allergenen "
+                    + "ausserhalb der 14 EU-Hauptallergene steht nur die Zutatenliste zur Verfügung, die "
+                    + "Zutaten in Aromen oder zusammengesetzten Zutaten übersehen kann. Wenn du unsicher "
+                    + "bist, iss das Produkt nicht."
             ),
             LegalSection(
                 heading: "Fotos der Verpackung",

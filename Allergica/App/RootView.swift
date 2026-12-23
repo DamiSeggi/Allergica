@@ -37,6 +37,8 @@ struct RootView: View {
             sessionContent
                 .task { await auth.start() }
                 .onChange(of: auth.sessionGeneration) {
+                    // A new guest session has no allergies, so the setup is shown again.
+                    hasCompletedOnboarding = false
                     isOnboarding = nil
                 }
         } else if OfflineCache.shared.contains(AllergyStore.cacheName) {

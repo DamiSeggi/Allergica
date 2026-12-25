@@ -4,7 +4,8 @@ import Foundation
 ///
 /// Safety rules:
 /// - `ok` is only returned when the product data is complete and nothing relevant was found.
-/// - Missing, incomplete or unmappable data results in `uncertain`, never `ok`.
+/// - Missing, incomplete or unmappable data results in `uncertain`, never `ok`. An allergen tag that is not
+///   English, such as "fr:avoine", is read as free text; it is unmappable only when it names no known allergen.
 /// - A confirmed allergen always results in `notOK`, even if other data is incomplete.
 nonisolated struct CompatibilityChecker: Sendable {
     func evaluate(_ product: Product, selectedKeys: Set<String>) -> CompatibilityResult {
@@ -25,11 +26,13 @@ nonisolated struct CompatibilityChecker: Sendable {
 
     private func allergenReasons(for product: Product, selectedKeys: Set<String>) -> [CompatibilityResult.Reason] {
         let text = IngredientTerms.split(product.ingredientsText ?? "")
+        let declared = Self.foreignNames(in: product.allergenTags ?? [])
+        let traced = Self.foreignNames(in: product.traceTags)
         let facts = AllergenFacts(
             allergenTags: Set(product.allergenTags ?? []),
             traceTags: Set(product.traceTags),
-            ingredients: text.ingredients,
-            traceStatements: text.traces
+            ingredients: ([text.ingredients] + declared).joined(separator: " | "),
+            traceStatements: ([text.traces] + traced).joined(separator: " | ")
         )
         return AllergenCatalog.all.flatMap { reasons(for: $0, selectedKeys: selectedKeys, facts: facts) }
     }
@@ -38,8 +41,10 @@ nonisolated struct CompatibilityChecker: Sendable {
     private struct AllergenFacts {
         let allergenTags: Set<String>
         let traceTags: Set<String>
-        /// The ingredient text without its trace statements.
+        /// The ingredient text without its trace statements, followed by the names of the allergen tags that are
+        /// not English.
         let ingredients: String
+        /// The trace statements of the text, followed by the names of the trace tags that are not English.
         let traceStatements: String
     }
 
@@ -88,11 +93,27 @@ nonisolated struct CompatibilityChecker: Sendable {
             reasons.append(.incompleteProductData)
         }
 
-        let allTags = (product.allergenTags ?? []) + product.traceTags
-        if allTags.contains(where: { !$0.hasPrefix("en:") }) {
+        let foreignNames = Self.foreignNames(in: (product.allergenTags ?? []) + product.traceTags)
+        let isUnreadable = foreignNames.contains { name in
+            !AllergenCatalog.all.contains { IngredientTerms.text(name, mentions: $0) }
+        }
+        if isUnreadable {
             reasons.append(.unrecognizedAllergenInfo)
         }
         return reasons
+    }
+
+    /// The names of the tags that are not English, without their language prefix and without denied parts:
+    /// "fr:flocons d'avoine" gives "flocons d'avoine". Such a tag is free text and can only be read by the allergen
+    /// terms of the text search.
+    private static func foreignNames(in tags: [String]) -> [String] {
+        tags.filter { !$0.hasPrefix("en:") }.map { tag in
+            let name = tag.firstIndex(of: ":").map { String(tag[tag.index(after: $0)...]) } ?? tag
+            let folded = name.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
+            return IngredientTerms.withoutNegatedParts(
+                folded.replacingOccurrences(of: "-", with: " ").replacingOccurrences(of: "_", with: " ")
+            )
+        }
     }
 }
 

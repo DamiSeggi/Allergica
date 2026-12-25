@@ -11,8 +11,9 @@ nonisolated extension IngredientTerms {
     }
 
     /// Divides the text into the ingredients and the statements about traces and shared production. A statement
-    /// runs from its marker to the end of the sentence. The text is searched for allergens separately, because
-    /// an allergen named as a trace is possibly present, not contained.
+    /// runs from its marker to its end (see `statementEnd`) and keeps only what it affirms: negated parts such as
+    /// "(keine Erdnüsse)" are dropped. The text is searched for allergens separately, because an allergen named
+    /// as a trace is possibly present, not contained.
     static func split(_ text: String) -> SplitText {
         var ingredients = ""
         var traces = ""
@@ -20,12 +21,48 @@ nonisolated extension IngredientTerms {
 
         while let marker = traceMarkers.compactMap({ rest.range(of: $0) }).min(by: { $0.lowerBound < $1.lowerBound }) {
             let statement = rest[marker.lowerBound...]
-            let end = sentenceEnd(in: statement)
+            let end = statementEnd(in: statement)
             ingredients += rest[..<marker.lowerBound] + " "
-            traces += statement[..<end] + " "
+            traces += withoutNegatedParts(String(statement[..<end])) + " "
             rest = statement[end...]
         }
         return SplitText(ingredients: ingredients + rest, traces: traces)
+    }
+
+    /// The index where the statement at the start of the text ends: at the end of its sentence, at a line break,
+    /// before a heading such as "Zutaten:", or, in German "kann … enthalten", after the closing verb and a denial
+    /// that directly follows it. Without these limits a statement that lacks a final period would take in the
+    /// ingredients that follow.
+    private static func statementEnd(in statement: Substring) -> Substring.Index {
+        var end = sentenceEnd(in: statement)
+        let sentence = statement[..<end]
+        var limits: [Substring.Index?] = [
+            sentence.firstIndex(of: "\n").map { sentence.index(after: $0) },
+            headings.compactMap { sentence.range(of: $0)?.lowerBound }.min()
+        ]
+        if statement.hasPrefix("kann ") {
+            limits.append(closingVerbs.compactMap { sentence.range(of: $0)?.upperBound }.min().map {
+                endOfDenial(in: sentence, startingAt: $0)
+            })
+        }
+        for limit in limits.compactMap(\.self) where limit < end {
+            end = limit
+        }
+        return end
+    }
+
+    /// The end of a denial that directly follows the given index, as in "… enthalten, aber keine Erdnüsse", else
+    /// the given index.
+    private static func endOfDenial(in text: Substring, startingAt index: Substring.Index) -> Substring.Index {
+        let pattern = "^\\s*,?\\s*(aber|jedoch|but|mais|ma|pero)?\\s*" + negatedPart
+        return text[index...].range(of: pattern, options: .regularExpression)?.upperBound ?? index
+    }
+
+    /// The statement without the parts that deny an allergen, e.g. "(keine Erdnüsse)" or ", but no peanuts". A
+    /// denial runs from its negation word to the next comma, semicolon, period, closing parenthesis or line break.
+    /// The text must be diacritic-folded and lowercased.
+    static func withoutNegatedParts(_ statement: String) -> String {
+        statement.replacingOccurrences(of: negatedPart, with: " ", options: .regularExpression)
     }
 
     /// The index after the first period that ends a sentence, so a decimal point does not count.
@@ -40,6 +77,16 @@ nonisolated extension IngredientTerms {
         }
         return text.endIndex
     }
+
+    /// Negation words in English, German, French, Italian and Spanish up to the end of the denial.
+    private static let negatedPart =
+        "\\b(keine[nrms]?|kein|ohne|nicht|no|not|without|sans|pas d[e'’]|senza|non|sin)\\b[^,;.)\\n]*"
+
+    /// Headings that start the ingredient list after a statement, followed by a colon.
+    private static let headings = ["zutaten:", "ingredients:", "ingredienti:", "ingredientes:", "composition:"]
+
+    /// Verbs that close a German statement such as "kann Spuren von Milch enthalten".
+    private static let closingVerbs = ["enthalten", "erhalten"]
 
     /// Phrases that start a statement about traces or shared production in English, German, French, Italian and
     /// Spanish, without diacritics and in lowercase.

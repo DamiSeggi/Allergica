@@ -81,14 +81,66 @@ struct CompatibilityCheckerTests {
     }
 
     @Test func uncertainWhenAllergenTagCannotBeMapped() {
-        let result = checker.evaluate(makeProduct(allergens: ["en:soybeans", "de:Sellerie"]), selectedKeys: ["milk"])
+        let result = checker.evaluate(makeProduct(allergens: ["en:soybeans", "fr:alcool"]), selectedKeys: ["milk"])
         #expect(result.status == .uncertain)
         #expect(result.reasons == [.unrecognizedAllergenInfo])
     }
 
     @Test func uncertainWhenTraceTagCannotBeMapped() {
-        let result = checker.evaluate(makeProduct(traces: ["fr:celeri"]), selectedKeys: ["milk"])
+        let result = checker.evaluate(makeProduct(traces: ["it:fenilalanina"]), selectedKeys: ["milk"])
         #expect(result.status == .uncertain)
+    }
+
+    // MARK: - Tags that are not English
+
+    @Test func aTagInAnotherLanguageIsReadByItsName() {
+        let tags = ["fr:avoine", "es:avena", "it:Avena", "de:Weizenkeime", "fr:flocons d'avoine"]
+        for tag in tags {
+            let result = checker.evaluate(makeProduct(allergens: [tag]), selectedKeys: ["gluten"])
+            #expect(result.status == .notOK, "\(tag)")
+            #expect(result.reasons == [.contains(allergenKey: "gluten")], "\(tag)")
+        }
+    }
+
+    @Test func aReadableTagInAnotherLanguageLeavesOtherAllergensOK() {
+        let result = checker.evaluate(makeProduct(allergens: ["en:milk", "fr:avoine"]), selectedKeys: ["peanuts"])
+        #expect(result.status == .ok)
+        #expect(result.reasons.isEmpty)
+    }
+
+    @Test func aTraceTagInAnotherLanguageIsATrace() {
+        let result = checker.evaluate(makeProduct(traces: ["es:avena"]), selectedKeys: ["gluten"])
+        #expect(result.status == .uncertain)
+        #expect(result.reasons == [.mayContain(allergenKey: "gluten")])
+        #expect(checker.evaluate(makeProduct(traces: ["es:avena"]), selectedKeys: ["peanuts"]).status == .ok)
+    }
+
+    @Test func aTagInAnotherLanguageNamingASubTypeCounts() {
+        let result = checker.evaluate(
+            makeProduct(allergens: ["en:nuts", "de:Mandeln"]), selectedKeys: ["tree_nuts.almonds"]
+        )
+        #expect(result.reasons == [.contains(allergenKey: "tree_nuts.almonds")])
+        #expect(result.status == .notOK)
+    }
+
+    @Test func aDeniedAllergenInATagIsNotDeclared() {
+        let tags = ["de:Schalenfrüchte (keine Erdnüsse)"]
+        #expect(checker.evaluate(makeProduct(allergens: tags), selectedKeys: ["peanuts"]).status == .ok)
+        #expect(checker.evaluate(makeProduct(allergens: tags), selectedKeys: ["tree_nuts"]).status == .notOK)
+    }
+
+    @Test func aGlutenFreeClaimInATagIsNoGluten() {
+        let result = checker.evaluate(makeProduct(allergens: ["pt:ISENTO DE GLÚTEN"]), selectedKeys: ["gluten"])
+        #expect(result.status == .uncertain)
+        #expect(result.reasons == [.unrecognizedAllergenInfo])
+    }
+
+    @Test func oneUnreadableTagKeepsTheProductUncertain() {
+        let result = checker.evaluate(makeProduct(allergens: ["fr:avoine", "fr:alcool"]), selectedKeys: ["peanuts"])
+        #expect(result.status == .uncertain)
+        #expect(result.reasons == [.unrecognizedAllergenInfo])
+        let found = checker.evaluate(makeProduct(allergens: ["fr:avoine", "fr:alcool"]), selectedKeys: ["gluten"])
+        #expect(found.status == .notOK)
     }
 
     @Test func confirmedAllergenStaysNotOKWithIncompleteData() {

@@ -84,4 +84,68 @@ struct TraceStatementTests {
         )
         #expect(result.status == .notOK)
     }
+
+    // MARK: - Where a statement ends
+
+    @Test func aStatementWithoutAPeriodEndsAfterTheGermanClosingVerb() {
+        let text = "Kann Spuren von Sesam enthalten, Weizenmehl, Eier, Haselnüsse"
+        let split = IngredientTerms.split(text)
+        #expect(split.traces.contains("sesam"))
+        #expect(!split.traces.contains("eier"))
+        #expect(split.ingredients.contains("eier"))
+        #expect(checker.evaluate(product(text), selectedKeys: ["eggs"]).status == .notOK)
+        #expect(checker.evaluate(product(text), selectedKeys: ["sesame"]).status == .uncertain)
+    }
+
+    @Test func aStatementEndsAtALineBreak() {
+        let text = "May contain traces of milk\nWheat flour, eggs"
+        #expect(checker.evaluate(product(text), selectedKeys: ["eggs"]).status == .notOK)
+        #expect(checker.evaluate(product(text), selectedKeys: ["milk"]).status == .uncertain)
+    }
+
+    @Test func aStatementEndsBeforeTheHeadingOfTheIngredientList() {
+        let text = "May contain milk Ingredients: flour, egg"
+        #expect(checker.evaluate(product(text), selectedKeys: ["eggs"]).status == .notOK)
+        #expect(checker.evaluate(product(text), selectedKeys: ["milk"]).status == .uncertain)
+    }
+
+    // MARK: - Denials inside a statement
+
+    @Test func aDeniedAllergenInParenthesesIsNotATrace() {
+        let text = "Zucker. Kann Spuren von Schalenfrüchten (keine Erdnüsse) enthalten."
+        #expect(checker.evaluate(product(text), selectedKeys: ["peanuts"]).status == .ok)
+        #expect(checker.evaluate(product(text), selectedKeys: ["tree_nuts"]).status == .uncertain)
+    }
+
+    @Test func aDenialAfterACommaIsNotATraceInEveryLanguage() {
+        let statements = [
+            "May contain milk, but no peanuts.",
+            "May contain milk, not peanuts or soy.",
+            "Peut contenir du lait, sans arachides.",
+            "Può contenere latte, non arachidi.",
+            "Puede contener leche, sin cacahuetes.",
+            "Kann Spuren von Milch enthalten, ohne Erdnüsse.",
+            "Kann Spuren von Milch enthalten, aber keine Erdnüsse."
+        ]
+        for statement in statements {
+            let text = "Sugar. " + statement
+            #expect(checker.evaluate(product(text), selectedKeys: ["peanuts"]).status == .ok, "\(statement)")
+            #expect(checker.evaluate(product(text), selectedKeys: ["milk"]).status == .uncertain, "\(statement)")
+        }
+    }
+
+    @Test func allergensListedBesideADenialStillCount() {
+        let text = "Sugar. May contain milk, no peanuts, soy."
+        #expect(checker.evaluate(product(text), selectedKeys: ["milk"]).status == .uncertain)
+        #expect(checker.evaluate(product(text), selectedKeys: ["soybeans"]).status == .uncertain)
+        #expect(checker.evaluate(product(text), selectedKeys: ["peanuts"]).status == .ok)
+    }
+
+    @Test func aStatementThatDeniesTracesHasNone() {
+        let text = "Sugar. Kann keine Spuren von Nüssen enthalten."
+        let split = IngredientTerms.split(text)
+        #expect(!split.traces.contains("nuss"))
+        #expect(!split.ingredients.contains("nuss"))
+        #expect(checker.evaluate(product(text), selectedKeys: ["tree_nuts"]).status == .ok)
+    }
 }

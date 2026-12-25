@@ -33,7 +33,7 @@ nonisolated enum IngredientTerms {
     /// A label claim such as "gluten-free" names the allergen without containing it.
     private static let glutenFreePhrases = [
         "gluten-free", "gluten free", "free from gluten", "free of gluten", "glutenfrei", "gluten frei", "ohne gluten",
-        "sans gluten", "senza glutine", "sin gluten"
+        "sans gluten", "senza glutine", "sin gluten", "isento de gluten", "sem gluten"
     ]
 
     /// Sugars and sweeteners made from starch begin like "malt", but they are not malt and contain no gluten.

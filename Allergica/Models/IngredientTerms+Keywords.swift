@@ -219,16 +219,8 @@ extension IngredientTerms {
             "dioxyde de soufre",
             "anidride solforosa",
             "solfiti",
-            "=so2",
-            "e220",
-            "e221",
-            "e222",
-            "e223",
-            "e224",
-            "e226",
-            "e227",
-            "e228"
-        ],
+            "=so2"
+        ] + eNumberTerms([220, 221, 222, 223, 224, 226, 227, 228]),
         "lupin": [
             "lupin",
             "altramuz",
@@ -269,4 +261,9 @@ extension IngredientTerms {
             "seiche"
         ]
     ]
+
+    /// E numbers as printed on packaging, with and without the space: "E224" and "E 224".
+    private nonisolated static func eNumberTerms(_ numbers: [Int]) -> [String] {
+        numbers.flatMap { ["e\($0)", "e \($0)"] }
+    }
 }

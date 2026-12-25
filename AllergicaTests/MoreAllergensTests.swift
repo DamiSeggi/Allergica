@@ -215,7 +215,13 @@ struct MoreAllergensTests {
             ("rice", ["Reise", "price"]),
             ("yeast", ["levure chimique"]),
             ("turkey", ["Product of Turkey"]),
-            ("beans", ["Jelly beans"])
+            ("beans", ["Jelly beans"]),
+            ("citrus", ["slaked lime", "treated with lime", "limestone", "Sublime", "Limburger"]),
+            ("flaxseed", ["linguine", "Linzer Torte", "lingot"]),
+            ("sulphites", ["E 150d", "Type 220", "Tel 220 456"]),
+            ("mushrooms", ["bolero", "Bolognese"]),
+            ("cherry", ["amaretto", "amaranth"]),
+            ("corn", ["sweet potato"])
         ]
         for (key, texts) in cases {
             for text in texts {
@@ -228,8 +234,8 @@ struct MoreAllergensTests {
 
     @Test func ingredientWordsInCompoundsAndOtherLanguagesAreFound() throws {
         let words: [String: [String]] = [
-            "onion": ["Röstzwiebeln", "Frühlingszwiebeln"],
-            "cherry": ["Sauerkirschen", "griottes"],
+            "onion": ["Röstzwiebeln", "Frühlingszwiebeln", "Wild Pepper, Scallion, Black Pepper"],
+            "cherry": ["Sauerkirschen", "griottes", "purea di amarene"],
             "celery": ["Knollensellerie", "Staudensellerie"],
             "beans": ["Kidneybohnen", "Ackerbohnen"],
             "honey": ["Akazienhonig"],
@@ -237,15 +243,18 @@ struct MoreAllergensTests {
             "molluscs": ["Miesmuscheln", "seiches"],
             "pork": ["Bauchspeck"],
             "gelatin": ["Speisegelatine"],
-            "corn": ["Zuckermais", "Vollkornmais"],
+            "corn": ["Zuckermais", "Vollkornmais", "wheat flour, sweetcorn"],
             "rice": ["Vollkornreis", "Basmatireis"],
-            "sulphites": ["Kaliummetabisulfit"],
+            "sulphites": ["Kaliummetabisulfit", "antioxydant (E 224)", "conservateur E 220"],
             "eggs": ["œuf", "Hühnereiweiß"],
             "fish": ["atún", "Sardellen"],
             "crustaceans": ["gambas", "langoustines"],
             "lupin": ["altramuces"],
             "gluten": ["Hartweizengrieß", "Vollkornweizenmehl", "farine de blé"],
-            "gluten.wheat": ["farine de blé", "Hartweizen", "froment"]
+            "gluten.wheat": ["farine de blé", "Hartweizen", "froment"],
+            "citrus": ["Organic Lime Juice", "limes", "jus de citron"],
+            "flaxseed": ["lin brun, lin jaune", "lino dorado"],
+            "mushrooms": ["huile, bolet, curcuma", "lion's mane extract", "lion’s mane extract"]
         ]
         for (key, list) in words {
             for word in list {

@@ -47,7 +47,7 @@ nonisolated extension AllergenCatalog {
                 detail: String(localized: "Including corn starch"),
                 icon: "food-ear-of-corn",
                 aliases: ["Corn", "Mais", "Maïs", "maize", "polenta"],
-                keywords: ["corn", "maize", "*mais", "polenta", "granturco", "maiz", "popcorn"],
+                keywords: ["corn", "sweetcorn", "maize", "*mais", "polenta", "granturco", "maiz", "popcorn"],
                 excludedPhrases: ["corned beef", "cornichon", "corn salad", "cornish", "cornwall", "maison"]
             ),
             Allergen(
@@ -114,7 +114,9 @@ nonisolated extension AllergenCatalog {
                     "semi di lino",
                     "olio di lino",
                     "linaza",
-                    "semillas de lino"
+                    "semillas de lino",
+                    "=lin",
+                    "=lino"
                 ]
             ),
             Allergen(

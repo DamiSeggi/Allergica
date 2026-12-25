@@ -97,6 +97,15 @@ struct TraceStatementTests {
         #expect(checker.evaluate(product(text), selectedKeys: ["sesame"]).status == .uncertain)
     }
 
+    @Test func aGermanStatementWithAListKeepsTheWholeList() {
+        let text = "Wasser, Zucker. Kann enthalten: Nüsse, glutenhaltiges Getreide"
+        let split = IngredientTerms.split(text)
+        #expect(split.traces.contains("glutenhaltiges"))
+        #expect(!split.ingredients.contains("glutenhaltiges"))
+        #expect(checker.evaluate(product(text), selectedKeys: ["gluten"]).status == .uncertain)
+        #expect(checker.evaluate(product(text), selectedKeys: ["milk"]).status == .ok)
+    }
+
     @Test func aStatementEndsAtALineBreak() {
         let text = "May contain traces of milk\nWheat flour, eggs"
         #expect(checker.evaluate(product(text), selectedKeys: ["eggs"]).status == .notOK)

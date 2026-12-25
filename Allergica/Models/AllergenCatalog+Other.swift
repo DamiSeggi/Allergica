@@ -57,7 +57,10 @@ nonisolated extension AllergenCatalog {
                     "=cepe",
                     "=cepes",
                     "girolle",
-                    "morille"
+                    "morille",
+                    "bolet",
+                    "lion's mane",
+                    "lion’s mane"
                 ]
             )
         ]

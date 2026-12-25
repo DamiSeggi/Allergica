@@ -88,6 +88,7 @@ nonisolated extension AllergenCatalog {
                     "cipoll",
                     "cebolla",
                     "shallot",
+                    "scallion",
                     "schalotte",
                     "échalote",
                     "scalogn",

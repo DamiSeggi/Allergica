@@ -65,7 +65,7 @@ nonisolated extension AllergenCatalog {
                 key: "cherry", name: String(localized: "Cherry"),
                 icon: "food-cherries",
                 aliases: ["Cherry", "Kirsche", "Cerise", "Ciliegia", "kirschen"],
-                keywords: ["cherry", "cherries", "*kirsch", "cerise", "griotte", "ciliegi", "cereza"],
+                keywords: ["cherry", "cherries", "*kirsch", "cerise", "griotte", "ciliegi", "amaren", "cereza"],
                 excludedPhrases: [
                     "cherry tomato",
                     "cherry tomatoes",
@@ -138,7 +138,9 @@ nonisolated extension AllergenCatalog {
                     "limon",
                     "naranja",
                     "pomelo",
-                    "=citricos"
+                    "=citricos",
+                    "=lime",
+                    "=limes"
                 ],
                 offTag: "en:orange",
                 excludedPhrases: [
@@ -152,7 +154,13 @@ nonisolated extension AllergenCatalog {
                     "citronnade",
                     "limonade",
                     "limonata",
-                    "limonada"
+                    "limonada",
+                    "slaked lime",
+                    "hydrated lime",
+                    "quicklime",
+                    "lime water",
+                    "limewater",
+                    "treated with lime"
                 ]
             ),
             Allergen(

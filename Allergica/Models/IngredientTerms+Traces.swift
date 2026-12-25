@@ -30,8 +30,8 @@ nonisolated extension IngredientTerms {
     }
 
     /// The index where the statement at the start of the text ends: at the end of its sentence, at a line break,
-    /// before a heading such as "Zutaten:", or, in German "kann … enthalten", after the closing verb and a denial
-    /// that directly follows it. Without these limits a statement that lacks a final period would take in the
+    /// before a heading such as "Zutaten:", or, in German "kann Spuren von … enthalten", after the closing verb and
+    /// a denial that directly follows it. Without these limits a statement that lacks a final period would take in the
     /// ingredients that follow.
     private static func statementEnd(in statement: Substring) -> Substring.Index {
         var end = sentenceEnd(in: statement)
@@ -41,14 +41,22 @@ nonisolated extension IngredientTerms {
             headings.compactMap { sentence.range(of: $0)?.lowerBound }.min()
         ]
         if statement.hasPrefix("kann ") {
-            limits.append(closingVerbs.compactMap { sentence.range(of: $0)?.upperBound }.min().map {
-                endOfDenial(in: sentence, startingAt: $0)
-            })
+            limits.append(closingVerbEnd(in: sentence).map { endOfDenial(in: sentence, startingAt: $0) })
         }
         for limit in limits.compactMap(\.self) where limit < end {
             end = limit
         }
         return end
+    }
+
+    /// The index after the verb that closes a German statement. A verb followed by a colon opens a list instead, as
+    /// in "Kann enthalten: Nüsse, Milch", and closes nothing.
+    private static func closingVerbEnd(in sentence: Substring) -> Substring.Index? {
+        closingVerbs.compactMap { verb in
+            guard let range = sentence.range(of: verb) else { return nil }
+            let isListOpener = sentence[range.upperBound...].drop(while: \.isWhitespace).first == ":"
+            return isListOpener ? nil : range.upperBound
+        }.min()
     }
 
     /// The end of a denial that directly follows the given index, as in "… enthalten, aber keine Erdnüsse", else

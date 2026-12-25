@@ -4,7 +4,8 @@ import Foundation
 nonisolated struct OpenFoodFactsService: ProductLookup {
     private static let fields = [
         "code", "product_name", "brands", "image_front_url",
-        "ingredients_text", "allergens_tags", "traces_tags", "states_tags"
+        "ingredients_text", "ingredients_text_en", "ingredients_text_de", "ingredients_text_fr",
+        "ingredients_text_it", "ingredients_text_es", "allergens_tags", "traces_tags", "states_tags"
     ].joined(separator: ",")
 
     private let session: URLSession
@@ -100,7 +101,13 @@ nonisolated struct OpenFoodFactsService: ProductLookup {
             name: dto.productName.cleaned,
             brand: dto.brands.cleaned,
             imageURL: dto.imageFrontURL.cleaned.flatMap(URL.init(string:)),
-            ingredientsText: dto.ingredientsText.cleaned,
+            ingredientsText: IngredientTextSelection.choose(
+                printed: dto.ingredientsText.cleaned,
+                translations: [
+                    dto.ingredientsTextEnglish, dto.ingredientsTextGerman, dto.ingredientsTextFrench,
+                    dto.ingredientsTextItalian, dto.ingredientsTextSpanish
+                ].map(\.cleaned)
+            ),
             allergenTags: dto.allergensTags,
             traceTags: dto.tracesTags ?? [],
             isIngredientsListComplete: dto.statesTags?.contains("en:ingredients-completed") ?? false
@@ -121,6 +128,11 @@ private nonisolated struct ProductDTO: Decodable {
     let brands: String?
     let imageFrontURL: String?
     let ingredientsText: String?
+    let ingredientsTextEnglish: String?
+    let ingredientsTextGerman: String?
+    let ingredientsTextFrench: String?
+    let ingredientsTextItalian: String?
+    let ingredientsTextSpanish: String?
     let allergensTags: [String]?
     let tracesTags: [String]?
     let statesTags: [String]?
@@ -131,6 +143,11 @@ private nonisolated struct ProductDTO: Decodable {
         case brands
         case imageFrontURL = "image_front_url"
         case ingredientsText = "ingredients_text"
+        case ingredientsTextEnglish = "ingredients_text_en"
+        case ingredientsTextGerman = "ingredients_text_de"
+        case ingredientsTextFrench = "ingredients_text_fr"
+        case ingredientsTextItalian = "ingredients_text_it"
+        case ingredientsTextSpanish = "ingredients_text_es"
         case allergensTags = "allergens_tags"
         case tracesTags = "traces_tags"
         case statesTags = "states_tags"

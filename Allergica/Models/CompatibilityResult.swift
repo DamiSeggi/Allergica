@@ -20,6 +20,8 @@ nonisolated struct CompatibilityResult: Equatable, Sendable {
         case incompleteProductData
         /// The source lists allergen tags that could not be mapped.
         case unrecognizedAllergenInfo
+        /// The ingredient text is in a language without allergen word lists, so it can not rule out an allergen.
+        case unsupportedIngredientLanguage
         /// The ingredients were read from a photo, so words may have been misread or missed.
         case readFromPhoto
     }
@@ -34,7 +36,7 @@ nonisolated struct CompatibilityResult: Equatable, Sendable {
             switch reason {
             case let .contains(key), let .mayContain(key), let .unspecifiedType(key):
                 seen.insert(key).inserted ? key : nil
-            case .incompleteProductData, .unrecognizedAllergenInfo, .readFromPhoto:
+            case .incompleteProductData, .unrecognizedAllergenInfo, .unsupportedIngredientLanguage, .readFromPhoto:
                 nil
             }
         }

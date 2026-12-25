@@ -34,7 +34,8 @@ struct ReasonList: View {
     private func symbol(for reason: CompatibilityResult.Reason) -> String {
         switch reason {
         case .contains: "xmark.circle.fill"
-        case .mayContain, .unspecifiedType, .incompleteProductData, .unrecognizedAllergenInfo, .readFromPhoto:
+        case .mayContain, .unspecifiedType, .incompleteProductData, .unrecognizedAllergenInfo,
+             .unsupportedIngredientLanguage, .readFromPhoto:
             "exclamationmark.circle.fill"
         }
     }

@@ -6,6 +6,7 @@ import Foundation
 /// - `ok` is only returned when the product data is complete and nothing relevant was found.
 /// - Missing, incomplete or unmappable data results in `uncertain`, never `ok`. An allergen tag that is not
 ///   English, such as "fr:avoine", is read as free text; it is unmappable only when it names no known allergen.
+///   An ingredient text in a language without word lists is unreadable and can not rule out an allergen.
 /// - A confirmed allergen always results in `notOK`, even if other data is incomplete.
 nonisolated struct CompatibilityChecker: Sendable {
     func evaluate(_ product: Product, selectedKeys: Set<String>) -> CompatibilityResult {
@@ -91,6 +92,10 @@ nonisolated struct CompatibilityChecker: Sendable {
             && product.isIngredientsListComplete
         if !isComplete {
             reasons.append(.incompleteProductData)
+        }
+
+        if let text = product.ingredientsText, !IngredientLanguage.isReadable(text) {
+            reasons.append(.unsupportedIngredientLanguage)
         }
 
         let foreignNames = Self.foreignNames(in: (product.allergenTags ?? []) + product.traceTags)

@@ -5714,6 +5714,35 @@
         }
       }
     },
+    "The ingredients are in a language the app can't read": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The ingredients are in a language the app can't read"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Zutaten sind in einer Sprache, die die App nicht lesen kann"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les ingrédients sont dans une langue que l'app ne peut pas lire"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gli ingredienti sono in una lingua che l'app non può leggere"
+          }
+        }
+      }
+    },
     "The product data couldn't be read.": {
       "extractionState": "manual",
       "localizations": {

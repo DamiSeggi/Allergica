@@ -64,11 +64,11 @@ nonisolated struct CompatibilityChecker: Sendable {
 
         let isTagged = allergen.offTag.map(facts.allergenTags.contains) ?? false
         if isWholeSelected {
-            if isTagged || IngredientTerms.text(facts.ingredients, mentions: allergen) {
+            if isTagged || IngredientTerms.foldedText(facts.ingredients, mentions: allergen) {
                 return [.contains(allergenKey: allergen.key)]
             }
         } else {
-            let mentioned = selectedTypes.filter { IngredientTerms.text(facts.ingredients, mentions: $0) }
+            let mentioned = selectedTypes.filter { IngredientTerms.foldedText(facts.ingredients, mentions: $0) }
             if !mentioned.isEmpty {
                 return mentioned.map { .contains(allergenKey: $0.key) }
             }
@@ -78,7 +78,7 @@ nonisolated struct CompatibilityChecker: Sendable {
         }
         let hasTraceTag = allergen.offTag.map(facts.traceTags.contains) ?? false
         let tracedTypes = isWholeSelected ? [allergen] : selectedTypes
-        let hasTraceMention = tracedTypes.contains { IngredientTerms.text(facts.traceStatements, mentions: $0) }
+        let hasTraceMention = tracedTypes.contains { IngredientTerms.foldedText(facts.traceStatements, mentions: $0) }
         return hasTraceTag || hasTraceMention ? [.mayContain(allergenKey: allergen.key)] : []
     }
 

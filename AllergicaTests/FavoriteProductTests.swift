@@ -23,12 +23,6 @@ struct FavoriteProductTests {
         #expect(FavoriteProduct(product: product).id == product.barcode)
     }
 
-    @Test func statusFollowsTheCurrentAllergySelection() {
-        let favorite = FavoriteProduct(product: product)
-        #expect(favorite.currentStatus(selectedKeys: ["eggs"]) == .ok)
-        #expect(favorite.currentStatus(selectedKeys: ["milk"]) == .notOK)
-    }
-
     @Test func decodesARowOfTheFavoritesTable() throws {
         let json = """
         {

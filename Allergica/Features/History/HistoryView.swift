@@ -16,6 +16,7 @@ struct HistoryView: View {
     @Environment(NetworkMonitor.self) private var network
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var scanChecker = ScanChecker()
+    @State private var ratings = RatingCache()
     @State private var isChecking = false
     @State private var openRowID: UUID?
     @State private var reopenedOutcome: ScanOutcome?
@@ -116,7 +117,7 @@ struct HistoryView: View {
             } else if visibleFavorites.isEmpty {
                 ContentUnavailableView.search(text: query)
             } else {
-                FavoritesList(favorites: visibleFavorites) { favorite in
+                FavoritesList(favorites: visibleFavorites, ratings: ratings) { favorite in
                     open(barcode: favorite.barcode, saved: favorite.product)
                 }
                 .disabled(isChecking)
@@ -168,8 +169,12 @@ struct HistoryView: View {
     }
 
     private var visibleEntries: [HistoryEntry] {
-        sortOrder.sorted(history.entries) { $0.currentStatus(selectedKeys: allergies.selectedKeys) }
+        sortOrder.sorted(history.entries, status: status(of:))
             .filter { TextMatching.matches(query, in: [$0.productName, $0.brand]) }
+    }
+
+    private func status(of entry: HistoryEntry) -> CompatibilityStatus {
+        entry.currentStatus { ratings.status(of: $0, selectedKeys: allergies.selectedKeys) }
     }
 
     private var visibleFavorites: [FavoriteProduct] {
@@ -192,7 +197,7 @@ struct HistoryView: View {
                                 name: entry.productName,
                                 subtitle: subtitle(of: entry),
                                 imageURL: entry.imageURL,
-                                status: entry.currentStatus(selectedKeys: allergies.selectedKeys),
+                                status: status(of: entry),
                                 isFavorite: favorites.isFavorite(barcode: entry.barcode)
                             )
                         }

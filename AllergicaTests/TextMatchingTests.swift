@@ -48,4 +48,20 @@ struct TextMatchingTests {
         #expect(!TextMatching.contains(keyword: "zwiebel", in: "Röstzwiebeln"))
         #expect(!TextMatching.contains(keyword: "*zwiebel", in: "Karotten"))
     }
+
+    @Test func searchInFoldedTextFindsWhatTheOptionSearchFinds() {
+        let keywords = ["oat", "=egg", "*zwiebel", "maïs", "=ble", "cocoa butter", "æble", "straße", "okse", "=", "*"]
+        let texts = [
+            "Oats, goat", "egg, eggplant", "Röstzwiebeln", "MAIS", "maïs", "blé noir", "ble, bles", "Cocoa Butter",
+            "Æble", "aeble", "Strasse", "Straße", "oksekød", "kokosmelk", "", "x"
+        ]
+        for keyword in keywords {
+            for text in texts {
+                let folded = TextMatching.containsFolded(
+                    keyword: TextMatching.foldedKeyword(keyword), in: TextMatching.folded(text)
+                )
+                #expect(folded == TextMatching.contains(keyword: keyword, in: text), "\(keyword) in \(text)")
+            }
+        }
+    }
 }

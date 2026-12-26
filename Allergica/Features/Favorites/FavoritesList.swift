@@ -3,6 +3,7 @@ import SwiftUI
 /// The favorites as cards. A tap opens the product; swiping removes it from the favorites.
 struct FavoritesList: View {
     let favorites: [FavoriteProduct]
+    let ratings: RatingCache
     let onOpen: (FavoriteProduct) -> Void
 
     @Environment(FavoritesStore.self) private var store
@@ -31,7 +32,7 @@ struct FavoritesList: View {
                             name: favorite.productName,
                             subtitle: favorite.brand,
                             imageURL: favorite.imageURL,
-                            status: favorite.currentStatus(selectedKeys: allergies.selectedKeys),
+                            status: ratings.status(of: favorite.product, selectedKeys: allergies.selectedKeys),
                             isFavorite: false
                         )
                     }

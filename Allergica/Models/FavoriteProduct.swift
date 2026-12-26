@@ -54,9 +54,4 @@ extension FavoriteProduct {
             isIngredientsListComplete: isIngredientsListComplete
         )
     }
-
-    /// Rates the stored product data against the current allergy selection.
-    func currentStatus(selectedKeys: Set<String>) -> CompatibilityStatus {
-        CompatibilityChecker().evaluate(product, selectedKeys: selectedKeys).status
-    }
 }

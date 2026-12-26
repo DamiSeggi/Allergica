@@ -1,7 +1,7 @@
 import Foundation
 
 /// Product data from Open Food Facts that is relevant for the allergy check.
-nonisolated struct Product: Equatable, Sendable {
+nonisolated struct Product: Equatable, Hashable, Sendable {
     let barcode: String
     let name: String?
     let brand: String?

@@ -19,12 +19,33 @@ nonisolated enum IngredientTerms {
         (excluded[allergen.key] ?? []) + allergen.excludedPhrases
     }
 
+    private typealias FoldedTerms = (keywords: [String], excludedPhrases: [String])
+
+    /// The folded terms and excluded phrases of every allergen and sub-type by key. They are folded once, because a
+    /// check searches for them in the text of every selected allergen.
+    private static let foldedTermsByKey: [String: FoldedTerms] = Dictionary(
+        uniqueKeysWithValues: AllergenCatalog.all.flatMap { [$0] + $0.children }.map { ($0.key, foldedTerms(for: $0)) }
+    )
+
+    private static func foldedTerms(for allergen: Allergen) -> FoldedTerms {
+        (
+            keywords(for: allergen).map(TextMatching.foldedKeyword),
+            excludedPhrases(for: allergen).map(TextMatching.folded)
+        )
+    }
+
     /// True when the ingredient text names the allergen or one of its sub-types, apart from the excluded phrases.
     static func text(_ text: String, mentions allergen: Allergen) -> Bool {
-        let relevantText = excludedPhrases(for: allergen).reduce(text) { remaining, phrase in
-            remaining.replacingOccurrences(of: phrase, with: " ", options: [.caseInsensitive, .diacriticInsensitive])
+        foldedText(TextMatching.folded(text), mentions: allergen)
+    }
+
+    /// `text(_:mentions:)` for a text that is already folded, such as the parts of `split(_:)`.
+    static func foldedText(_ text: String, mentions allergen: Allergen) -> Bool {
+        let terms = foldedTermsByKey[allergen.key] ?? foldedTerms(for: allergen)
+        let relevantText = terms.excludedPhrases.reduce(text) { remaining, phrase in
+            remaining.replacingOccurrences(of: phrase, with: " ")
         }
-        return keywords(for: allergen).contains { TextMatching.contains(keyword: $0, in: relevantText) }
+        return terms.keywords.contains { TextMatching.containsFolded(keyword: $0, in: relevantText) }
     }
 
     /// Buckwheat contains no gluten, but its names contain the words for wheat: "grano saraceno", "Buchweizen" and

@@ -57,8 +57,13 @@ extension HistoryEntry {
     /// Rates the stored product data against the current allergy selection.
     /// Entries without product data keep a stored warning, but never a stored "OK".
     func currentStatus(selectedKeys: Set<String>) -> CompatibilityStatus {
+        currentStatus { CompatibilityChecker().evaluate($0, selectedKeys: selectedKeys).status }
+    }
+
+    /// Same, with the given way to rate the stored product data, e.g. one that remembers earlier ratings.
+    func currentStatus(rating: (Product) -> CompatibilityStatus) -> CompatibilityStatus {
         if let product = productSnapshot {
-            return CompatibilityChecker().evaluate(product, selectedKeys: selectedKeys).status
+            return rating(product)
         }
         return status == .ok ? .uncertain : status
     }

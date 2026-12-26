@@ -2,11 +2,30 @@ import Foundation
 import NaturalLanguage
 
 /// Decides whether the allergen word lists can read an ingredient text. The word lists cover English, German,
-/// French, Italian and Spanish; in any other language an allergen can be named without the text search noticing,
-/// so such a text can not confirm that an allergen is absent.
+/// French, Italian, Spanish, Dutch, Portuguese, Romanian, Polish, Danish, Norwegian, Swedish, Czech and Turkish; in any
+/// other language an allergen can be named without the text search noticing, so such a text can not confirm that an
+/// allergen is absent.
 nonisolated enum IngredientLanguage {
     /// Languages with word lists.
-    private static let supported: Set<NLLanguage> = [.english, .german, .french, .italian, .spanish]
+    private static let supported: Set<NLLanguage> = [
+        .english,
+        .german,
+        .french,
+        .italian,
+        .spanish,
+        .dutch,
+        .portuguese,
+        .romanian,
+        .polish,
+        .danish,
+        .norwegian,
+        // The recognizer reports Norwegian as Bokmål ("nb") or Nynorsk ("nn").
+        NLLanguage(rawValue: "nb"),
+        NLLanguage(rawValue: "nn"),
+        .swedish,
+        .czech,
+        .turkish
+    ]
 
     /// A text with fewer letters is too short to tell its language.
     private static let minimumLetters = 25

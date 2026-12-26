@@ -21,7 +21,28 @@ nonisolated extension AllergenCatalog {
                     "pisell",
                     "guisante",
                     "arveja",
-                    "chícharo"
+                    "chícharo",
+                    "=erwt",
+                    "=erwten",
+                    "erwteneiwit",
+                    "erwtenmeel",
+                    "erwtenvezel",
+                    "erwtenzetmeel",
+                    "erwtenproteine",
+                    "doperwt",
+                    "ervilha",
+                    "mazăre",
+                    "groch",
+                    "ærter",
+                    "ärtor",
+                    "ärter",
+                    "bezelye",
+                    "hrášek",
+                    "hrach",
+                    "ärtprotein",
+                    "ärtfiber",
+                    "ärtmjöl",
+                    "ärtstärkelse"
                 ],
                 excludedPhrases: ["pois chiche"]
             ),
@@ -40,14 +61,38 @@ nonisolated extension AllergenCatalog {
                     "hummus",
                     "houmous",
                     "hommos",
-                    "falafel"
+                    "falafel",
+                    "kikkererwt",
+                    "grao-de-bico",
+                    "grao de bico",
+                    "homus",
+                    "năut",
+                    "ciecierzyc",
+                    "kikærter",
+                    "kikärter",
+                    "kikärtor",
+                    "nohut",
+                    "cizrn",
+                    "kikert"
                 ]
             ),
             Allergen(
                 key: "lentils", name: String(localized: "Lentils"),
                 icon: "food-beans",
                 aliases: ["Lentils", "Linsen", "Lentilles", "Lenticchie", "lentille", "lenticchia"],
-                keywords: ["lentil", "linse", "lenticchi", "lenteja"],
+                keywords: [
+                    "lentil",
+                    "linse",
+                    "lenticchi",
+                    "lenteja",
+                    "linze",
+                    "linte",
+                    "soczewic",
+                    "mercimek",
+                    "čočka",
+                    "čočky",
+                    "čočkov"
+                ],
                 excludedPhrases: ["linseed"]
             ),
             Allergen(
@@ -69,7 +114,21 @@ nonisolated extension AllergenCatalog {
                     "=fava",
                     "=fave",
                     "=haba",
-                    "=habas"
+                    "=habas",
+                    "=boon",
+                    "=bonen",
+                    "tuinboon",
+                    "tuinbonen",
+                    "kidneyboon",
+                    "kidneybonen",
+                    "kapucijner",
+                    "feij",
+                    "=favas",
+                    "fasol",
+                    "bønner",
+                    "bönor",
+                    "fasulye",
+                    "fazol"
                 ],
                 excludedPhrases: [
                     "coffee bean",
@@ -92,7 +151,15 @@ nonisolated extension AllergenCatalog {
                     "feve tonka",
                     "fave di cacao",
                     "fava tonka",
-                    "habas de cacao"
+                    "habas de cacao",
+                    "koffieboon",
+                    "koffiebonen",
+                    "cacaobonen",
+                    "cacaoboon",
+                    "vanillebonen",
+                    "vanilleboon",
+                    "feijao-de-soja",
+                    "feijao de soja"
                 ]
             )
         ]

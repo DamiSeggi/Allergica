@@ -42,7 +42,7 @@ struct OpenFoodFactsServiceTests {
     @Test func aTranslationReplacesAnUnreadablePrintedText() async throws {
         let json = """
         {"status": 1, "product": {"code": "3017620422003",
-         "ingredients_text": "Suiker, cacaomassa, hazelnoten 12%, palmolie, cacaoboter, volle melk, zout",
+         "ingredients_text": "Cukor, kakaómassza, mogyoró 12%, pálmaolaj, kakaóvaj, tejpor, só",
          "ingredients_text_en": "Sugar, cocoa mass, hazelnuts 12%, palm oil, cocoa butter, whole milk, salt"}}
         """
         let result = try await product(json: json)
@@ -62,10 +62,12 @@ struct OpenFoodFactsServiceTests {
     @Test func aBlankTranslationIsIgnored() async throws {
         let json = """
         {"status": 1, "product": {"code": "3017620422003",
-         "ingredients_text": "Suiker, cacaomassa, hazelnoten 12%, palmolie, cacaoboter, volle melk, zout",
+         "ingredients_text": "Cukor, kakaómassza, mogyoró 12%, pálmaolaj, kakaóvaj, tejpor, só",
          "ingredients_text_en": "   "}}
         """
         let result = try await product(json: json)
-        #expect(result?.ingredientsText == "Suiker, cacaomassa, hazelnoten 12%, palmolie, cacaoboter, volle melk, zout")
+        #expect(result?
+            .ingredientsText ==
+            "Cukor, kakaómassza, mogyoró 12%, pálmaolaj, kakaóvaj, tejpor, só")
     }
 }

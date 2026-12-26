@@ -11,7 +11,28 @@ nonisolated extension AllergenCatalog {
                 key: "apple", name: String(localized: "Apple"),
                 icon: "food-red-apple",
                 aliases: ["Apple", "Apfel", "Pomme", "Mela", "äpfel", "apples"],
-                keywords: ["apple", "apfel", "=pomme", "=pommes", "=mela", "=mele", "manzana"],
+                keywords: [
+                    "apple",
+                    "apfel",
+                    "=pomme",
+                    "=pommes",
+                    "=mela",
+                    "=mele",
+                    "manzana",
+                    "appel",
+                    "=maca",
+                    "=macas",
+                    "suc de mere",
+                    "piure de mere",
+                    "pulpă de mere",
+                    "concentrat de mere",
+                    "jabłk",
+                    "jablk",
+                    "jablečn",
+                    "æble",
+                    "eple",
+                    "elma"
+                ],
                 offTag: "en:apple",
                 excludedPhrases: [
                     "pomme de terre",
@@ -23,14 +44,35 @@ nonisolated extension AllergenCatalog {
                     "pommes noisette",
                     "pommes croquette",
                     "apfelsine",
-                    "apfelsaure"
+                    "apfelsaure",
+                    "appelsien",
+                    "appelsin",
+                    "appelkoos"
                 ]
             ),
             Allergen(
                 key: "pear", name: String(localized: "Pear"),
                 icon: "food-pear",
                 aliases: ["Pear", "Birne", "Poire", "Pera", "birnen"],
-                keywords: ["=pear", "=pears", "birne", "poire", "=pera", "=pere"],
+                keywords: [
+                    "=pear",
+                    "=pears",
+                    "birne",
+                    "poire",
+                    "=pera",
+                    "=pere",
+                    "=peer",
+                    "=peren",
+                    "perensap",
+                    "perenpuree",
+                    "=peras",
+                    "gruszk",
+                    "pære",
+                    "päron",
+                    "armut",
+                    "hrušk",
+                    "hrušn"
+                ],
                 excludedPhrases: ["poireau"]
             ),
             Allergen(
@@ -50,7 +92,15 @@ nonisolated extension AllergenCatalog {
                     "nettarina",
                     "melocot",
                     "nectarina",
-                    "durazno"
+                    "durazno",
+                    "perzik",
+                    "pessego",
+                    "piersic",
+                    "brzoskwin",
+                    "fersken",
+                    "persik",
+                    "şeftali",
+                    "broskv"
                 ],
                 offTag: "en:peach",
                 excludedPhrases: [
@@ -65,7 +115,27 @@ nonisolated extension AllergenCatalog {
                 key: "cherry", name: String(localized: "Cherry"),
                 icon: "food-cherries",
                 aliases: ["Cherry", "Kirsche", "Cerise", "Ciliegia", "kirschen"],
-                keywords: ["cherry", "cherries", "*kirsch", "cerise", "griotte", "ciliegi", "amaren", "cereza"],
+                keywords: [
+                    "cherry",
+                    "cherries",
+                    "*kirsch",
+                    "cerise",
+                    "griotte",
+                    "ciliegi",
+                    "amaren",
+                    "cereza",
+                    "=kers",
+                    "kersen",
+                    "cereja",
+                    "cireș",
+                    "wiśni",
+                    "czereśni",
+                    "kirsebær",
+                    "körsbär",
+                    "kiraz",
+                    "třešn",
+                    "višn"
+                ],
                 excludedPhrases: [
                     "cherry tomato",
                     "cherry tomatoes",
@@ -84,7 +154,22 @@ nonisolated extension AllergenCatalog {
                 key: "strawberry", name: String(localized: "Strawberry"),
                 icon: "food-strawberry",
                 aliases: ["Strawberry", "Erdbeere", "Fraise", "Fragola", "erdbeeren"],
-                keywords: ["strawberr", "erdbeer", "fraise", "fragol", "=fresa", "=fresas"]
+                keywords: [
+                    "strawberr",
+                    "erdbeer",
+                    "fraise",
+                    "fragol",
+                    "=fresa",
+                    "=fresas",
+                    "aardbei",
+                    "morango",
+                    "căpșun",
+                    "truskaw",
+                    "jordbær",
+                    "jordgubb",
+                    "çilek",
+                    "jahod"
+                ]
             ),
             Allergen(
                 key: "kiwi", name: String(localized: "Kiwi"),
@@ -97,7 +182,7 @@ nonisolated extension AllergenCatalog {
                 key: "banana", name: String(localized: "Banana"),
                 icon: "food-banana",
                 aliases: ["Banana", "Banane"],
-                keywords: ["banana", "banane", "platano", "banano", "plantain"],
+                keywords: ["platano", "plantain", "banaan", "banan"],
                 offTag: "en:banana"
             ),
             Allergen(
@@ -140,7 +225,32 @@ nonisolated extension AllergenCatalog {
                     "pomelo",
                     "=citricos",
                     "=lime",
-                    "=limes"
+                    "=limes",
+                    "citroen",
+                    "limoen",
+                    "sinaasappel",
+                    "appelsien",
+                    "mandarijn",
+                    "bergamot",
+                    "yuzu",
+                    "limao",
+                    "limoes",
+                    "laranja",
+                    "tangerina",
+                    "toranja",
+                    "=lima",
+                    "=limas",
+                    "citrinos",
+                    "lămâi",
+                    "portocal",
+                    "cytryn",
+                    "pomarańcz",
+                    "appelsin",
+                    "apelsin",
+                    "portakal",
+                    "mandalina",
+                    "greyfurt",
+                    "pomeranč"
                 ],
                 offTag: "en:orange",
                 excludedPhrases: [
@@ -160,7 +270,19 @@ nonisolated extension AllergenCatalog {
                     "quicklime",
                     "lime water",
                     "limewater",
-                    "treated with lime"
+                    "treated with lime",
+                    "citroenzuur",
+                    "citroenzure",
+                    "kwas cytrynowy",
+                    "kwasek cytrynowy",
+                    "cytrynian",
+                    "citronsyre",
+                    "sitronsyre",
+                    "citronsyra",
+                    "kyselina citronová",
+                    "kyseliny citronové",
+                    "citronan",
+                    "acid citric"
                 ]
             ),
             Allergen(
@@ -177,20 +299,32 @@ nonisolated extension AllergenCatalog {
                     "cocomero",
                     "sandia",
                     "honeydew",
-                    "cantaloupe"
+                    "cantaloupe",
+                    "*meloen",
+                    "melao",
+                    "meloes",
+                    "melancia",
+                    "pepene",
+                    "arbuz",
+                    "meloun",
+                    "kavun",
+                    "karpuz",
+                    "vattenmelon",
+                    "vandmelon",
+                    "vannmelon"
                 ]
             ),
             Allergen(
                 key: "avocado", name: String(localized: "Avocado"),
                 icon: "food-avocado",
                 aliases: ["Avocado", "Avocat"],
-                keywords: ["avocado", "avocat", "aguacate", "palta"]
+                keywords: ["avocado", "avocat", "aguacate", "palta", "abacate", "awokado", "avokád"]
             ),
             Allergen(
                 key: "mango", name: String(localized: "Mango"),
                 icon: "food-mango",
                 aliases: ["Mango", "Mangue"],
-                keywords: ["mango", "mangue"],
+                keywords: ["mango", "mangue", "=manga"],
                 excludedPhrases: ["mangold", "mangostan", "mangosteen"]
             ),
             Allergen(

@@ -19,7 +19,7 @@ nonisolated extension IngredientTerms {
         var traces = ""
         var rest = Substring(text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil))
 
-        while let marker = traceMarkers.compactMap({ rest.range(of: $0) }).min(by: { $0.lowerBound < $1.lowerBound }) {
+        while let marker = firstMarker(in: rest) {
             let statement = rest[marker.lowerBound...]
             let end = statementEnd(in: statement)
             ingredients += rest[..<marker.lowerBound] + " "
@@ -27,6 +27,20 @@ nonisolated extension IngredientTerms {
             rest = statement[end...]
         }
         return SplitText(ingredients: ingredients + rest, traces: traces)
+    }
+
+    /// The earliest trace marker that starts a word, so "kan " does not match inside "Balkan ".
+    private static func firstMarker(in text: Substring) -> Range<Substring.Index>? {
+        traceMarkers.compactMap { marker -> Range<Substring.Index>? in
+            var from = text.startIndex
+            while let range = text.range(of: marker, range: from ..< text.endIndex) {
+                if range.lowerBound == text.startIndex || !text[text.index(before: range.lowerBound)].isLetter {
+                    return range
+                }
+                from = text.index(after: range.lowerBound)
+            }
+            return nil
+        }.min { $0.lowerBound < $1.lowerBound }
     }
 
     /// The index where the statement at the start of the text ends: at the end of its sentence, at a line break,
@@ -40,7 +54,7 @@ nonisolated extension IngredientTerms {
             sentence.firstIndex(of: "\n").map { sentence.index(after: $0) },
             headings.compactMap { sentence.range(of: $0)?.lowerBound }.min()
         ]
-        if statement.hasPrefix("kann ") {
+        if statement.hasPrefix("kann ") || statement.hasPrefix("kan ") {
             limits.append(closingVerbEnd(in: sentence).map { endOfDenial(in: sentence, startingAt: $0) })
         }
         for limit in limits.compactMap(\.self) where limit < end {
@@ -62,7 +76,7 @@ nonisolated extension IngredientTerms {
     /// The end of a denial that directly follows the given index, as in "… enthalten, aber keine Erdnüsse", else
     /// the given index.
     private static func endOfDenial(in text: Substring, startingAt index: Substring.Index) -> Substring.Index {
-        let pattern = "^\\s*,?\\s*(aber|jedoch|but|mais|ma|pero)?\\s*" + negatedPart
+        let pattern = "^\\s*,?\\s*(aber|jedoch|but|mais|ma|pero|maar|mas)?\\s*" + negatedPart
         return text[index...].range(of: pattern, options: .regularExpression)?.upperBound ?? index
     }
 
@@ -86,24 +100,34 @@ nonisolated extension IngredientTerms {
         return text.endIndex
     }
 
-    /// Negation words in English, German, French, Italian and Spanish up to the end of the denial.
+    /// Negation words in the supported languages up to the end of the denial.
     private static let negatedPart =
-        "\\b(keine[nrms]?|kein|ohne|nicht|no|not|without|sans|pas d[e'’]|senza|non|sin)\\b[^,;.)\\n]*"
+        "\\b(keine[nrms]?|kein|ohne|nicht|no|not|without|sans|pas d[e'’]|senza|non|sin|geen|zonder|niet|sem|nao|"
+            + "livre de|isento de|fara|bez|nie|uden|uten|utan|ikke|inte|ingen)\\b[^,;.)\\n]*"
 
     /// Headings that start the ingredient list after a statement, followed by a colon.
-    private static let headings = ["zutaten:", "ingredients:", "ingredienti:", "ingredientes:", "composition:"]
+    private static let headings = [
+        "zutaten:", "ingredients:", "ingredienti:", "ingredientes:", "composition:", "ingredienten:", "samenstelling:",
+        "composicao:", "ingrediente:", "skladniki:", "ingredienser:", "innehall:", "icindekiler:", "slozeni:",
+        "ingredience:"
+    ]
 
-    /// Verbs that close a German statement such as "kann Spuren von Milch enthalten".
-    private static let closingVerbs = ["enthalten", "erhalten"]
+    /// Verbs that close a German or Dutch statement such as "kann Spuren von Milch enthalten".
+    private static let closingVerbs = ["enthalten", "erhalten", "bevatten"]
 
-    /// Phrases that start a statement about traces or shared production in English, German, French, Italian and
-    /// Spanish, without diacritics and in lowercase.
+    /// Phrases that start a statement about traces or shared production in the supported languages, without
+    /// diacritics and in lowercase.
     private static let traceMarkers = [
         "may contain", "may also contain", "might contain", "can contain", "could contain",
         "traces of", "trace of", "facility that", "facility which",
         "kann ", "spuren von", "enthalt spuren",
         "peut contenir", "peuvent contenir", "traces d", "atelier qui",
         "puo contenere", "potrebbe contenere", "tracce d", "stabilimento che",
-        "puede contener", "trazas de"
+        "puede contener", "trazas de",
+        "kan ", "bevat mogelijk", "bevat sporen", "sporen van", "bedrijf dat", "fabriek die",
+        "pode conter", "podem conter", "vestigios de", "tracos de", "instalacao que", "instalacoes que",
+        "estabelecimento que", "fabrica que",
+        "poate contine", "urme de", "moze zawierac", "slady", "sladowe ilosci", "spor af", "spor av", "spar av",
+        "eser miktarda", "iz miktarda", "muze obsahovat", "stopy "
     ]
 }

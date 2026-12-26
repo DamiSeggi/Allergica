@@ -25,7 +25,19 @@ nonisolated extension AllergenCatalog {
                 key: "tomato", name: String(localized: "Tomato"),
                 icon: "food-tomato",
                 aliases: ["Tomato", "Tomate", "Pomodoro", "tomaten", "ketchup"],
-                keywords: ["tomato", "tomate", "pomodor", "ketchup", "passata"]
+                keywords: [
+                    "pomodor",
+                    "ketchup",
+                    "passata",
+                    "*tomaat",
+                    "*tomaten",
+                    "roșii",
+                    "roșie",
+                    "pomidor",
+                    "tomat",
+                    "domates",
+                    "rajč"
+                ]
             ),
             Allergen(
                 key: "carrot", name: String(localized: "Carrot"),
@@ -42,7 +54,19 @@ nonisolated extension AllergenCatalog {
                     "carotte",
                     "=carota",
                     "=carote",
-                    "zanahoria"
+                    "zanahoria",
+                    "wortel",
+                    "=peen",
+                    "winterpeen",
+                    "cenoura",
+                    "morcov",
+                    "marchew",
+                    "gulerod",
+                    "gulrot",
+                    "morot",
+                    "havuç",
+                    "mrkev",
+                    "mrkv"
                 ],
                 excludedPhrases: ["mohrenkopf", "mohrenköpfe"]
             ),
@@ -67,14 +91,61 @@ nonisolated extension AllergenCatalog {
                     "härdapfel",
                     "pomme de terre",
                     "pommes de terre",
-                    "patat"
+                    "patat",
+                    "aardappel",
+                    "=friet",
+                    "frieten",
+                    "batata",
+                    "cartof",
+                    "ziemniak",
+                    "potatis",
+                    "potet",
+                    "brambor",
+                    "kartofler"
+                ],
+                excludedPhrases: [
+                    "zoete aardappel",
+                    "batata doce",
+                    "batata-doce",
+                    "cartofi dulci",
+                    "cartof dulce",
+                    "słodkie ziemniaki",
+                    "słodki ziemniak",
+                    "tatlı patates",
+                    "sladké brambory",
+                    "sladký brambor",
+                    "søde kartofler",
+                    "sød kartoffel",
+                    "söt potatis",
+                    "søt potet"
                 ]
             ),
             Allergen(
                 key: "garlic", name: String(localized: "Garlic"),
                 icon: "food-garlic",
                 aliases: ["Garlic", "Knoblauch", "Ail", "Aglio"],
-                keywords: ["garlic", "knoblauch", "knobli", "=ail", "=aglio", "=agli", "=ajo", "=ajos"]
+                keywords: [
+                    "garlic",
+                    "knoblauch",
+                    "knobli",
+                    "=ail",
+                    "=aglio",
+                    "=agli",
+                    "=ajo",
+                    "=ajos",
+                    "knoflook",
+                    "=alho",
+                    "=alhos",
+                    "usturoi",
+                    "czosn",
+                    "hvidløg",
+                    "hvitløk",
+                    "vitlök",
+                    "sarımsak",
+                    "sarimsak",
+                    "česnek"
+                ],
+                excludedPhrases: ["alho-porro", "alho porro", "alho frances"]
             ),
             Allergen(
                 key: "onion", name: String(localized: "Onion"),
@@ -92,7 +163,28 @@ nonisolated extension AllergenCatalog {
                     "schalotte",
                     "échalote",
                     "scalogn",
-                    "chalote"
+                    "chalote",
+                    "=ui",
+                    "uien",
+                    "sjalot",
+                    "=bosui",
+                    "=lenteui",
+                    "lente ui",
+                    "cebola",
+                    "chalota",
+                    "uipoeder",
+                    "uivlokken",
+                    "uiring",
+                    "ceap",
+                    "cebul",
+                    "=løg",
+                    "løgpulver",
+                    "=løk",
+                    "løkpulver",
+                    "=lök",
+                    "lökpulver",
+                    "soğan",
+                    "cibul"
                 ]
             ),
             Allergen(
@@ -100,13 +192,42 @@ nonisolated extension AllergenCatalog {
                 detail: String(localized: "Including paprika"),
                 icon: "food-bell-pepper",
                 aliases: ["Bell pepper", "Paprika", "Poivron", "Peperone", "peperoni"],
-                keywords: ["paprika", "bell pepper", "peperoni", "poivron", "peperone", "pimiento", "pimentón"]
+                keywords: [
+                    "paprika",
+                    "bell pepper",
+                    "peperoni",
+                    "poivron",
+                    "peperone",
+                    "pimiento",
+                    "pimento",
+                    "pimentao",
+                    "paprica",
+                    "ardei",
+                    "papryk",
+                    "kırmızı biber",
+                    "kirmizi biber",
+                    "dolmalık",
+                    "dolmalik"
+                ],
+                excludedPhrases: ["ardei iute", "ardei chili", "papryczka chili", "papryczki chili", "papryka chili"]
             ),
             Allergen(
                 key: "coriander", name: String(localized: "Coriander"),
                 icon: "food-herb",
                 aliases: ["Coriander", "Koriander", "Coriandre", "Coriandolo", "cilantro"],
-                keywords: ["coriander", "koriander", "coriandre", "coriandolo", "cilantro", "culantro"]
+                keywords: [
+                    "coriander",
+                    "koriander",
+                    "coriandre",
+                    "coriandolo",
+                    "cilantro",
+                    "culantro",
+                    "coentro",
+                    "coriandru",
+                    "kolendr",
+                    "koriandr",
+                    "kişniş"
+                ]
             )
         ]
     )

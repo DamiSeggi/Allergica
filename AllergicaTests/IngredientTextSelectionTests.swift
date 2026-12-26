@@ -3,7 +3,7 @@ import Foundation
 import Testing
 
 struct IngredientTextSelectionTests {
-    private let dutch = "Suiker, cacaomassa, hazelnoten 12%, palmolie, cacaoboter, magere cacaopoeder, volle melk, zout"
+    private let hungarian = "Cukor, kakaómassza, mogyoró 12%, pálmaolaj, kakaóvaj, sovány tejpor, só, emulgeálószer"
     private let english = "Sugar, cocoa mass, hazelnuts 12%, palm oil, cocoa butter, skimmed cocoa powder, whole milk, salt"
     private let german = "Zucker, Kakaomasse, Haselnüsse (12 %), Palmöl, Kakaobutter, Magerkakaopulver, Vollmilch, Salz"
 
@@ -15,34 +15,34 @@ struct IngredientTextSelectionTests {
     }
 
     @Test func aReadableTranslationReplacesAnUnreadablePrintedText() {
-        #expect(IngredientTextSelection.choose(printed: dutch, translations: [english]) == english)
+        #expect(IngredientTextSelection.choose(printed: hungarian, translations: [english]) == english)
     }
 
     @Test func theFirstSuitableTranslationInTheGivenOrderIsChosen() {
-        #expect(IngredientTextSelection.choose(printed: dutch, translations: [nil, german, english]) == german)
+        #expect(IngredientTextSelection.choose(printed: hungarian, translations: [nil, german, english]) == german)
     }
 
     @Test func aTranslationThatIsACopyOfThePrintedTextIsSkipped() {
-        #expect(IngredientTextSelection.choose(printed: dutch, translations: [dutch, german]) == german)
+        #expect(IngredientTextSelection.choose(printed: hungarian, translations: [hungarian, german]) == german)
     }
 
     @Test func aTranslationInAnotherUnreadableLanguageIsSkipped() {
-        let swedish = "Socker, kakaomassa, hasselnötter 12%, palmolja, kakaosmör, skummat kakaopulver, mjölk, salt"
-        #expect(IngredientTextSelection.choose(printed: dutch, translations: [swedish, english]) == english)
+        let finnish = "Sokeri, kaakaomassa, hasselpähkinä 12%, palmuöljy, kaakaovoi, rasvaton maitojauhe, suola, hapatin"
+        #expect(IngredientTextSelection.choose(printed: hungarian, translations: [finnish, english]) == english)
     }
 
     @Test func aTooShortTranslationDoesNotReplaceThePrintedText() {
-        #expect(IngredientTextSelection.choose(printed: dutch, translations: ["Sugar, cocoa mass"]) == dutch)
+        #expect(IngredientTextSelection.choose(printed: hungarian, translations: ["Sugar, cocoa mass"]) == hungarian)
     }
 
     @Test func aTranslationWithEnoughIngredientsIsAccepted() {
         let almostComplete = "Sugar, cocoa mass, hazelnuts 12%, palm oil, cocoa butter, cocoa powder, whole milk"
-        #expect(IngredientTextSelection.choose(printed: dutch, translations: [almostComplete]) == almostComplete)
+        #expect(IngredientTextSelection.choose(printed: hungarian, translations: [almostComplete]) == almostComplete)
     }
 
     @Test func thePrintedTextIsKeptWithoutAnyTranslation() {
-        #expect(IngredientTextSelection.choose(printed: dutch, translations: [nil, nil]) == dutch)
-        #expect(IngredientTextSelection.choose(printed: dutch, translations: []) == dutch)
+        #expect(IngredientTextSelection.choose(printed: hungarian, translations: [nil, nil]) == hungarian)
+        #expect(IngredientTextSelection.choose(printed: hungarian, translations: []) == hungarian)
     }
 
     @Test func aMissingPrintedTextStaysMissing() {
@@ -59,11 +59,11 @@ struct IngredientTextSelectionTests {
                 allergenTags: [], traceTags: [], isIngredientsListComplete: true
             )
         }
-        let printed = checker.evaluate(product(dutch), selectedKeys: ["milk"])
+        let printed = checker.evaluate(product(hungarian), selectedKeys: ["milk"])
         #expect(printed.status == .uncertain)
         #expect(printed.reasons.contains(.unsupportedIngredientLanguage))
 
-        let chosen = IngredientTextSelection.choose(printed: dutch, translations: [english]) ?? dutch
+        let chosen = IngredientTextSelection.choose(printed: hungarian, translations: [english]) ?? hungarian
         let translated = checker.evaluate(product(chosen), selectedKeys: ["milk"])
         #expect(translated.status == .notOK)
         #expect(translated.reasons == [.contains(allergenKey: "milk")])

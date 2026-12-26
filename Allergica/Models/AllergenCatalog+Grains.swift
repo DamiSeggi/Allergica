@@ -39,7 +39,17 @@ nonisolated extension AllergenCatalog {
                     "soba",
                     "pizokel",
                     "pizzoccheri",
-                    "kasha"
+                    "kasha",
+                    "boekweit",
+                    "trigo-sarraceno",
+                    "hrișc",
+                    "gryk",
+                    "gryczan",
+                    "boghvede",
+                    "bovete",
+                    "bokhvete",
+                    "karabuğday",
+                    "pohank"
                 ]
             ),
             Allergen(
@@ -47,7 +57,24 @@ nonisolated extension AllergenCatalog {
                 detail: String(localized: "Including corn starch"),
                 icon: "food-ear-of-corn",
                 aliases: ["Corn", "Mais", "Maïs", "maize", "polenta"],
-                keywords: ["corn", "sweetcorn", "maize", "*mais", "polenta", "granturco", "maiz", "popcorn"],
+                keywords: [
+                    "corn",
+                    "sweetcorn",
+                    "maize",
+                    "*mais",
+                    "polenta",
+                    "granturco",
+                    "maiz",
+                    "popcorn",
+                    "milho",
+                    "pipoca",
+                    "porumb",
+                    "kukurydz",
+                    "majs",
+                    "mısır",
+                    "misir",
+                    "kukuřic"
+                ],
                 excludedPhrases: ["corned beef", "cornichon", "corn salad", "cornish", "cornwall", "maison"]
             ),
             Allergen(
@@ -59,14 +86,22 @@ nonisolated extension AllergenCatalog {
                     "reis",
                     "*kornreis",
                     "naturreis",
-                    "basmatireis",
                     "jasminreis",
                     "risottoreis",
                     "riz",
                     "riso",
-                    "arroz"
+                    "arroz",
+                    "rijst",
+                    "basmati",
+                    "orez",
+                    "ryż",
+                    "=ris",
+                    "rismel",
+                    "rismjöl",
+                    "risnudler",
+                    "pirinç"
                 ],
-                excludedPhrases: ["reisen", "reise", "reisig"]
+                excludedPhrases: ["reisen", "reise", "reisig", "ris de veau", "ris d'agneau"]
             ),
             Allergen(
                 key: "sunflower_seeds", name: String(localized: "Sunflower seeds"),
@@ -81,13 +116,40 @@ nonisolated extension AllergenCatalog {
                     "tournesol",
                     "girasole"
                 ],
-                keywords: ["sunflower", "sonnenblume", "tournesol", "girasol"]
+                keywords: [
+                    "sunflower",
+                    "sonnenblume",
+                    "tournesol",
+                    "girasol",
+                    "zonnebloem",
+                    "girassol",
+                    "floarea soarelui",
+                    "floarea-soarelui",
+                    "słonecznik",
+                    "solsikke",
+                    "solros",
+                    "ayçiçek",
+                    "slunečnic"
+                ]
             ),
             Allergen(
                 key: "poppy_seeds", name: String(localized: "Poppy seeds"),
                 icon: "food-hibiscus",
                 aliases: ["Poppy seeds", "Mohn", "Pavot", "Papavero", "mohnsamen"],
-                keywords: ["poppy", "mohn", "pavot", "papaver", "amapola"]
+                keywords: [
+                    "poppy",
+                    "mohn",
+                    "pavot",
+                    "papaver",
+                    "amapola",
+                    "maanzaad",
+                    "papoila",
+                    "=mac",
+                    "=mak",
+                    "valmuefrø",
+                    "vallmofrö",
+                    "haşhaş"
+                ]
             ),
             Allergen(
                 key: "flaxseed", name: String(localized: "Flaxseed"),
@@ -116,7 +178,19 @@ nonisolated extension AllergenCatalog {
                     "linaza",
                     "semillas de lino",
                     "=lin",
-                    "=lino"
+                    "=lino",
+                    "lijnzaad",
+                    "vlaszaad",
+                    "linhaca",
+                    "=linho",
+                    "semințe de in",
+                    "siemię lniane",
+                    "nasiona lnu",
+                    "hørfrø",
+                    "linfrø",
+                    "keten tohumu",
+                    "lněn",
+                    "linfrö"
                 ]
             ),
             Allergen(
@@ -131,14 +205,37 @@ nonisolated extension AllergenCatalog {
                     "=cocco",
                     "noce di cocco",
                     "noci di cocco",
-                    "nuez de coco"
+                    "nuez de coco",
+                    "cocos",
+                    "hindistan cevizi"
                 ]
             ),
             Allergen(
                 key: "pine_nuts", name: String(localized: "Pine nuts"),
                 icon: "food-evergreen-tree",
                 aliases: ["Pine nuts", "Pinienkerne", "Pignons de pin", "Pinoli", "pignon"],
-                keywords: ["pine nut", "pine kernel", "pinienkern", "pignon", "pignoli", "pinoli", "piñón", "piñones"]
+                keywords: [
+                    "pine nut",
+                    "pine kernel",
+                    "pinienkern",
+                    "pignon",
+                    "pignoli",
+                    "pinoli",
+                    "piñón",
+                    "piñones",
+                    "pijnboom",
+                    "pinhao",
+                    "pinhoes",
+                    "nuci de pin",
+                    "semințe de pin",
+                    "orzeszki piniowe",
+                    "pinjekerner",
+                    "pinjenötter",
+                    "pinjenøtter",
+                    "çam fıstığı",
+                    "cam fistigi",
+                    "píniov"
+                ]
             ),
             Allergen(
                 key: "chestnut", name: String(localized: "Chestnut"),
@@ -146,16 +243,29 @@ nonisolated extension AllergenCatalog {
                 aliases: ["Chestnut", "Esskastanie", "Châtaigne", "Castagna", "kastanie", "marron", "maroni"],
                 keywords: [
                     "chestnut",
-                    "kastanie",
                     "esskastanie",
                     "edelkastanie",
                     "châtaigne",
                     "=marron",
                     "=marrons",
                     "castagn",
-                    "castaña"
+                    "castaña",
+                    "castanha",
+                    "kasztan",
+                    "kestane",
+                    "kaštan"
                 ],
-                excludedPhrases: ["lino marron", "linaza marron", "azucar marron", "arroz marron", "color marron"]
+                excludedPhrases: [
+                    "lino marron",
+                    "linaza marron",
+                    "azucar marron",
+                    "arroz marron",
+                    "color marron",
+                    "castanha de caju",
+                    "castanha do para",
+                    "castanha-do-para",
+                    "castanha do brasil"
+                ]
             )
         ]
     )

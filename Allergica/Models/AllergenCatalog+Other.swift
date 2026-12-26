@@ -11,7 +11,7 @@ nonisolated extension AllergenCatalog {
                 key: "gelatin", name: String(localized: "Gelatin"),
                 icon: "food-custard",
                 aliases: ["Gelatin", "Gelatine", "Gélatine", "Gelatina"],
-                keywords: ["gelatin", "*gelatine", "=e441"],
+                keywords: ["gelatin", "*gelatine", "=e441", "żelatyn", "želatin", "jelatin"],
                 offTag: "en:gelatin",
                 excludedPhrases: ["gelatinized", "gelatinised", "gelatinisiert", "gelatinise", "gelatinizzat"]
             ),
@@ -19,14 +19,52 @@ nonisolated extension AllergenCatalog {
                 key: "honey", name: String(localized: "Honey"),
                 icon: "food-honey-pot",
                 aliases: ["Honey", "Honig", "Miel", "Miele"],
-                keywords: ["honey", "*honig", "miel", "bienenhonig", "blütenhonig", "waldhonig"],
+                keywords: [
+                    "honey",
+                    "*honig",
+                    "miel",
+                    "bienenhonig",
+                    "blütenhonig",
+                    "waldhonig",
+                    "honing",
+                    "=mel",
+                    "miere",
+                    "miód",
+                    "honning",
+                    "honung",
+                    "včelí med",
+                    "=bal",
+                    "*honning",
+                    "*honung"
+                ],
                 excludedPhrases: ["honeydew", "honigmelone"]
             ),
             Allergen(
                 key: "yeast", name: String(localized: "Yeast"),
                 icon: "food-bread",
                 aliases: ["Yeast", "Hefe", "Levure", "Lievito", "hefeextrakt"],
-                keywords: ["yeast", "hefe", "levure", "lievito", "levadura", "backhefe", "bierhefe"],
+                keywords: [
+                    "yeast",
+                    "hefe",
+                    "levure",
+                    "lievito",
+                    "levadura",
+                    "backhefe",
+                    "bierhefe",
+                    "gist",
+                    "*biergist",
+                    "*bakkersgist",
+                    "levedura",
+                    "fermento de padeiro",
+                    "drojdi",
+                    "drożdż",
+                    "=gær",
+                    "gærekstrakt",
+                    "jäst",
+                    "=maya",
+                    "kvasnic",
+                    "gjær"
+                ],
                 excludedPhrases: ["levure chimique", "lievito chimico", "levadura quimica"]
             ),
             Allergen(
@@ -34,7 +72,22 @@ nonisolated extension AllergenCatalog {
                 detail: String(localized: "Including chocolate"),
                 icon: "food-chocolate-bar",
                 aliases: ["Cocoa", "Kakao", "Cacao", "chocolate", "schokolade", "chocolat", "cioccolato"],
-                keywords: ["cocoa", "cacao", "kakao", "choc", "schoko", "cioccol"]
+                keywords: [
+                    "cocoa",
+                    "cacao",
+                    "kakao",
+                    "choc",
+                    "schoko",
+                    "cioccol",
+                    "cacau",
+                    "ciocolat",
+                    "czekolad",
+                    "chokolade",
+                    "choklad",
+                    "sjokolade",
+                    "çikolata",
+                    "čokolád"
+                ]
             ),
             Allergen(
                 key: "mushrooms", name: String(localized: "Mushrooms"),
@@ -60,7 +113,25 @@ nonisolated extension AllergenCatalog {
                     "morille",
                     "bolet",
                     "lion's mane",
-                    "lion’s mane"
+                    "lion’s mane",
+                    "paddenstoel",
+                    "cantharel",
+                    "oesterzwam",
+                    "portobello",
+                    "boleet",
+                    "eekhoorntjesbrood",
+                    "cogumelo",
+                    "ciuperc",
+                    "pieczark",
+                    "grzyb",
+                    "svamp",
+                    "=sopp",
+                    "mantar",
+                    "houby",
+                    "houba",
+                    "houbov",
+                    "žampion",
+                    "hřib"
                 ]
             )
         ]

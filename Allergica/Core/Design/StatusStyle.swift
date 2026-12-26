@@ -47,4 +47,28 @@ extension CompatibilityStatus {
         case .uncertain: "exclamationmark.triangle.fill"
         }
     }
+
+    /// The color and symbol of this status as shown on a result.
+    var appearance: StatusAppearance {
+        StatusAppearance(color: color, symbol: symbol)
+    }
+}
+
+/// Color and symbol of the status card at the top of a result.
+struct StatusAppearance {
+    let color: Color
+    let symbol: String
+
+    /// A barcode that is not in the product database: nothing was rated, so it shares no traffic-light look.
+    static let notFound = StatusAppearance(color: Theme.Palette.statusNotFound, symbol: "magnifyingglass.circle.fill")
+}
+
+extension ScanOutcome {
+    /// The look of the status card: that of the rating, except for a barcode that was not found.
+    var appearance: StatusAppearance {
+        switch self {
+        case .notFound: .notFound
+        case .found, .lookupFailed, .ingredientsPhoto: status.appearance
+        }
+    }
 }

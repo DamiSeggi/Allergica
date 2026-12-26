@@ -19,6 +19,8 @@ enum Theme {
         static let statusOK = Color(light: RGB(0.13, 0.65, 0.36), dark: RGB(0.25, 0.78, 0.48))
         static let statusUncertain = Color(light: RGB(0.96, 0.65, 0.14), dark: RGB(1.0, 0.72, 0.28))
         static let statusNotOK = Color(light: RGB(0.86, 0.21, 0.27), dark: RGB(0.93, 0.32, 0.37))
+        /// A barcode without product data has no rating, so it is neutral gray and not a traffic-light color.
+        static let statusNotFound = Color(light: RGB(0.40, 0.44, 0.50), dark: RGB(0.64, 0.67, 0.73))
 
         /// Fill behind white button labels. Identical in both modes so the label contrast stays above 4.5:1.
         static let actionFill = Color(light: RGB(0.145, 0.388, 0.922), dark: RGB(0.145, 0.388, 0.922))

@@ -21,7 +21,7 @@ struct ScanResultView: View {
                     PhotoBadge()
                 }
 
-                StatusBanner(status: outcome.status, headline: headline, detail: detail)
+                StatusBanner(appearance: outcome.appearance, headline: headline, detail: detail)
 
                 details
 
@@ -201,16 +201,16 @@ private struct PhotoBadge: View {
 
 /// Status card at the top of the result: large symbol, headline and explanation.
 private struct StatusBanner: View {
-    let status: CompatibilityStatus
+    let appearance: StatusAppearance
     let headline: String
     let detail: String
     @ScaledMetric(relativeTo: .largeTitle) private var iconSize = Theme.Size.heroIcon
 
     var body: some View {
         VStack(spacing: Theme.Spacing.md) {
-            Image(systemName: status.symbol)
+            Image(systemName: appearance.symbol)
                 .font(.system(size: iconSize, weight: .semibold))
-                .foregroundStyle(status.color)
+                .foregroundStyle(appearance.color)
                 .accessibilityHidden(true)
             VStack(spacing: Theme.Spacing.sm) {
                 Text(headline)
@@ -225,7 +225,7 @@ private struct StatusBanner: View {
         .padding(.horizontal, Theme.Spacing.lg)
         .padding(.vertical, Theme.Spacing.md)
         .frame(maxWidth: .infinity)
-        .tinted(status.color, cornerRadius: Theme.Radius.card)
+        .tinted(appearance.color, cornerRadius: Theme.Radius.card)
         .accessibilityElement(children: .combine)
     }
 }
